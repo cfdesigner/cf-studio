@@ -139,3 +139,4 @@ Efeito `TextoAtras` (`efeitos/TextoAtras.tsx`), próprio do Arrasta Ilha (não u
 - **Hora** (`HoraRelogio`): relógio desenha o aro, os ponteiros giram até a hora e o horário aparece grande ("domingo / 15H / Espaço Aruanda, na UFSC").
 - **Contagem** (`ContagemRegressiva`): "faltam 3 / dias", cada número entra com a "batida" a cada ~0,9 s (3, 2, 1; "falta 1 dia" no singular) e termina em "HOJE" com o rótulo.
 - **Ajuste do dono (28/11/2026), regra geral para números e rótulos:** o texto grande fica **bem colado** no texto de baixo (espaço mínimo), e **o complemento sempre vai em outra linha**: "anos de maracatu / em Florianópolis", "Espaço Aruanda / na UFSC", "ensaio aberto / às 15h". Nos componentes o `|` no texto quebra a linha. Vale para qualquer rótulo de vídeo ou peça.
+- **Números, horas e contagens APROVADOS pelo dono (28/11/2026)**: `NumeroContado`, `HoraRelogio` e `ContagemRegressiva`, já com o texto colado e o complemento em outra linha.
