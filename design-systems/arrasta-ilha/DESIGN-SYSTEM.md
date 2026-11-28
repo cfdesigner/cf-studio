@@ -132,3 +132,9 @@ Efeito `TextoAtras` (`efeitos/TextoAtras.tsx`), próprio do Arrasta Ilha (não u
 ## Fecho: 3 versões em teste (28/11/2026, o dono não gostou do primeiro)
 `FechoLogo` agora tem `fundo` e `entrada`; logo menor (**440 px**), só a logo, sem texto. Teste curto `ArrastaIlha-Fecho-A/B/C` (só o fim da fala + cortina branca + fecho, 4,3 s): **A** fundo creme com sol e folhas suaves, faixa de dançarinos, entrada "sobe" (batida); **B** foto do grupo dissolvendo no branco, logo embaixo, faixa de triângulos, entrada "revela" (abre da esquerda para a direita); **C** faixas oficiais empilhadas nas bordas e miolo branco com manchas, entrada "sol" (o sol de respingo gira e abre atrás). Aguardando a escolha do dono.
 - **Fecho ESCOLHIDO pelo dono (28/11/2026): fundo A (creme, sol e folhas suaves, faixa de dançarinos) com a entrada "sol"** (o sol de respingo gira e abre atrás e a logo aparece nele), logo de 440 px. É o padrão de `FechoLogo`; `ArrastaIlha-Fecho-A` já usa essa combinação.
+
+## Números, horas e contagens (vídeo, 28/11/2026, uma versão de cada, aguardando aprovação)
+`components/Numeros.tsx`, composições `ArrastaIlha-Numero` (3,5 s), `-Hora` (4 s) e `-Contagem` (5 s), 9:16, textos por props, sobre o vídeo do chamador (no teste, a foto do grupo com gradiente embaixo). Zenzero gigante em laranja vivo, apoio em Carlito branco pequeno, zona dos ~24% de baixo livre; fica abaixo do rosto.
+- **Número** (`NumeroContado`): conta de 0 até o valor desacelerando, pulsa ao chegar e o rótulo sobe ("são 25 / anos de maracatu em Florianópolis").
+- **Hora** (`HoraRelogio`): relógio desenha o aro, os ponteiros giram até a hora e o horário aparece grande ("domingo / 15H / Espaço Aruanda, na UFSC").
+- **Contagem** (`ContagemRegressiva`): "faltam 3 / dias", cada número entra com a "batida" a cada ~0,9 s (3, 2, 1; "falta 1 dia" no singular) e termina em "HOJE" com o rótulo.

@@ -2,6 +2,7 @@ import React from "react";
 import { Composition, Still } from "remotion";
 import { ExemploMovimento } from "./exemplo/ExemploMovimento";
 import fotoKaren from "./assets/aplicacoes/regente-karen.png";
+import { ContagemRegressiva, HoraRelogio, NumeroContado } from "./components/Numeros";
 import { ExemploFecho, FRAMES_FECHO } from "./exemplo/ExemploFecho";
 import { ExemploTransicoes, FRAMES_RECORTE, FRAMES_TRANSICOES } from "./exemplo/ExemploTransicoes";
 import { ExemploLegendas } from "./exemplo/ExemploLegendas";
@@ -66,6 +67,9 @@ export const ArrastaIlhaComposicoes: React.FC = () => (
     <Composition id="ArrastaIlha-Fecho-A" component={ExemploFecho} defaultProps={{ fundo: "A", entrada: "sol" }} durationInFrames={FRAMES_FECHO} fps={30} width={1080} height={1920} />
     <Composition id="ArrastaIlha-Fecho-B" component={ExemploFecho} defaultProps={{ fundo: "B", entrada: "revela" }} durationInFrames={FRAMES_FECHO} fps={30} width={1080} height={1920} />
     <Composition id="ArrastaIlha-Fecho-C" component={ExemploFecho} defaultProps={{ fundo: "C", entrada: "sol" }} durationInFrames={FRAMES_FECHO} fps={30} width={1080} height={1920} />
+    <Composition id="ArrastaIlha-Numero" component={NumeroContado} durationInFrames={105} fps={30} width={1080} height={1920} />
+    <Composition id="ArrastaIlha-Hora" component={HoraRelogio} durationInFrames={120} fps={30} width={1080} height={1920} />
+    <Composition id="ArrastaIlha-Contagem" component={ContagemRegressiva} durationInFrames={150} fps={30} width={1080} height={1920} />
     <Composition id="ArrastaIlha-Movimento" component={ExemploMovimento} durationInFrames={66 * 3 + 90} fps={30} width={1080} height={1920} />
   </>
 );

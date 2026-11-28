@@ -8,3 +8,4 @@ export * from "./Aplicacao";
 export * from "./LegendasOpcoes";
 export * from "./Legendas";
 export * from "./Fecho";
+export * from "./Numeros";
