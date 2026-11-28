@@ -63,7 +63,7 @@ export const ArrastaIlhaComposicoes: React.FC = () => (
     <Still id="ArrastaIlha-Legenda-F-Creme" component={LegendaOpcao} defaultProps={{ opcao: "F", cor: "#ffd9b0" }} width={1080} height={1920} />
     <Composition id="ArrastaIlha-Teste-Transicoes" component={ExemploTransicoes} durationInFrames={FRAMES_TRANSICOES} fps={30} width={1080} height={1920} />
     <Composition id="ArrastaIlha-Teste-Recorte" component={ExemploTransicoes} durationInFrames={FRAMES_RECORTE} fps={30} width={1080} height={1920} />
-    <Composition id="ArrastaIlha-Fecho-A" component={ExemploFecho} defaultProps={{ fundo: "A", entrada: "sobe" }} durationInFrames={FRAMES_FECHO} fps={30} width={1080} height={1920} />
+    <Composition id="ArrastaIlha-Fecho-A" component={ExemploFecho} defaultProps={{ fundo: "A", entrada: "sol" }} durationInFrames={FRAMES_FECHO} fps={30} width={1080} height={1920} />
     <Composition id="ArrastaIlha-Fecho-B" component={ExemploFecho} defaultProps={{ fundo: "B", entrada: "revela" }} durationInFrames={FRAMES_FECHO} fps={30} width={1080} height={1920} />
     <Composition id="ArrastaIlha-Fecho-C" component={ExemploFecho} defaultProps={{ fundo: "C", entrada: "sol" }} durationInFrames={FRAMES_FECHO} fps={30} width={1080} height={1920} />
     <Composition id="ArrastaIlha-Movimento" component={ExemploMovimento} durationInFrames={66 * 3 + 90} fps={30} width={1080} height={1920} />

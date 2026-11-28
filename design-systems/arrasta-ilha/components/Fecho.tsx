@@ -14,9 +14,10 @@ export type EntradaLogo = "sobe" | "revela" | "sol";
  * FECHO do vídeo, só a logo (sem texto), em 3 fundos e 3 entradas para o dono escolher (28/11/2026).
  * Fundos: A creme com sol e folhas suaves; B foto do grupo dissolvendo no branco; C faixas oficiais empilhadas nas bordas e miolo branco.
  * Entradas da logo: "sobe" (batida), "revela" (cortina que abre da esquerda para a direita) e "sol" (o sol de respingo gira e abre e a logo aparece nele).
+ * ESCOLHA DO DONO (28/11/2026): fundo A (creme) com a entrada "sol". Esse é o padrão.
  * Logo ~440 px de largura, centralizada. 75 quadros a 30 fps.
  */
-export const FechoLogo: React.FC<{ fundo?: FundoFecho; entrada?: EntradaLogo }> = ({ fundo = "A", entrada = "sobe" }) => {
+export const FechoLogo: React.FC<{ fundo?: FundoFecho; entrada?: EntradaLogo }> = ({ fundo = "A", entrada = "sol" }) => {
   const frame = useCurrentFrame();
   const faixa = firme(interpolate(frame, [0, 14], [0, 1], clamp));
   const larg = 440;
@@ -37,7 +38,7 @@ export const FechoLogo: React.FC<{ fundo?: FundoFecho; entrada?: EntradaLogo }> 
     <AbsoluteFill style={{ background: bg }}>
       {fundo === "A" && (
         <>
-          <Suave nome="elSolRespingo" largura={900} style={{ left: 90, top: cy - 450 }} opacidade={0.22} />
+          {entrada !== "sol" && <Suave nome="elSolRespingo" largura={900} style={{ left: 90, top: cy - 450 }} opacidade={0.22} />}
           <Suave nome="elFolhaLarga" altura={1100} style={{ right: -90, bottom: 90 }} opacidade={0.12} />
           <Suave nome="elFolhaLarga" altura={800} style={{ left: -120, top: 120 }} opacidade={0.09} />
         </>
@@ -54,8 +55,8 @@ export const FechoLogo: React.FC<{ fundo?: FundoFecho; entrada?: EntradaLogo }> 
         </>
       )}
       {entrada === "sol" && (
-        <div style={{ position: "absolute", left: cx - 330, top: cy - 330, width: 660, height: 660, opacity: interpolate(frame, [26, 52], [1, 0.25], clamp), transform: `scale(${0.4 + 0.6 * sol}) rotate(${(1 - sol) * -60}deg)` }}>
-          <Recorte nome="elSolRespingo" largura={660} style={{ left: 0, top: 0, opacity: 0.35 }} />
+        <div style={{ position: "absolute", left: cx - 330, top: cy - 330, width: 660, height: 660, opacity: fundo === "A" ? 1 : interpolate(frame, [26, 52], [1, 0.25], clamp), transform: `scale(${0.4 + 0.6 * sol}) rotate(${(1 - sol) * -60}deg)` }}>
+          <Recorte nome="elSolRespingo" largura={fundo === "A" ? 900 : 660} style={{ left: fundo === "A" ? -120 : 0, top: fundo === "A" ? -120 : 0, opacity: fundo === "A" ? 0.22 : 0.35 }} />
         </div>
       )}
       <Recorte nome="logoVertical" largura={larg} style={{ left: (1080 - larg) / 2, top: topo, ...estilo }} />
