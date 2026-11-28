@@ -19,6 +19,7 @@ Leia `PENDENCIAS.md` no começo da sessão e **lembre o dono das pendências abe
 
 - **Legenda nunca termina com ponto final nem com reticências.** Vírgula, `?` e `!` podem.
 - **Entrelinha curta, sempre** (pedido do dono, regra geral): nada de espaço grande entre linhas de título, legenda ou texto de peça. Títulos em caixa alta ~0,88 do tamanho da letra, pincel ~0,8, texto corrido ~1,22; entre blocos (título e subtítulo) o vão visível fica em torno de 4% a 8% do tamanho da letra. Se ficar largo, aperte antes de perguntar. (Espaçamento entre LETRAS é outra coisa: normal, não juntar.)
+- **Complemento sempre em outra linha** (dono): em rótulos de número, hora e local, a parte extra vai numa linha própria ("anos de maracatu / em Florianópolis", "Espaço Aruanda / na UFSC"), e o texto grande fica colado no de baixo.
 - **Sem barras de REC, timecode ou fps** nos vídeos, a menos que ele peça.
 - **Limpo e premium.** O elemento principal manda; texto de apoio é pequeno, suave e discreto. Nunca "textão" nem texto chamativo sobrando. Na dúvida: menos texto, menor, mais suave.
 - **Vídeo bruto: primeiro o plano de edição** (skill `plano-de-edicao`), mostrar ao dono e esperar aprovação, depois editar.

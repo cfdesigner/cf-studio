@@ -20,6 +20,17 @@ const zen = (tam: number, cor: string): React.CSSProperties => ({
 const apoio = (tam: number): React.CSSProperties => ({ fontFamily: fontFamilies.texto, fontWeight: 700, fontSize: tam, lineHeight: 1, color: "#ffffff" });
 const sombra = "0 5px 26px rgba(0,0,0,.6)";
 
+/** Rótulo em várias linhas: "|" quebra a linha (regra do dono: o complemento, como "em Florianópolis" ou "na UFSC", vai SEMPRE em outra linha). */
+const Linhas: React.FC<{ texto: string; tam: number; style?: React.CSSProperties }> = ({ texto, tam, style }) => (
+  <div style={{ ...style }}>
+    {texto.split("|").map((l, i) => (
+      <div key={i} style={{ ...apoio(tam), marginTop: i === 0 ? 0 : 6 }}>
+        {l.trim()}
+      </div>
+    ))}
+  </div>
+);
+
 /** Fundo de teste: a foto do grupo (em produção, o vídeo do chamador) com o gradiente escuro embaixo. */
 export const FundoNumeros: React.FC<{ escuro?: number }> = ({ escuro = 0.7 }) => (
   <AbsoluteFill style={{ background: "#0b1220" }}>
@@ -37,7 +48,7 @@ export const NumeroContado: React.FC<{ valor?: number; sufixo?: string; antes?: 
   valor = 25,
   sufixo = "",
   antes = "são",
-  rotulo = "anos de maracatu em Florianópolis",
+  rotulo = "anos de maracatu|em Florianópolis",
   fundo = true,
 }) => {
   const f = useCurrentFrame();
@@ -57,7 +68,7 @@ export const NumeroContado: React.FC<{ valor?: number; sufixo?: string; antes?: 
             {n}
             {sufixo}
           </div>
-          <div style={{ ...apoio(62), marginTop: 6, opacity: rot, transform: `translateY(${(1 - rot) * 24}px)` }}>{rotulo}</div>
+          <Linhas texto={rotulo} tam={62} style={{ marginTop: -14, opacity: rot, transform: `translateY(${(1 - rot) * 24}px)` }} />
         </div>
       </Zona>
     </AbsoluteFill>
@@ -70,7 +81,7 @@ export const HoraRelogio: React.FC<{ hora?: number; minuto?: number; texto?: str
   minuto = 0,
   texto = "15h",
   antes = "domingo",
-  rotulo = "Espaço Aruanda, na UFSC",
+  rotulo = "Espaço Aruanda|na UFSC",
   fundo = true,
 }) => {
   const f = useCurrentFrame();
@@ -86,7 +97,7 @@ export const HoraRelogio: React.FC<{ hora?: number; minuto?: number; texto?: str
     <AbsoluteFill>
       {fundo && <FundoNumeros />}
       <Zona>
-        <div style={{ textAlign: "center", textShadow: sombra, display: "grid", justifyItems: "center", gap: 6 }}>
+        <div style={{ textAlign: "center", textShadow: sombra, display: "grid", justifyItems: "center", gap: 0 }}>
           <svg width={340} height={340} viewBox="-170 -170 340 340" style={{ opacity: Math.min(1, aro * 2) }}>
             <circle r={R} fill="rgba(0,0,0,0.25)" stroke={colors.laranjaVivo} strokeWidth={10} strokeDasharray={circ} strokeDashoffset={circ * (1 - aro)} transform="rotate(-90)" strokeLinecap="round" />
             {Array.from({ length: 12 }, (_, i) => (
@@ -96,9 +107,9 @@ export const HoraRelogio: React.FC<{ hora?: number; minuto?: number; texto?: str
             <line x1={0} y1={12} x2={0} y2={-R + 96} stroke={colors.laranjaVivo} strokeWidth={14} strokeLinecap="round" transform={`rotate(${angHora})`} />
             <circle r={13} fill={colors.laranjaVivo} />
           </svg>
-          <div style={{ ...apoio(58), opacity: txt }}>{antes}</div>
-          <div style={{ ...zen(330, colors.laranjaVivo), opacity: txt, transform: `translateY(${(1 - txt) * 80}px)` }}>{texto}</div>
-          <div style={{ ...apoio(56), opacity: rot, transform: `translateY(${(1 - rot) * 20}px)` }}>{rotulo}</div>
+          <div style={{ ...apoio(58), opacity: txt, marginTop: 6 }}>{antes}</div>
+          <div style={{ ...zen(330, colors.laranjaVivo), opacity: txt, transform: `translateY(${(1 - txt) * 80}px)`, marginTop: 4 }}>{texto}</div>
+          <Linhas texto={rotulo} tam={56} style={{ marginTop: -22, opacity: rot, transform: `translateY(${(1 - rot) * 20}px)` }} />
         </div>
       </Zona>
     </AbsoluteFill>
@@ -110,7 +121,7 @@ export const ContagemRegressiva: React.FC<{ de?: number; unidade?: string; final
   de = 3,
   unidade = "dias",
   final = "hoje",
-  rotulo = "ensaio aberto, às 15h",
+  rotulo = "ensaio aberto|às 15h",
   fundo = true,
 }) => {
   const f = useCurrentFrame();
@@ -131,7 +142,7 @@ export const ContagemRegressiva: React.FC<{ de?: number; unidade?: string; final
           {!acabou && <div style={{ ...apoio(62) }}>{valor === 1 ? "falta" : "faltam"}</div>}
           <div style={{ ...zen(acabou ? 330 : 480, colors.laranjaVivo), opacity: acabou ? pop : pop * (i < de - 1 ? sai : 1), transform: `scale(${0.6 + 0.4 * pop})`, marginTop: 4 }}>{acabou ? final : valor}</div>
           {!acabou && <div style={{ ...zen(120, "#ffffff"), opacity: pop, marginTop: -4 }}>{un}</div>}
-          {acabou && <div style={{ ...apoio(62), opacity: rot, marginTop: 14, transform: `translateY(${(1 - rot) * 20}px)` }}>{rotulo}</div>}
+          {acabou && <Linhas texto={rotulo} tam={62} style={{ opacity: rot, marginTop: -18, transform: `translateY(${(1 - rot) * 20}px)` }} />}
         </div>
       </Zona>
     </AbsoluteFill>
