@@ -11,6 +11,7 @@ import { NASCE_FRAMES, UmVideoNasceAqui } from "./um-video-nasce-aqui/UmVideoNas
 import { CERTI_NEWS_FRAMES, CertiNews } from "./certi-news/CertiNews";
 import { VideoTiagoLemos, calculaMetadados, type Edicao } from "../design-systems/tiago-lemos-01";
 import c02TiagoEdicao from "./c02-tiago/edicao.json";
+import { EP05_FINAL_FRAMES, Ep05Final } from "./serie-conteudos-cfdesigner/ep05-ia-vs-tradicional/Ep05Final";
 import { EP05_TRANSF_FRAMES, Ep05Transformacao } from "./serie-conteudos-cfdesigner/ep05-ia-vs-tradicional/Ep05Transformacao";
 import { EP04_FRAMES, Ep04MesmaCena } from "./serie-conteudos-cfdesigner/ep04-mesma-cena/Ep04MesmaCena";
 import { EP04_SOM_FRAMES, EP04_TEXTO_FRAMES, Ep04Convite, Ep04Gancho, Ep04SomTeste } from "./serie-conteudos-cfdesigner/ep04-mesma-cena/Ep04SomTeste";
@@ -77,6 +78,7 @@ export const Producoes: React.FC = () => (
       width={1080}
       height={1920}
     />
+    <Composition id="Ep05Final" component={Ep05Final} durationInFrames={EP05_FINAL_FRAMES} fps={24} width={1080} height={1920} />
     <Composition id="Ep05Transformacao" component={Ep05Transformacao} durationInFrames={EP05_TRANSF_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ transicao: "relogio" as const }} />
     <Composition id="Ep04MesmaCena" component={Ep04MesmaCena} durationInFrames={EP04_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Ep04Gancho" component={Ep04Gancho} durationInFrames={EP04_TEXTO_FRAMES} fps={30} width={1080} height={1920} />
