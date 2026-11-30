@@ -18,6 +18,8 @@ Leia `PENDENCIAS.md` no começo da sessão e **lembre o dono das pendências abe
 ## Regras do dono (valem para TODOS os design systems)
 
 - **Legenda nunca termina com ponto final nem com reticências.** Vírgula, `?` e `!` podem.
+- **Entrelinha curta, sempre** (pedido do dono, regra geral): nada de espaço grande entre linhas de título, legenda ou texto de peça. Títulos em caixa alta ~0,88 do tamanho da letra, pincel ~0,8, texto corrido ~1,22; entre blocos (título e subtítulo) o vão visível fica em torno de 4% a 8% do tamanho da letra. Se ficar largo, aperte antes de perguntar. (Espaçamento entre LETRAS é outra coisa: normal, não juntar.)
+- **Complemento sempre em outra linha** (dono): em rótulos de número, hora e local, a parte extra vai numa linha própria ("anos de maracatu / em Florianópolis", "Espaço Aruanda / na UFSC"), e o texto grande fica colado no de baixo.
 - **Sem barras de REC, timecode ou fps** nos vídeos, a menos que ele peça.
 - **Limpo e premium.** O elemento principal manda; texto de apoio é pequeno, suave e discreto. Nunca "textão" nem texto chamativo sobrando. Na dúvida: menos texto, menor, mais suave.
 - **Vídeo bruto: primeiro o plano de edição** (skill `plano-de-edicao`), mostrar ao dono e esperar aprovação, depois editar.
@@ -29,6 +31,7 @@ Leia `PENDENCIAS.md` no começo da sessão e **lembre o dono das pendências abe
 - **Caixinhas e gráficos nunca ficam na frente do rosto de ninguém** (checklist, ícone com rótulo, palavra grande, etc.). Antes de posicionar, olhar onde está o rosto no quadro e mover o gráfico (`topo`/`esquerda`) para uma área livre; se não houver área livre, encurtar ou adiar o gráfico.
 - **Caixinhas inclinadas (ex.: ícone com rótulo, 25° em X e Y) sempre viradas para o centro da imagem:** à esquerda afasta o lado direito, à direita afasta o lado esquerdo (o `IconeRotulo` já faz isso sozinho pela posição).
 - **Magnific (ou qualquer ferramenta de IA paga): só quando o dono pedir, explicitamente, naquela peça** (autorizado por ele em 24/11/2026). Nunca por iniciativa própria. Antes de gerar: mostrar o conceito e o custo (`simulate_cost`; ~135 créditos por imagem no `gpt-2-6`) e esperar o "pode". Gerar o mínimo (uma imagem para aprovar o estilo, depois as outras). Se ele recusar, não insistir. Sem pedido, escrever o **prompt** (formato, duração, enquadramento, o que evitar e onde entra na edição) e entregar ao dono, que gera onde preferir.
+- **Cenários e planos de ambiente gerados por IA: sempre em três quartos** (câmera na diagonal, não de frente), **com visão ampla do ambiente** (pedido do dono em 27/11/2026, lente ~28mm).
 - **Terceiro de nome (lower third): NÃO colocar, a menos que o dono peça no comando.** É raro nos vídeos dele. Se pedir, perguntar nome e cargo; nunca inventar.
 - **Salvar no `main`** (autorizado pelo dono, sem perguntar). Sessões novas podem começar numa branch própria (ex.: `claude/...`): ao concluir o trabalho, mesclar no `main` e dar push, senão ele fica fora do `main` e pode se perder. Ao mesclar, buscar antes o histórico (`git fetch --depth=10 origin main`).
 - **Carrossel e imagens estáticas: sempre a melhor qualidade, em PNG** (`--scale=2.5 --image-format=png`, 2700×3375 para o 4:5 (escala 3 ou maior dá timeout neste ambiente); nunca JPG nem escala menor). Fotos recortadas pelo `scripts/recortar-foto.py`.

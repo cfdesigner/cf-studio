@@ -97,6 +97,40 @@
 - [ ] **[Claude]** Ajustar a skill `auditoria-de-marca` com o que o teste mostrou: Instagram e ChatGPT não abrem (pedir prints desde o início)
 - [x] Formato do relatório: **os dois**, documento editável + página visual (escolha do dono; já está na skill)
 
+### Arrasta Ilha (grupo de maracatu de Florianópolis): auditoria e design system
+
+- [x] **[Claude]** Pasta do cliente `clientes/arrata-ilha/` com base, voz, auditoria provisória (site e Instagram) e entrada de prints
+- [x] **[Claude + dono]** Design system `arrasta-ilha`: cores, tipografia (Zenzero Grotesk Sans, contorno 1,5 px, letras sem juntar) e movimento "batida" aprovados; modelos A a G (aviso, toada, oficina, percussão, destaque, evento, capa) montados com os grafismos oficiais e recortes do site
+- [x] **[dono]** Logos recebidas em 27/11/2026 (vertical, com grafismos e horizontal da plataforma, PNG transparente); em uso no fecho (modelo H). Se tiver em vetor, mandar depois
+- [ ] **[dono]** Dizer **qual modelo vira stories, carrossel e reels** (o F e o G já existem em stories)
+- [ ] **[dono]** (quando puder) fotos em alta, ilustração do instrumentista do cartaz, faixa coral da página Fundamentos, pessoas de roupa branca da página Dança, nome da fonte do texto corrido do site
+- [ ] **[dono]** Confirmar: grafia do nome (Arrasta Ilha), promessa, pilares, objetivo (conteúdo para redes e cartazes de oficina), data e planos dos 25 anos (2027)
+- [x] **[Claude]** Folha do design system (`ArrastaIlha-Folha`) e versão para a barra lateral: artefato "Arrasta Ilha" (https://claude.ai/artifact/R7VvntKWUCV3WoDDXsteVG), privado. Se o design system mudar, republicar o artefato
+- [ ] **[dono]** Aprovar a folha e dizer o que sobra ou falta; depois, carrossel de exemplo (capa, páginas, fecho)
+- [x] **[Claude]** Modelo reutilizável de aniversário/homenagem (feed e stories) com campos, guia em `design-systems/arrasta-ilha/docs/modelo-aniversario.md`
+- [ ] **[dono]** Foto original da Regente Karen e dos próximos aniversariantes (autorizadas), em alta
+- [ ] **[dono]** Mandar mais 2 ou 3 posts que o grupo faz com frequência para virarem modelos
+- [ ] **[dono]** Logos dos blocos convidados e os logos de produção, realização, apoio e Libras em arquivos separados (hoje só a fileira em baixa resolução), para o cartaz da Domingueira
+- [x] **[Claude]** Apresentação em HTML com as aplicações e pacotes de serviço (https://claude.ai/artifact/RYACE4rjqiYYzv4YVYZmUn; arquivo em `clientes/arrata-ilha/proposta-apresentacao.html`), privada
+- [ ] **[dono]** Definir os valores dos pacotes (campos "R$ ___" em branco), conferir se o grupo autoriza mostrar as fotos antes de compartilhar e preencher nome e contato no fim da página
+- [ ] **[Claude]** Etapa de legendas do design system (4 opções em imagem), depois terceiro de nome para mestres convidados, números e fecho
+- [ ] **[Claude]** Quando houver métricas e fala: fechar a auditoria (Doc + página visual), voz e pilares
+
+- [x] **[Claude]** Ensaio/oficina e aviso de programação refeitos (feed 4:5). Falta foto original do ensaio
+
+### Arrasta Ilha: plano para amadurecer a proposta (combinado com o dono em 27/11/2026)
+
+Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma versão bem definida, com exemplos reais do que será entregue. A apresentação "Identidade em ação" (artefato) é o rascunho vivo e vai sendo alimentada.
+
+- [ ] **[dono]** Estudar mais o grupo e trazer informações (rotina, eventos do ano, o que o grupo sente falta, o que já paga de arte, quem decide). Eu atualizo base, auditoria e pacotes a cada informação
+- [x] **[dono]** Legenda escolhida: dia a dia A, frase de efeito F (fechada em 27/11/2026)
+- [ ] **[dono]** Mandar o trecho de música (para ajustar o corte na batida) e um vídeo do próprio grupo, em melhor resolução, para o teste de transição e legenda
+- [ ] **[Claude]** **Etapa de vídeo do design system** (FECHADOS em 28/11/2026: legendas dia a dia e frase de efeito, movimento batida, cortina zigue-zague, texto atrás da pessoa e fecho com a logo; falta testar com fala real e música; números, horas e contagens APROVADOS em 28/11/2026; por demanda, conforme o dono sentir necessidade: terceiro de nome (só se ele pedir no comando) e novas aplicações. Faltavam terceiro de nome para mestre convidado, números, fecho com a logo; movimento "batida" já aprovado)
+- [ ] **[Claude]** Vídeo de exemplo para a apresentação (como o grupo seria atendido em vídeo): precisa de storyboard antes e de aprovação; som só do próprio grupo (percussão), nunca sintetizado
+- [ ] **[Claude]** Completar a auditoria do grupo (Doc + página visual) quando houver métricas, fala e prints do Instagram
+- [ ] **[Claude]** Fechar a lista do que será fornecido (peças por mês, prazos, rodadas) e preencher os valores quando o dono definir; criar versão curta só com os pacotes
+- [ ] **[dono]** Pedir ao grupo os arquivos originais (fotos, logos de apoio, vetores) para trocar os recortes de baixa resolução dos exemplos
+
 ### Design system tiago-lemos-01 e skill `video-tiago-lemos`
 
 - [x] **[Claude]** Design system criado a partir do vídeo de referência (tela dividida, ouro e preto, Bebas Neue/Poppins/Space Mono), com legenda palavra por palavra, 4 tipos de elemento animado (ícone, título, número, lista; 32 ícones) e 6 sons suaves sintetizados. Skill `video-tiago-lemos` + `scripts/cortar-pausas.py`
@@ -119,8 +153,16 @@
 - [ ] **[dono]** Conferir no Omni se aceita vídeo de referência (copiar movimento) ou só imagem
 - [ ] **[Claude]** Componentes novos `HologramaMao` e `GlitchTroca` + rastreio das mãos (MediaPipe); quadros de teste para o dono aprovar o estilo
 - [ ] **[dono]** Gravar: clipe base de 8 s (você sentado na escada, dando tchau) e a gravação principal falando com as mãos abertas e quase paradas
-- [ ] **[dono]** Gerar os clipes de IA (alienígena e robô, mesmo movimento) e a narração; música e efeitos como no 04
+- [x] **[Claude + dono]** Alienígena do ep. 05 criado e **aprovado pelo dono em 27/11/2026** com a skill de personagem hiper-realista (Grey de pele translúcida, com veias e tendões, corpo inteiro sentado na escada, roupa tecnológica mínima grafite, olhos pretos úmidos). 5 etapas feitas no Magnific, **480 créditos** no total (base de argila 80 no GPT 2.6; foto realista 140 + 130 no Seedream 5.5, a 1ª descartada por canelas vermelhas; folha de personagem 50; cenário da escada 80). Links: [base de argila](https://www.magnific.com/app/creation/p84TH6Gehw), [foto realista aprovada](https://www.magnific.com/app/creation/JNuSdpAOq4), [folha de personagem](https://www.magnific.com/app/creation/1lBbYVpr4r), [cenário](https://www.magnific.com/app/creation/VXOWjGoMMU). As 10 fotos de textura reais estão subidas na conta
+- [x] **[Claude + dono]** Robô do ep. 05 criado e **aprovado pelo dono em 27/11/2026** com a mesma skill (humanoide de aço escovado fosco e usado, sem roupa, cabos e pistões no pescoço, olhos laranja-âmbar acesos, mesma pose sentada do alienígena). **Cenário: o mesmo da escada do alienígena** (decisão do dono, sem custo). Gasto: base de argila 80 + foto realista 140 + folha 50 = **270 créditos**. Links: [base de argila](https://www.magnific.com/app/creation/MByT5OrDCm), [foto realista](https://www.magnific.com/app/creation/tC287XfmZJ), [folha de personagem](https://www.magnific.com/app/creation/yiFJt5rPW9). As 9 fotos de textura reais estão subidas na conta. Ressalva: o metal da foto saiu um pouco mais brilhante que o "fosco" pedido (dono aprovou assim)
+- [ ] **[dono]** Gerar os clipes de IA (alienígena e robô, mesmo movimento) e a narração; música e efeitos como no 04. **Os dois personagens já têm folha e foto realista prontas**, e o cenário da escada é um só, para usar como referência nos clipes
+- [ ] **[dono]** (opcional) Pedir o upscale 4K da folha (~270 créditos), uma 2ª versão do cenário (80) ou o vídeo curto (etapa 6 da skill, só se ele pedir; o preço da finalização pode ser o cheio)
 - [ ] **[Claude]** Montar no Remotion depois do storyboard aprovado e entregar o MP4
+
+### Personagem "Ancestral" (dark fantasy, corpo inteiro, skill de personagem hiper-realista)
+
+- [x] **[Claude + dono]** 5 etapas feitas no Magnific, todas aprovadas pelo dono em 27/11/2026, **320 créditos** no total: base de argila 80 (GPT 2.6), foto realista 110 (Seedream 5.5, com 6 texturas reais), folha de personagem 50, cenário 80 (floresta petrificada na neblina, três quartos, 28 mm). 6 fotos de textura reais subidas na conta, sem custo. Links: [base de argila](https://www.magnific.com/app/creation/eINveS2dqL), [foto realista](https://www.magnific.com/app/creation/YMUXlkAWeC), [folha de personagem](https://www.magnific.com/app/creation/4RbzxxK9Aa), [cenário](https://www.magnific.com/app/creation/Cqc1tXzEEy). Ressalvas: osso sem foto (só descrito), couro saiu avermelhado, rostos dos painéis de busto da folha cortados mais fechados que o pedido
+- [ ] **[dono]** (opcional) Upscale 4K da folha (~270 créditos), vídeo curto (etapa 6 da skill, só se pedir)
 
 ### Episódio 06 (CFDesigner): "Da argila ao 4K" (Grumvald)
 
