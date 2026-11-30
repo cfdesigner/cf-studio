@@ -6,7 +6,7 @@ Uso (venv do recorte, com opencv): /opt/recorte-venv/bin/python montar_morph.py 
  liquido: mancha orgânica (ruído suave) que nasce na cabeça e se espalha, com a borda macia e leve ondulação."""
 import argparse, subprocess, numpy as np, cv2
 ap=argparse.ArgumentParser(); ap.add_argument("eu"); ap.add_argument("alien"); ap.add_argument("robo"); ap.add_argument("saida")
-ap.add_argument("--estilo",default="morph"); ap.add_argument("--ordem",default="eu,robo,alien,eu"); ap.add_argument("--janela",type=int,default=20)
+ap.add_argument("--estilo",default="morph"); ap.add_argument("--ordem",default="eu,robo,alien,eu"); ap.add_argument("--janela",type=int,default=20); ap.add_argument("--deslocamento",type=float,default=1.0,help="força da deformação do morph (0 = só dissolve, 1 = completo)")
 a=ap.parse_args()
 W,H,FPS=1080,1920,24
 def frames(p):
@@ -20,11 +20,11 @@ sm=(W//4,H//4)
 def morph(A,B,t):
     ga=cv2.cvtColor(cv2.resize(A,sm),cv2.COLOR_RGB2GRAY); gb=cv2.cvtColor(cv2.resize(B,sm),cv2.COLOR_RGB2GRAY)
     f=cv2.calcOpticalFlowFarneback(ga,gb,None,0.5,4,25,5,7,1.5,0)
-    f=cv2.GaussianBlur(f,(0,0),3); f=cv2.resize(f,(W,H))*4
+    f=cv2.GaussianBlur(f,(0,0),6); f=cv2.resize(f,(W,H))*4*a.deslocamento
     fx,fy=f[...,0],f[...,1]
     At=cv2.remap(A,xx-t*fx,yy-t*fy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
     Bt=cv2.remap(B,xx+(1-t)*fx,yy+(1-t)*fy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
-    w=ss(t); out=(At.astype(np.float32)*(1-w)+Bt.astype(np.float32)*w)
+    w=t*t*t*(t*(t*6-15)+10); out=(At.astype(np.float32)*(1-w)+Bt.astype(np.float32)*w)
     return out.astype(np.uint8)
 rng=np.random.default_rng(3)
 def campo():
