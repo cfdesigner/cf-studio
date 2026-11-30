@@ -177,6 +177,13 @@ Coluna 4: vista de costas (corpo inteiro)
 Aspect ratio: 16:9""",
       },
       {
+        "id": "folha-criatura-4-paineis", "titulo": "Folha de referência de criatura em 4 painéis",
+        "quando": "Criatura já criada (imagem 1) que precisa de folha: busto de frente, perfil, corpo sem cabeça e costas.",
+        "ferramentas": ["Imagem de referência (imagem 1)"],
+        "texto": """Character reference sheet of the exact same creature from image 1, one single 16:9 image divided into 4 clean panels on a plain smooth grey background, neutral uniform soft light, no shadows on the background, no text, no labels. Panel 1 (large): front view bust of the creature, head and shoulders, face fully visible with the long white beard, wet ancient eyes and wrinkled reptilian skin in sharp detail. Panel 2 (large): side profile view bust of the same creature, facing left, showing the beak, beard and the edge of the carapace in sharp detail. Panel 3: full body front view cropped at the neck, no head, showing the hunched body, ragged jute cloak, medallion, rope, scrolls, tassels, clawed hands and feet, and the fossilized wood staff. Panel 4: full body back view with head, showing the whole carapace covered in carved runes, the scrolls tied to the shell, the cloak, the staff and the feet. Keep every material, color, texture, rune and accessory identical to image 1. Realistic documentary photo quality, no illustration, no effects.""",
+        "dica": "Os detalhes de cada painel (barba, carapaça, manto, cajado) são da criatura do exemplo. Para outra criatura, troque só essas descrições e mantenha a estrutura dos 4 painéis.",
+      },
+      {
         "id": "banco-ambiente", "titulo": "Banco de ambiente",
         "quando": "O mesmo cenário em vários ângulos, sem personagem.",
         "ferramentas": ["Imagem de referência"],
