@@ -206,6 +206,11 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 - [ ] **[dono]** Escolher o primeiro assunto para aplicar a estrutura (preencher o mapa de momentum, storyboard e aprovação antes de montar)
 - [ ] **[dono + Claude]** Depois de postar, anotar retenção aos 3 s, tempo médio e envios para calibrar a skill
 
+### Prompt Master (materiais/prompt-master)
+
+- [x] **[Claude]** Documento `Prompt_Master.docx` virou página HTML no visual CF Designer (20 prompts em 5 seções, copiar com um clique, busca, tema claro/escuro), em `materiais/prompt-master/`; publicada como artefato privado: https://claude.ai/artifact/5wuDcJ3xTrRDw6qnMHLpvz
+- [ ] **[dono]** Conferir o "Lente cine 12.8" do Upscale 2 (provavelmente f/2.8), compartilhar o artefato com quem for receber (ele é privado) e dizer se quer mais prompts ou outra organização das seções
+
 ## Regras que valem para tudo
 
 Estão no `CLAUDE.md`: sem ponto final nas legendas, sem barras de REC, visual limpo e premium, aprovar escolhas de estilo antes de renderizar, nunca versionar vídeos.
