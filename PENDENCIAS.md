@@ -210,6 +210,9 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 
 - [x] **[Claude]** Documento `Prompt_Master.docx` virou página HTML no visual CF Designer (20 prompts em 5 seções, copiar com um clique, busca, tema claro/escuro), em `materiais/prompt-master/`; publicada como artefato privado: https://claude.ai/artifact/5wuDcJ3xTrRDw6qnMHLpvz
 - [ ] **[dono]** Conferir o "Lente cine 12.8" do Upscale 2 (provavelmente f/2.8), compartilhar o artefato com quem for receber (ele é privado) e dizer se quer mais prompts ou outra organização das seções
+- [x] **[Claude]** Imagem de teste da versão visual (Seedream 5.5, 1k, **25 créditos**, autorizada pelo dono): mamute congelado na caverna de gelo, em `materiais/prompt-master/imagens/foto-pessoas-reais.png`
+- [ ] **[dono]** Aprovar o estilo da imagem de teste e dizer quantas imagens gerar (essenciais ~8 ou uma por prompt, 21). Cada prompt terá um personagem criativo diferente, relacionado ao que o prompt pede (decisão do dono). Só gero depois do "pode", com custo mostrado
+- [ ] **[Claude]** Montar `prompt-master-visual.html` (versão limpa, imagem em destaque, prompt recolhido) mantendo a versão atual como está
 
 ## Regras que valem para tudo
 
