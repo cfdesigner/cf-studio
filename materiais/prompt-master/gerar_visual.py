@@ -35,12 +35,12 @@ for s in SECOES:
                           "d": p.get("dica",""), "tags": p["ferramentas"]}
         classe = "vertical" if p["id"] == "ficha-2x2" else ""
         figura = f'<img loading="lazy" alt="{html.escape(p["titulo"])}" src="{src}">' if src else '<div class="sem"></div>'
-        cards.append(f'''<article class="card {classe}"><button class="abrir" data-id="{p["id"]}" aria-label="Ver prompt: {html.escape(p["titulo"])}"><div class="foto">{figura}</div></button>
+        cards.append(f'''<article class="card {classe}" id="{p["id"]}-card"><button class="abrir" data-id="{p["id"]}" aria-label="Ver prompt: {html.escape(p["titulo"])}"><div class="foto">{figura}</div></button>
 <div class="info"><h3>{html.escape(p["titulo"])}</h3><p>{html.escape(p["quando"])}</p>
 <div class="linha"><button class="ver" data-id="{p["id"]}">Ver prompt</button><button class="copiar" data-id="{p["id"]}">Copiar</button></div></div></article>''')
     secoes.append(f'''<section id="{s["id"]}"><div class="topo-sec"><span class="num">{s["numero"]}</span><div><h2>{html.escape(s["titulo"])}</h2><p>{html.escape(s["resumo"])}</p></div></div><div class="grade">{"".join(cards)}</div></section>''')
 
-mos = "".join(f'<img alt="" src="{m}">' for m in mosaico[:6])
+hero_img = img("foto-pessoas")
 J = json.dumps(dados, ensure_ascii=False).replace("</", "<\\/")
 
 HTML = f'''<!doctype html>
@@ -52,19 +52,23 @@ HTML = f'''<!doctype html>
 --display:"Bebas Neue",Oswald,Impact,sans-serif;--head:"Montserrat","Segoe UI",system-ui,sans-serif;--body:"Lato","Open Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:dark}}
 :root[data-theme="light"]{{--void:#f3f4f5;--surface:#fff;--line:#d6dade;--line-strong:#7d858e;--ink:#0b0c0e;--muted:#545c66;--amber-text:#855d12;--amber-soft:#f6ead0;--logo:invert(1);color-scheme:light}}
 *{{box-sizing:border-box}} html{{scroll-behavior:smooth;scroll-padding-top:68px}}
-body{{margin:0;background:var(--void);color:var(--ink);font:16px/1.55 var(--body);padding:0 max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}}
+body{{overflow-x:clip;margin:0;background:var(--void);color:var(--ink);font:16px/1.55 var(--body);padding:0 max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}}
 .wrap{{max-width:1180px;margin:0 auto}}
 h1,h2,h3{{font-family:var(--head);margin:0;text-wrap:balance}}
 .eyebrow{{font:600 12px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--amber-text)}}
 .top{{display:flex;justify-content:space-between;align-items:center;padding-top:22px}}
 .top img{{height:28px;filter:var(--logo)}}
 .tema{{font:600 12px var(--head);background:none;color:var(--muted);border:1px solid var(--line-strong);border-radius:999px;padding:7px 14px;cursor:pointer}}
-.hero{{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:48px 0 40px}}
-h1{{font-family:var(--display);font-weight:400;font-size:clamp(56px,11vw,120px);line-height:.88;margin-top:12px}} h1 em{{font-style:normal;color:var(--amber)}}
-.hero p{{color:var(--muted);max-width:44ch;margin:18px 0 0}}
-.mos{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}}
-.mos img{{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line)}}
-.mos img:nth-child(2){{transform:translateY(18px)}} .mos img:nth-child(5){{transform:translateY(18px)}}
+.heroFull{{position:relative;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;isolation:isolate;min-height:min(78vh,640px);display:flex}}
+.heroFull>.wrap{{position:relative;width:100%;padding-inline:16px;display:flex;flex-direction:column}}
+.bg{{position:absolute;inset:0;z-index:-1;background:var(--void)}}
+.bg img{{position:absolute;right:0;top:0;height:100%;width:72%;object-fit:cover;object-position:50% 55%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%);mask-image:linear-gradient(90deg,transparent 0,#000 28%)}}
+.bg::after{{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--void) 0,var(--void) 26%,color-mix(in srgb,var(--void) 55%,transparent) 48%,transparent 74%),linear-gradient(0deg,var(--void) 0,transparent 30%),linear-gradient(180deg,color-mix(in srgb,var(--void) 70%,transparent),transparent 22%)}}
+.hero{{flex:1;display:flex;align-items:center;padding:40px 0 96px}}
+h1{{font-family:var(--display);font-weight:400;font-size:clamp(64px,12vw,132px);line-height:.88;margin-top:12px}} h1 em{{font-style:normal;color:var(--amber)}}
+.hero p{{color:var(--ink);opacity:.82;max-width:40ch;margin:18px 0 0}}
+.legenda-foto{{display:inline-block;margin-top:22px;font:600 11px var(--head);letter-spacing:.06em;color:var(--muted);border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px;text-decoration:none}}
+.legenda-foto:hover{{color:var(--amber-text);border-color:var(--amber)}}
 .barra{{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--void) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line);margin:0 -16px;padding:10px 16px}}
 .barra nav{{max-width:1180px;margin:0 auto;display:flex;gap:6px;flex-wrap:wrap}}
 .barra a{{font:600 12px var(--head);color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}} .barra a:hover{{color:var(--amber-text);border-color:var(--amber)}}
@@ -97,14 +101,15 @@ pre{{margin:0;background:var(--void);border:1px solid var(--line);border-radius:
 details summary{{cursor:pointer;font:600 13px var(--head);color:var(--amber-text)}} details pre{{margin-top:8px}}
 .fechar{{position:absolute;top:10px;right:10px;font:600 12px var(--head);background:var(--void);color:var(--ink);border:1px solid var(--line-strong);border-radius:999px;padding:6px 12px;cursor:pointer;z-index:2}}
 footer{{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}}
-@media(max-width:820px){{.hero{{grid-template-columns:1fr}} .dg{{grid-template-columns:1fr}} .barra nav{{flex-wrap:nowrap;overflow-x:auto}} .barra a{{white-space:nowrap}} .barra{{position:static}} html{{scroll-padding-top:12px}}}}
+@media(max-width:820px){{.bg img{{width:100%;object-position:62% 50%;-webkit-mask-image:none;mask-image:none}} .bg::after{{background:linear-gradient(0deg,var(--void) 0,color-mix(in srgb,var(--void) 70%,transparent) 45%,color-mix(in srgb,var(--void) 35%,transparent) 100%)}} .heroFull{{min-height:560px}} .dg{{grid-template-columns:1fr}} .barra nav{{flex-wrap:nowrap;overflow-x:auto}} .barra a{{white-space:nowrap}} .barra{{position:static}} html{{scroll-padding-top:12px}}}}
+@media(min-width:1213px){{.heroFull>.wrap{{padding-inline:0}}}}
 @media(prefers-reduced-motion:reduce){{.foto img{{transition:none}} html{{scroll-behavior:auto}}}}
 </style></head><body>
-<div class="wrap">
-<div class="top"><img alt="CF Designer" src="data:image/png;base64,{logo64}"><button class="tema" id="tema" type="button">Tema claro</button></div>
+<header class="heroFull"><div class="bg"><img alt="Mamute da era do gelo congelado em uma caverna de gelo" src="{hero_img}"></div>
+<div class="wrap"><div class="top"><img alt="CF Designer" src="data:image/png;base64,{logo64}"><button class="tema" id="tema" type="button">Tema claro</button></div>
 <div class="hero"><div><span class="eyebrow">CF Designer · Versão visual</span><h1>PROMPT<br><em>MASTER</em></h1>
-<p>{total} prompts de IA, cada um com uma imagem de exemplo para você ver o que ele faz. Clique na imagem para ver o prompt e copiar.</p></div>
-<div class="mos">{mos}</div></div></div>
+<p>{total} prompts de IA, cada um com uma imagem de exemplo para você ver o que ele faz. Clique na imagem para ver o prompt e copiar.</p>
+<a class="legenda-foto" href="#foto-pessoas-card">Foto: prompt de foto realista</a></div></div></div></header>
 <div class="barra"><nav>{"".join(nav)}</nav></div>
 <div class="wrap">{"".join(secoes)}
 <footer><span>CF Designer · Prompt Master</span><span>Imagens de exemplo geradas por IA</span></footer></div>
