@@ -62,7 +62,8 @@ h1,h2,h3{{font-family:var(--head);margin:0;text-wrap:balance}}
 .heroFull{{position:relative;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;isolation:isolate;min-height:min(78vh,640px);display:flex}}
 .heroFull>.wrap{{position:relative;width:100%;padding-inline:16px;display:flex;flex-direction:column}}
 .bg{{position:absolute;inset:0;z-index:-1;background:var(--void)}}
-.bg img{{position:absolute;right:0;top:0;height:100%;width:72%;object-fit:cover;object-position:50% 55%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%);mask-image:linear-gradient(90deg,transparent 0,#000 28%)}}
+.bg{{--fx:36%;--fy:33%;--cx:50%;--cy:50%;--alt:100%}}
+.bg img{{position:absolute;left:var(--cx);top:var(--cy);height:var(--alt);width:auto;max-width:none;transform:translate(calc(-1 * var(--fx)),calc(-1 * var(--fy)));display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 78%,transparent 100%);mask-composite:intersect}}
 .bg::after{{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--void) 0,var(--void) 26%,color-mix(in srgb,var(--void) 55%,transparent) 48%,transparent 74%),linear-gradient(0deg,var(--void) 0,transparent 30%),linear-gradient(180deg,color-mix(in srgb,var(--void) 70%,transparent),transparent 22%)}}
 .hero{{flex:1;display:flex;align-items:center;padding:40px 0 96px}}
 h1{{font-family:var(--display);font-weight:400;font-size:clamp(64px,12vw,132px);line-height:.88;margin-top:12px}} h1 em{{font-style:normal;color:var(--amber)}}
@@ -101,7 +102,7 @@ pre{{margin:0;background:var(--void);border:1px solid var(--line);border-radius:
 details summary{{cursor:pointer;font:600 13px var(--head);color:var(--amber-text)}} details pre{{margin-top:8px}}
 .fechar{{position:absolute;top:10px;right:10px;font:600 12px var(--head);background:var(--void);color:var(--ink);border:1px solid var(--line-strong);border-radius:999px;padding:6px 12px;cursor:pointer;z-index:2}}
 footer{{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}}
-@media(max-width:820px){{.bg img{{width:100%;object-position:62% 50%;-webkit-mask-image:none;mask-image:none}} .bg::after{{background:linear-gradient(0deg,var(--void) 0,color-mix(in srgb,var(--void) 70%,transparent) 45%,color-mix(in srgb,var(--void) 35%,transparent) 100%)}} .heroFull{{min-height:560px}} .dg{{grid-template-columns:1fr}} .barra nav{{flex-wrap:nowrap;overflow-x:auto}} .barra a{{white-space:nowrap}} .barra{{position:static}} html{{scroll-padding-top:12px}}}}
+@media(max-width:820px){{.bg{{--cy:30%;--alt:78%}} .bg::after{{background:linear-gradient(0deg,var(--void) 0,color-mix(in srgb,var(--void) 80%,transparent) 42%,transparent 72%)}} .heroFull{{min-height:600px}} .hero{{align-items:flex-end;padding:40px 0 48px}} .dg{{grid-template-columns:1fr}} .barra nav{{flex-wrap:nowrap;overflow-x:auto}} .barra a{{white-space:nowrap}} .barra{{position:static}} html{{scroll-padding-top:12px}}}}
 @media(min-width:1213px){{.heroFull>.wrap{{padding-inline:0}}}}
 @media(prefers-reduced-motion:reduce){{.foto img{{transition:none}} html{{scroll-behavior:auto}}}}
 </style></head><body>
