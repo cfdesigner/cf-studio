@@ -275,15 +275,15 @@ Create a professional, ultra-detailed character reference sheet featuring the ex
 
 2. **SIDE PROFILE PORTRAIT:** Head and shoulders, perfect 90-degree side profile, looking straight ahead, clearly showing the forehead, nose, lips, chin, jawline, ears, and facial silhouette.
 
-3. **FULL BODY — FRONT VIEW:** Entire character from head to toe, standing upright in a natural neutral pose, facing directly toward the camera, arms slightly separated from the torso, feet visible, anatomically accurate proportions.
+3. **FULL BODY — FRONT VIEW (NO HEAD):** The character's body from the neck down to the feet, cropped at the neck so that the head and face are NOT visible, standing upright in a natural neutral pose, facing directly toward the camera, arms slightly separated from the torso, feet visible, anatomically accurate proportions.
 
-4. **FULL BODY — BACK VIEW:** The exact same character seen directly from behind, standing upright in the same neutral pose, showing the complete hairstyle, clothing, body proportions, and all back details.
+4. **FULL BODY — BACK VIEW (NO HEAD):** The exact same character seen directly from behind, from the neck down to the feet, cropped at the neck so that the head is NOT visible, standing upright in the same neutral pose, showing the clothing, body proportions, and all back details.
 
 5. **EXTREME CLOSE-UP OF THE EYES:** Extremely detailed macro close-up of both eyes, revealing iris patterns, pupils, eyelashes, eyelids, skin texture, subtle reflections, and realistic eye anatomy.
 
 **CHARACTER CONSISTENCY:**
 
-All five views must depict the exact same individual. Preserve identical facial identity, bone structure, eye shape, eye color, skin tone, hairstyle, hair color, age, body proportions, clothing, accessories, and distinctive characteristics across every view. The side profile must accurately match the frontal portrait. The full-body views must correspond precisely to the same character shown in the portraits.
+All five views must depict the exact same individual. Preserve identical facial identity, bone structure, eye shape, eye color, skin tone, hairstyle, hair color, age, body proportions, clothing, accessories, and distinctive characteristics across every view. The side profile must accurately match the frontal portrait. The full-body views must correspond precisely to the body, clothing and accessories of the same character shown in the portraits. The FRONT FACE PORTRAIT is the main and most detailed reference of the face and must be the sharpest, closest and best-lit view of the sheet; the face must be identifiable only through the portraits and the eyes close-up, never through the full-body views.
 
 **VISUAL STYLE:**
 
@@ -295,13 +295,14 @@ Uniform neutral gray seamless studio background, matte gray surface, no gradient
 
 **COMPOSITION:**
 
-Five clearly separated panels in a single horizontal character reference sheet, aligned in a precise grid with consistent spacing. Each view must be fully visible, correctly framed, and free from overlap. Portraits must not be cropped incorrectly. Full-body views must show the entire figure, including the feet. Eye close-up must be large enough to reveal intricate details.
+Five clearly separated panels in a single horizontal character reference sheet, aligned in a precise grid with consistent spacing. Each view must be fully visible, correctly framed, and free from overlap. Portraits must not be cropped incorrectly. Full-body views must show the body from the neck down to the feet, with NO head and NO face visible. Eye close-up must be large enough to reveal intricate details.
 
 **STRICT REQUIREMENTS:**
 
-No different characters, no facial identity changes, no alternate outfits, no extra limbs, no duplicated body parts, no distorted anatomy, no inconsistent hairstyles, no perspective distortion, no text, no labels, no watermarks, no decorative elements. Maintain strict identity consistency across all five views.
+No different characters, no facial identity changes, no alternate outfits, no head or face visible in the two full-body views, no extra limbs, no duplicated body parts, no distorted anatomy, no inconsistent hairstyles, no perspective distortion, no text, no labels, no watermarks, no decorative elements. Maintain strict identity consistency across all five views.
 
 Professional character turnaround sheet, clean production-ready reference, designed for AI image generation, character replacement, animation, and cinematic video production.""",
+        "dica": "Nos corpos inteiros a cabeça fica de fora de propósito: a referência do rosto vem só dos retratos, principalmente o frontal, que é o mais próximo e nítido da folha.",
       },
     ],
   },
