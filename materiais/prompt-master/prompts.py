@@ -61,8 +61,7 @@ Mantenha a mesma composição, cenário e ação, melhorando apenas os detalhes 
 
 A luz é realista, sempre gravada do lado da sombra, como em um documentário.
 
-Lente cine 12.8 com aberração cromática.""",
-        "dica": "No original está \"12.8\". Provavelmente é f/2.8: confira antes de depender disso.",
+Lente cine f2.8 com aberração cromática.""",
       },
       {
         "id": "upscale-3", "titulo": "Upscale 3: rosto do personagem",
@@ -96,7 +95,7 @@ Descrição do cenário: Ele está dentro uma caverna de gelo
 Iluminação: A luz é profissional, suave, e muito nítida, levemente escura e dramática
 
 Consistência: Mantendo as proporções do rosto, olhos, boca, formato do corpo e tamanho de cabelo, estilo de pele, e proporção da cabeça com o corpo, exatamente como na referência, com traços fiéis à realidade. Apenas mude a ação para posição que foi pedido.""",
-        "dica": "O exemplo do mamute mostra o preenchimento. Troque tipo de imagem, ação e cenário. No original, \"troços fiel\" provavelmente é \"traços fiéis\", ajustado aqui.",
+        "dica": "O exemplo do mamute mostra o preenchimento. Troque tipo de imagem, ação e cenário.",
       },
       {
         "id": "cenas-4", "titulo": "Cenas: 4 planos da mesma história",
@@ -138,7 +137,6 @@ Mantenha os personagens, proporção e formatos bem fiéis. Apenas mude a ação
 
 Quero texturas no personagem na pele, leves imperfeições, textura na roupa e brilhos realistas. Câmera alexa com lente 35mm f1.8 com aberração cromática.
 Fundo branco""",
-        "dica": "No original estava \"Fundo banco\"; corrigido para \"Fundo branco\".",
       },
       {
         "id": "banco-rosto", "titulo": "Banco de ângulos do rosto",

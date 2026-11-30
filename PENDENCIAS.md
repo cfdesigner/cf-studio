@@ -209,7 +209,8 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 ### Prompt Master (materiais/prompt-master)
 
 - [x] **[Claude]** Documento `Prompt_Master.docx` virou página HTML no visual CF Designer (20 prompts em 5 seções, copiar com um clique, busca, tema claro/escuro), em `materiais/prompt-master/`; publicada como artefato privado: https://claude.ai/artifact/5wuDcJ3xTrRDw6qnMHLpvz
-- [ ] **[dono]** Conferir o "Lente cine 12.8" do Upscale 2 (provavelmente f/2.8), compartilhar o artefato com quem for receber (ele é privado) e dizer se quer mais prompts ou outra organização das seções
+- [x] **[dono]** Conferido em 30/11/2026: "f2.8", "traços fiéis" e "fundo branco" corretos, observações removidas dos cards
+- [ ] **[dono]** Compartilhar os artefatos com quem for receber (o visual é privado; o de texto está com link aberto) e dizer se quer mais prompts ou outra organização das seções
 - [x] **[Claude]** Imagem de teste da versão visual (Seedream 5.5, 1k, **25 créditos**, autorizada pelo dono): mamute congelado na caverna de gelo, em `materiais/prompt-master/imagens/foto-pessoas-reais.png`
 - [x] **[Claude + dono]** Estilo aprovado e 21 imagens (uma por prompt, personagens diferentes) geradas em 30/11/2026: 21 × 25 = **525 créditos** + 25 do banco de emoções refeito (o 1º, de raposa, foi bloqueado pelo filtro) = ~550 no total
 - [x] **[Claude]** `prompt-master-visual.html` montado (imagem em destaque, prompt abre ao clicar, copiar), versão de texto mantida. Publicada como segundo artefato

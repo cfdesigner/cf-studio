@@ -27,7 +27,6 @@ Trechos entre `[colchetes]` ou `{chaves}` aparecem em âmbar na página: são os
 
 ## Ajustes feitos no texto original
 
-- "Fundo banco" virou "Fundo branco" (banco de emoções).
-- "troços fiel à realidade" virou "traços fiéis à realidade" (foto de pessoas reais).
 - "deixa o fundo branco" virou "deixe o fundo branco" (banco de objeto).
-- **Para o dono conferir:** no Upscale 2 está "Lente cine 12.8" (provavelmente f/2.8); mantido como no original.
+- Upscale 2: "Lente cine 12.8" confirmada pelo dono como **f2.8** e corrigida.
+- Foto de pessoas reais: "traços fiéis" confirmado pelo dono. Banco de emoções: "Fundo branco" confirmado.
