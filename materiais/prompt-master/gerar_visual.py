@@ -30,14 +30,23 @@ for s in SECOES:
         total += 1
         src = img(p["id"])
         if p["id"] in ("foto-pessoas","banco-emocao","folha-personagem-4-paineis","retexture","mudanca-estilo","personagem-fala") and src: mosaico.append(src)
+        est = None
+        if p.get("estilos"):
+            est = []
+            for i, e in enumerate(p["estilos"]):
+                est.append({"t": e["titulo"], "d": e.get("descricao", ""), "v": [{"r": r, "h": render(tx), "p": tx} for r, tx in e["versoes"]]})
+            dados[p["id"] + "__estilos"] = est
         dados[p["id"]] = {"t": p["titulo"], "q": p["quando"], "p": p["texto"], "h": render(p["texto"]),
                           "tr": render(p["traducao"]) if p.get("traducao") else "", "trt": p.get("traducao",""),
-                          "d": p.get("dica",""), "tags": p["ferramentas"]}
+                          "d": p.get("dica",""), "tags": p["ferramentas"], "est": bool(est)}
         classe = "vertical" if p["id"] == "ficha-2x2" else ""
-        figura = f'<img loading="lazy" alt="{html.escape(p["titulo"])}" src="{src}">' if src else '<div class="sem"></div>'
+        if p.get("estilos"):
+            figura = f'<div class="tile"><b>{len(p["estilos"])}</b><span>ESTILOS<br>ARTÍSTICOS</span></div>'
+        else:
+            figura = f'<img loading="lazy" alt="{html.escape(p["titulo"])}" src="{src}">'
         cards.append(f'''<article class="card {classe}" id="{p["id"]}-card"><button class="abrir" data-id="{p["id"]}" aria-label="Ver prompt: {html.escape(p["titulo"])}"><div class="foto">{figura}</div></button>
 <div class="info"><h3>{html.escape(p["titulo"])}</h3><p>{html.escape(p["quando"])}</p>
-<div class="linha"><button class="ver" data-id="{p["id"]}">Ver prompt</button><button class="copiar" data-id="{p["id"]}">Copiar</button></div></div></article>''')
+<div class="linha"><button class="ver" data-id="{p["id"]}">{"Ver estilos" if p.get("estilos") else "Ver prompt"}</button>{"" if p.get("estilos") else f'<button class="copiar" data-id="{p["id"]}">Copiar</button>'}</div></div></article>''')
     secoes.append(f'''<section id="{s["id"]}"><div class="topo-sec"><span class="num">{s["numero"]}</span><div><h2>{html.escape(s["titulo"])}</h2><p>{html.escape(s["resumo"])}</p></div></div><div class="grade">{"".join(cards)}</div></section>''')
 
 hero_img = img("foto-pessoas")
@@ -93,7 +102,7 @@ dialog::backdrop{{background:rgba(0,0,0,.72)}}
 .dg{{display:grid;grid-template-columns:1.1fr 1fr}}
 .dg .im{{background:#050506;display:flex;align-items:center}} .dg .im img{{width:100%;display:block}}
 .dg .tx{{padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}}
-.dg h3{{font-size:20px}} .dg .q{{color:var(--muted);font-size:14px;margin:0}}
+.dg h3{{font-size:20px;padding-right:76px}} .dg .q{{color:var(--muted);font-size:14px;margin:0}}
 .tags{{display:flex;gap:6px;flex-wrap:wrap}} .tag{{font:600 11px var(--head);color:#7cbccb;border:1px solid var(--line-strong);border-radius:999px;padding:3px 10px}}
 :root[data-theme="light"] .tag{{color:#0f4c5c}}
 pre{{margin:0;background:var(--void);border:1px solid var(--line);border-radius:10px;padding:14px;font:12.5px/1.65 var(--mono);white-space:pre-wrap;word-break:break-word;max-height:46vh;overflow:auto}}
@@ -101,6 +110,14 @@ pre{{margin:0;background:var(--void);border:1px solid var(--line);border-radius:
 .dica{{font-size:13px;color:var(--muted);border-left:2px solid var(--amber);padding-left:12px;margin:0}}
 details summary{{cursor:pointer;font:600 13px var(--head);color:var(--amber-text)}} details pre{{margin-top:8px}}
 .fechar{{position:absolute;top:10px;right:10px;font:600 12px var(--head);background:var(--void);color:var(--ink);border:1px solid var(--line-strong);border-radius:999px;padding:6px 12px;cursor:pointer;z-index:2}}
+.tile{{width:100%;height:100%;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:radial-gradient(circle at 30% 20%,#2a2112,#0b0c0e 70%);text-align:center}}
+.tile b{{font:400 clamp(90px,14vw,130px)/.9 var(--display);color:var(--amber)}} .tile span{{font:600 12px/1.5 var(--head);letter-spacing:.24em;color:#eef2f5;opacity:.85}}
+#d-est{{display:flex;flex-direction:column;gap:8px;max-height:56vh;overflow:auto}}
+.estilo{{background:var(--void);border:1px solid var(--line);border-radius:10px;padding:0 14px}} .estilo[open]{{border-color:var(--line-strong);padding-bottom:14px}}
+.estilo summary{{cursor:pointer;font:600 13.5px var(--head);padding:11px 0;display:flex;gap:12px;align-items:baseline}} .estilo summary .n{{font:400 20px/1 var(--display);color:var(--amber)}}
+.estilo .desc{{margin:0 0 8px;font-size:13px;color:var(--muted)}}
+.versao{{margin-top:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}} .versao pre{{width:100%;max-height:200px}}
+.cpe{{font:600 12.5px var(--head);border-radius:999px;padding:7px 16px;cursor:pointer;border:1px solid var(--amber);background:none;color:var(--amber-text)}} .cpe.ok{{background:var(--amber-soft)}}
 footer{{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}}
 @media(max-width:820px){{.bg{{--alt:85%}} .bg::after{{background:linear-gradient(0deg,var(--void) 0,color-mix(in srgb,var(--void) 80%,transparent) 42%,transparent 72%)}} .heroFull{{min-height:600px}} .hero{{align-items:flex-end;padding:40px 0 48px}} .dg{{grid-template-columns:1fr}} .barra nav{{flex-wrap:nowrap;overflow-x:auto}} .barra a{{white-space:nowrap}} .barra{{position:static}} html{{scroll-padding-top:12px}}}}
 @media(min-width:1213px){{.heroFull>.wrap{{padding-inline:0}}}}
@@ -114,7 +131,7 @@ footer{{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:
 <div class="barra"><nav>{"".join(nav)}</nav></div>
 <div class="wrap">{"".join(secoes)}
 <footer><span>CF Designer · Prompt Master</span><span>Imagens de exemplo geradas por IA</span></footer></div>
-<dialog id="dlg"><button class="fechar" id="fechar" type="button">Fechar</button><div class="dg"><div class="im"><img id="d-img" alt=""></div><div class="tx"><h3 id="d-t"></h3><p class="q" id="d-q"></p><div class="tags" id="d-tags"></div><pre id="d-p"></pre><p class="dica" id="d-d"></p><div class="linha"><button class="ver" id="d-copiar" type="button">Copiar prompt</button></div><details id="d-trw"><summary>Tradução em português</summary><pre id="d-tr"></pre></details></div></div></dialog>
+<dialog id="dlg"><button class="fechar" id="fechar" type="button">Fechar</button><div class="dg"><div class="im"><img id="d-img" alt=""><div class="tile" id="d-tile" style="display:none"></div></div><div class="tx"><h3 id="d-t"></h3><p class="q" id="d-q"></p><div class="tags" id="d-tags"></div><pre id="d-p"></pre><div id="d-est"></div><p class="dica" id="d-d"></p><div class="linha"><button class="ver" id="d-copiar" type="button">Copiar prompt</button></div><details id="d-trw"><summary>Tradução em português</summary><pre id="d-tr"></pre></details></div></div></dialog>
 <script type="application/json" id="dados">{J}</script>
 <script>
 (function(){{
@@ -122,13 +139,22 @@ var D=JSON.parse(document.getElementById('dados').textContent),atual=null,dlg=do
 function copiar(t){{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);return new Promise(function(ok,er){{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{{document.execCommand('copy')?ok():er()}}catch(e){{er()}}a.remove()}})}}
 function flash(b,txt){{var r=b.textContent;b.textContent=txt;b.classList.add('ok');setTimeout(function(){{b.textContent=r;b.classList.remove('ok')}},1500)}}
 function abrir(id){{var d=D[id];atual=id;
- document.getElementById('d-img').src=document.querySelector('.abrir[data-id="'+id+'"] img').src;document.getElementById('d-t').textContent=d.t;document.getElementById('d-q').textContent=d.q;
+ var im=document.querySelector('.abrir[data-id="'+id+'"] img'),tl=document.querySelector('.abrir[data-id="'+id+'"] .tile'),di=document.getElementById('d-img'),dt=document.getElementById('d-tile');
+ di.style.display=im?'':'none';if(im)di.src=im.src;dt.style.display=im?'none':'flex';dt.innerHTML=tl?tl.innerHTML:'';
+ var es=D[id+'__estilos'],box=document.getElementById('d-est');box.innerHTML='';
+ document.getElementById('d-p').style.display=es?'none':'';document.getElementById('d-copiar').style.display=es?'none':'';
+ if(es){{es.forEach(function(e,i){{var x=document.createElement('details');x.className='estilo';
+   var sm=document.createElement('summary');sm.innerHTML='<span class="n">'+('0'+(i+1)).slice(-2)+'</span>';sm.appendChild(document.createTextNode(e.t));x.appendChild(sm);
+   if(e.d){{var pd=document.createElement('p');pd.className='desc';pd.textContent=e.d;x.appendChild(pd)}}
+   e.v.forEach(function(v,j){{var w=document.createElement('div');w.className='versao';var r=document.createElement('span');r.className='eyebrow';r.textContent=v.r;var pr=document.createElement('pre');pr.innerHTML=v.h;var b=document.createElement('button');b.type='button';b.className='cpe';b.textContent='Copiar';b.dataset.i=i;b.dataset.j=j;w.appendChild(r);w.appendChild(pr);w.appendChild(b);x.appendChild(w)}});
+   box.appendChild(x)}})}}document.getElementById('d-t').textContent=d.t;document.getElementById('d-q').textContent=d.q;
  document.getElementById('d-tags').innerHTML=d.tags.map(function(t){{var s=document.createElement('span');s.className='tag';s.textContent=t;return s.outerHTML}}).join('');
  document.getElementById('d-p').innerHTML=d.h;
  var dc=document.getElementById('d-d');dc.textContent=d.d;dc.style.display=d.d?'':'none';
  var w=document.getElementById('d-trw');w.style.display=d.tr?'':'none';w.open=false;document.getElementById('d-tr').innerHTML=d.tr;
  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}}
 document.addEventListener('click',function(e){{
+ var ce=e.target.closest('.cpe');if(ce){{copiar(D[atual+'__estilos'][ce.dataset.i].v[ce.dataset.j].p).then(function(){{flash(ce,'Copiado')}});return}}
  var b=e.target.closest('.abrir,.ver,.copiar');
  if(b&&b.dataset.id){{ if(b.classList.contains('copiar'))copiar(D[b.dataset.id].p).then(function(){{flash(b,'Copiado')}}); else abrir(b.dataset.id); return}}
  if(e.target===dlg)dlg.close()}});

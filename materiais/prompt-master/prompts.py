@@ -1,3 +1,5 @@
+from estilos import ESTILOS
+
 # Dados do Prompt Master. Edite aqui e rode: python3 gerar.py
 # Campos: id, titulo, quando (quando usar), ferramentas (lista), texto, traducao (opcional), dica (opcional)
 # Trechos em [COLCHETES] ou {CHAVES} viram campos destacados no HTML (o que você troca antes de usar).
@@ -25,6 +27,13 @@ SECOES = [
 
 [Melhorar estética de câmera] Lente cine f1.8 com aberração cromática.""",
         "dica": "Troque só o estilo e a descrição da cena. Os outros blocos ficam iguais em todos os pedidos.",
+      },
+      {
+        "id": "estilos-artisticos", "titulo": "Banco de estilos artísticos para animação",
+        "quando": "Escolha um estilo de referência (massinha, 3D pintado, vetorial, relevo de pedra...) e cole junto do seu pedido.",
+        "ferramentas": ["Qualquer gerador de imagem ou vídeo"],
+        "texto": "", "estilos": ESTILOS,
+        "dica": "Abra o estilo e copie o prompt dele. Depois junte com a descrição da sua cena.",
       },
     ],
   },

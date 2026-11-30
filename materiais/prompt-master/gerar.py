@@ -36,13 +36,28 @@ for s in SECOES:
 <pre>{render(p["traducao"])}</pre>
 <button class="copiar" data-id="{p["id"]}-pt">Copiar tradução</button></details>'''
         dica = f'<p class="dica"><b>Dica</b> {html.escape(p["dica"])}</p>' if p.get("dica") else ""
-        busca = html.escape((p["titulo"] + " " + p["quando"] + " " + p["texto"]).lower(), quote=True)
+        corpo = f'<pre>{render(p["texto"])}</pre>'
+        acoes = f'<div class="acoes"><button class="copiar" data-id="{p["id"]}">Copiar prompt</button></div>'
+        extra_busca = ""
+        if p.get("estilos"):
+            itens = []
+            for i, e in enumerate(p["estilos"]):
+                vs = []
+                for j, (rot, tx) in enumerate(e["versoes"]):
+                    textos[f'{p["id"]}-{i}-{j}'] = tx
+                    extra_busca += " " + e["titulo"] + " " + tx
+                    vs.append(f'<div class="versao"><span class="eyebrow">{html.escape(rot)}</span><pre>{render(tx)}</pre><button class="copiar" data-id="{p["id"]}-{i}-{j}">Copiar</button></div>')
+                desc = f'<p class="desc">{html.escape(e["descricao"])}</p>' if e.get("descricao") else ""
+                itens.append(f'<details class="estilo"><summary><span class="n">{i+1:02d}</span>{html.escape(e["titulo"])}</summary>{desc}{"".join(vs)}</details>')
+            corpo = f'<div class="estilos">{"".join(itens)}</div>'
+            acoes = ""
+        busca = html.escape((p["titulo"] + " " + p["quando"] + " " + p["texto"] + extra_busca).lower(), quote=True)
         cards.append(f'''<article class="card" id="{p["id"]}" data-busca="{busca}">
 <header><h3>{html.escape(p["titulo"])}</h3><div class="tags">{tags}</div></header>
 <p class="quando">{html.escape(p["quando"])}</p>
-<pre>{render(p["texto"])}</pre>
+{corpo}
 {dica}
-<div class="acoes"><button class="copiar" data-id="{p["id"]}">Copiar prompt</button></div>
+{acoes}
 {trad}
 </article>''')
     secoes_html.append(f'''<section id="{s["id"]}" class="secao">
@@ -121,6 +136,13 @@ pre{{margin:0;background:var(--void);border:1px solid var(--line);border-radius:
 .copiar.mini.ok{{background:var(--petrol-text);color:var(--on-amber);border-color:var(--petrol-text)}}
 .trad{{margin-top:14px}} .trad summary{{cursor:pointer;font:600 13px var(--head);color:var(--amber-text)}}
 .trad pre{{margin:10px 0}}
+.estilos{{display:flex;flex-direction:column;gap:8px}}
+.estilo{{background:var(--void);border:1px solid var(--line);border-radius:10px;padding:0 14px}}
+.estilo[open]{{border-color:var(--line-strong);padding-bottom:14px}}
+.estilo summary{{cursor:pointer;font:600 14px var(--head);padding:12px 0;display:flex;gap:12px;align-items:baseline}}
+.estilo summary .n{{font:400 22px/1 var(--display);color:var(--amber)}}
+.estilo .desc{{margin:0 0 10px;font-size:13.5px;color:var(--muted)}}
+.versao{{margin-top:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}} .versao pre{{width:100%;max-height:260px}}
 .vazio{{display:none;text-align:center;color:var(--muted);padding:48px 0}}
 footer{{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}}
 @media (max-width:700px){{.barra{{position:static}}.barra nav{{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}}.barra nav a{{white-space:nowrap}}.barra input{{max-width:none;margin-left:0;flex-basis:100%}}html{{scroll-padding-top:12px}}}}

@@ -8,6 +8,7 @@ Biblioteca de prompts de IA (personagens, cenas, upscale, bancos de consistênci
 - `prompt-master-visual.html`: **versão visual**, uma imagem de exemplo por prompt (clique para ver e copiar o prompt). Arquivo único, imagens dentro.
 - `imagens/`: as 21 imagens de exemplo (WebP), geradas no Magnific (Seedream 5.5, 1k, 25 créditos cada). O nome do arquivo é o `id` do prompt.
 - `gerar_visual.py`: monta a versão visual.
+- `estilos.py`: o banco de estilos artísticos (15 estilos, origem: `Estilos_Artísticos_para_Animação.docx`), que aparece como um card em "Estilo e cena", com copiar em cada estilo.
 - `prompts.py`: **os prompts**. É aqui que se edita ou acrescenta.
 - `gerar.py`: monta o HTML a partir do `prompts.py`.
 
