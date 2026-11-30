@@ -5,6 +5,9 @@ Biblioteca de prompts de IA (personagens, cenas, upscale, bancos de consistênci
 ## Arquivos
 
 - `prompt-master.html`: **a página final**, arquivo único (logo e dados dentro). Abre em qualquer navegador e pode ser enviada a alguém. Botão de copiar em cada prompt, busca, tema escuro/claro.
+- `prompt-master-visual.html`: **versão visual**, uma imagem de exemplo por prompt (clique para ver e copiar o prompt). Arquivo único, imagens dentro.
+- `imagens/`: as 21 imagens de exemplo (WebP), geradas no Magnific (Seedream 5.5, 1k, 25 créditos cada). O nome do arquivo é o `id` do prompt.
+- `gerar_visual.py`: monta a versão visual.
 - `prompts.py`: **os prompts**. É aqui que se edita ou acrescenta.
 - `gerar.py`: monta o HTML a partir do `prompts.py`.
 
@@ -12,7 +15,8 @@ Biblioteca de prompts de IA (personagens, cenas, upscale, bancos de consistênci
 
 1. Edite `prompts.py` (copie um bloco existente: `id`, `titulo`, `quando`, `ferramentas`, `texto`, e se quiser `traducao` e `dica`).
 2. Rode `python3 materiais/prompt-master/gerar.py`.
-3. Se a página estiver publicada como artefato, republique.
+3. Para a versão visual, ponha `imagens/<id>.webp` e rode `python3 materiais/prompt-master/gerar_visual.py`.
+4. Se a página estiver publicada como artefato, republique.
 
 Trechos entre `[colchetes]` ou `{chaves}` aparecem em âmbar na página: são os campos que a pessoa troca antes de usar.
 
