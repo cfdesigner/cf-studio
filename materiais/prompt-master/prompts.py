@@ -177,12 +177,21 @@ Coluna 4: vista de costas (corpo inteiro)
 Aspect ratio: 16:9""",
       },
       {
-        "id": "folha-criatura-4-paineis", "titulo": "Folha de referência de criatura em 4 painéis",
-        "quando": "Criatura já criada (imagem 1) que precisa de folha: busto de frente, perfil, corpo sem cabeça e costas.",
+        "id": "folha-personagem-4-paineis", "titulo": "Folha de referência de personagem em 4 painéis",
+        "quando": "Personagem já criado (imagem 1) que precisa de folha: busto de frente, busto de perfil, corpo de frente sem cabeça e corpo de costas.",
         "ferramentas": ["Imagem de referência (imagem 1)"],
-        "texto": """Character reference sheet of the exact same creature from image 1, one single 16:9 image divided into 4 clean panels on a plain smooth grey background, neutral uniform soft light, no shadows on the background, no text, no labels. Panel 1 (large): front view bust of the creature, head and shoulders, face fully visible with the long white beard, wet ancient eyes and wrinkled reptilian skin in sharp detail. Panel 2 (large): side profile view bust of the same creature, facing left, showing the beak, beard and the edge of the carapace in sharp detail. Panel 3: full body front view cropped at the neck, no head, showing the hunched body, ragged jute cloak, medallion, rope, scrolls, tassels, clawed hands and feet, and the fossilized wood staff. Panel 4: full body back view with head, showing the whole carapace covered in carved runes, the scrolls tied to the shell, the cloak, the staff and the feet. Keep every material, color, texture, rune and accessory identical to image 1. Realistic documentary photo quality, no illustration, no effects.""",
-        "traducao": """Folha de referência de personagem da mesma criatura exata da imagem 1, uma única imagem 16:9 dividida em 4 painéis limpos sobre um fundo cinza liso e uniforme, luz suave e neutra, sem sombras no fundo, sem texto, sem legendas. Painel 1 (grande): busto da criatura de frente, cabeça e ombros, rosto totalmente visível com a longa barba branca, olhos antigos e úmidos e a pele reptiliana enrugada em detalhe nítido. Painel 2 (grande): busto da mesma criatura de perfil, voltada para a esquerda, mostrando o bico, a barba e a borda da carapaça em detalhe nítido. Painel 3: corpo inteiro de frente cortado no pescoço, sem a cabeça, mostrando o corpo curvado, o manto esfarrapado de juta, o medalhão, a corda, os pergaminhos, as borlas, as mãos e os pés com garras e o cajado de madeira fossilizada. Painel 4: corpo inteiro de costas, com a cabeça, mostrando toda a carapaça coberta de runas entalhadas, os pergaminhos amarrados ao casco, o manto, o cajado e os pés. Mantenha cada material, cor, textura, runa e acessório idênticos aos da imagem 1. Qualidade de foto documental realista, sem ilustração, sem efeitos.""",
-        "dica": "Os detalhes de cada painel (barba, carapaça, manto, cajado) são da criatura do exemplo. Para outra criatura, troque só essas descrições e mantenha a estrutura dos 4 painéis.",
+        "texto": """Folha de referência de personagem do mesmo personagem exato da imagem 1, em uma única imagem 16:9 dividida em 4 painéis limpos, sobre um fundo cinza liso e uniforme, com luz suave e neutra, sem sombras no fundo, sem texto e sem legendas.
+
+Painel 1 (grande): busto do personagem de frente, cabeça e ombros, rosto totalmente visível, com todos os detalhes do rosto em foco nítido.
+
+Painel 2 (grande): busto do mesmo personagem de perfil, voltado para a esquerda, mostrando o perfil completo do rosto e da cabeça em foco nítido.
+
+Painel 3: corpo inteiro de frente, cortado na altura do pescoço, sem a cabeça, mostrando o corpo, a roupa, os acessórios, as mãos e os pés, e qualquer objeto que ele carregue, em foco nítido.
+
+Painel 4: corpo inteiro de costas, com a cabeça, mostrando as costas completas, a roupa, os acessórios, o que ele carregar e os pés, em foco nítido.
+
+Mantenha cada material, cor, textura e acessório idênticos aos da imagem 1. Qualidade de foto documental realista, sem ilustração e sem efeitos.""",
+        "dica": "Serve para qualquer personagem: criatura, pessoa, robô ou animal. Os detalhes vêm da imagem 1, então não descreva traços físicos no prompt.",
       },
       {
         "id": "banco-ambiente", "titulo": "Banco de ambiente",
