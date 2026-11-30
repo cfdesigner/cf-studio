@@ -4,7 +4,7 @@ Uso (Python do venv do recorte, com opencv): /opt/recorte-venv/bin/python montar
 Os três clipes têm o mesmo movimento (motion control), então o corte cai no mesmo instante de cada um.
 Estilo a: cores separadas (RGB) + fatias deslocadas. Estilo b: fatias fortes + piscada branca + 'soco' de zoom."""
 import argparse, subprocess, numpy as np, cv2, os, tempfile
-ap=argparse.ArgumentParser(); ap.add_argument("eu"); ap.add_argument("alien"); ap.add_argument("robo"); ap.add_argument("saida"); ap.add_argument("--estilo",default="a")
+ap=argparse.ArgumentParser(); ap.add_argument("eu"); ap.add_argument("alien"); ap.add_argument("robo"); ap.add_argument("saida"); ap.add_argument("--estilo",default="a"); ap.add_argument("--ordem",default="eu,alien,robo,eu")
 a=ap.parse_args()
 W,H,FPS=1080,1920,24
 def frames(path):
@@ -13,7 +13,7 @@ def frames(path):
 src=[frames(a.eu),frames(a.alien),frames(a.robo)]
 N=min(len(s) for s in src); N=min(N,8*FPS)
 seg=2*FPS                       # 48 quadros por trecho
-ordem=[0,1,2,0]                 # eu, alien, robô, eu
+ordem=[{'eu':0,'alien':1,'robo':2}[x] for x in a.ordem.split(',')]   # padrão: eu, alien, robô, eu
 cuts=[seg,2*seg,3*seg]
 G=4                             # quadros de glitch antes e depois do corte
 rng=np.random.default_rng(7)
