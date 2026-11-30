@@ -41,7 +41,7 @@ for s in SECOES:
                           "d": p.get("dica",""), "tags": p["ferramentas"], "est": bool(est)}
         classe = "vertical" if p["id"] == "ficha-2x2" else ""
         if p.get("estilos"):
-            figura = f'<div class="tile"><b>{len(p["estilos"])}</b><span>ESTILOS<br>ARTÍSTICOS</span></div>'
+            figura = f'<div class="tile"><img alt="" src="{src}"><b>{len(p["estilos"])}</b><span>ESTILOS<br>ARTÍSTICOS</span></div>'
         else:
             figura = f'<img loading="lazy" alt="{html.escape(p["titulo"])}" src="{src}">'
         cards.append(f'''<article class="card {classe}" id="{p["id"]}-card"><button class="abrir" data-id="{p["id"]}" aria-label="Ver prompt: {html.escape(p["titulo"])}"><div class="foto">{figura}</div></button>
@@ -111,6 +111,10 @@ pre{{margin:0;background:var(--void);border:1px solid var(--line);border-radius:
 details summary{{cursor:pointer;font:600 13px var(--head);color:var(--amber-text)}} details pre{{margin-top:8px}}
 .fechar{{position:absolute;top:10px;right:10px;font:600 12px var(--head);background:var(--void);color:var(--ink);border:1px solid var(--line-strong);border-radius:999px;padding:6px 12px;cursor:pointer;z-index:2}}
 .tile{{width:100%;height:100%;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:radial-gradient(circle at 30% 20%,#2a2112,#0b0c0e 70%);text-align:center}}
+.tile{{position:relative;overflow:hidden}}
+.tile::after{{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.6) 0,rgba(0,0,0,.25) 60%,transparent 90%);z-index:1}}
+.tile>img,.dg .im .tile>img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(.85)}}
+.tile b,.tile span{{position:relative;z-index:2}}
 .tile b{{font:400 clamp(90px,14vw,130px)/.9 var(--display);color:var(--amber)}} .tile span{{font:600 12px/1.5 var(--head);letter-spacing:.24em;color:#eef2f5;opacity:.85}}
 #d-est{{display:flex;flex-direction:column;gap:8px;max-height:56vh;overflow:auto}}
 .estilo{{background:var(--void);border:1px solid var(--line);border-radius:10px;padding:0 14px}} .estilo[open]{{border-color:var(--line-strong);padding-bottom:14px}}
@@ -139,7 +143,7 @@ var D=JSON.parse(document.getElementById('dados').textContent),atual=null,dlg=do
 function copiar(t){{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);return new Promise(function(ok,er){{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{{document.execCommand('copy')?ok():er()}}catch(e){{er()}}a.remove()}})}}
 function flash(b,txt){{var r=b.textContent;b.textContent=txt;b.classList.add('ok');setTimeout(function(){{b.textContent=r;b.classList.remove('ok')}},1500)}}
 function abrir(id){{var d=D[id];atual=id;
- var im=document.querySelector('.abrir[data-id="'+id+'"] img'),tl=document.querySelector('.abrir[data-id="'+id+'"] .tile'),di=document.getElementById('d-img'),dt=document.getElementById('d-tile');
+ var im=document.querySelector('.abrir[data-id="'+id+'"] .foto>img'),tl=document.querySelector('.abrir[data-id="'+id+'"] .tile'),di=document.getElementById('d-img'),dt=document.getElementById('d-tile');
  di.style.display=im?'':'none';if(im)di.src=im.src;dt.style.display=im?'none':'flex';dt.innerHTML=tl?tl.innerHTML:'';
  var es=D[id+'__estilos'],box=document.getElementById('d-est');box.innerHTML='';
  document.getElementById('d-p').style.display=es?'none':'';document.getElementById('d-copiar').style.display=es?'none':'';
