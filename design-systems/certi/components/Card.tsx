@@ -1,11 +1,16 @@
 import React from "react";
 import { Img } from "remotion";
-import { colors, radius, shadow } from "../tokens";
+import { colors, radius, shadow, type Accent } from "../tokens";
+import { CategoryChip } from "./CategoryChip";
 import { text, type BaseProps } from "./shared";
 
 export type CardProps = BaseProps & {
   title: string;
   body?: string;
+  /** Acento compartilhado pela faixa superior e pela categoria do cartão. */
+  accent?: Accent;
+  /** Nome da categoria; quando informado com accent, herda o mesmo acento. */
+  category?: string;
   /** Rótulo de ação em caixa alta (ex.: "Leia mais"). */
   action?: string;
   /** Imagem do topo (URL importada). */
@@ -15,6 +20,8 @@ export type CardProps = BaseProps & {
 export const Card: React.FC<CardProps> = ({
   title,
   body,
+  accent,
+  category,
   action,
   image,
   scale = 1,
@@ -32,6 +39,12 @@ export const Card: React.FC<CardProps> = ({
       ...style,
     }}
   >
+    {accent ? (
+      <div
+        aria-hidden
+        style={{ height: 6 * scale, background: colors[accent] }}
+      />
+    ) : null}
     {image ? (
       <Img
         src={image}
@@ -44,6 +57,11 @@ export const Card: React.FC<CardProps> = ({
       />
     ) : null}
     <div style={{ padding: 28 * scale, display: "grid", gap: 14 * scale }}>
+      {accent && category ? (
+        <CategoryChip accent={accent} appearance="solid" scale={scale}>
+          {category}
+        </CategoryChip>
+      ) : null}
       <div style={{ ...text("heading", scale), color: colors.ink }}>
         {title}
       </div>

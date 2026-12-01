@@ -51,6 +51,21 @@ Apoio de interface (medido no site): `deep #024a77` (painel escuro do hero), `na
 - `label` 700 em caixa alta com espaçamento: menu, "LEIA MAIS".
 - `button` 700.
 
+## Acento compartilhado em cartões
+
+Em cartões com categoria, declare **um único `accent` no componente `Card`**. Esse valor define tanto a faixa superior quanto o preenchimento do chip de categoria; não configure as duas cores separadamente. Exemplo:
+
+```tsx
+<Card
+  accent="sky"
+  category="Vista aérea"
+  title="O curso do rio"
+  body="Do alto, as curvas do rio aparecem entre as copas."
+/>
+```
+
+Use os tokens CERTI existentes (`primary`, `sky`, `green`, `orange`, `pink`). Para chips preenchidos, mantenha texto branco em peso 800 ou superior; sobre `sky`, `green` e `orange`, preserve tamanho legível conforme a regra de contraste desta ficha. O `CategoryChip` isolado continua aceitando `appearance="outline"` (padrão) ou `"solid"`.
+
 ## Assinaturas visuais (do site)
 
 - **Colchetes nos cantos** emoldurando a foto ou vídeo do hero (`HeroBanner`).
