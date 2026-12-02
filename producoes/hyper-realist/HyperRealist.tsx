@@ -70,12 +70,12 @@ const Interessante: React.FC<{ f: number; titulo: string; apoio: string; kicker:
   const brilho = p(f, 28, 44, Easing.inOut(Easing.quad));
   return (
     <div style={bloco}>
-      <Mascara texto={kic.toUpperCase()} f={f} inicio={1} passo={0.6} dur={10} estilo={{ ...kicker, letterSpacing: "0.2em", opacity: 0.85 }} />
+      {kic ? <Mascara texto={kic.toUpperCase()} f={f} inicio={1} passo={0.6} dur={10} estilo={{ ...kicker, letterSpacing: "0.2em", opacity: 0.85 }} /> : null}
       <Mascara texto={tit.toUpperCase()} f={f} inicio={4} passo={0.7} dur={14} estilo={{ ...titulo, letterSpacing: "0.03em" }} />
       <div style={{ ...fio(), transform: `scaleX(${l})`, position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", top: 0, bottom: 0, width: 70, left: -70 + brilho * 230, background: "linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent)" }} />
       </div>
-      <Mascara texto={apo.toUpperCase()} f={f} inicio={24} passo={0.8} dur={12} estilo={apoio} />
+      <Mascara texto={apo.toUpperCase()} f={f} inicio={apo.length > 20 ? 20 : 24} passo={apo.length > 20 ? 0.3 : 0.8} dur={apo.length > 20 ? 10 : 12} estilo={apo.length > 20 ? { ...apoio, fontSize: 26, letterSpacing: "0.12em" } : apoio} />
     </div>
   );
 };
