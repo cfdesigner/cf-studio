@@ -129,3 +129,10 @@ export const HyperRealist: React.FC<{ versao: Versao; titulo?: string; apoio?: s
     </AbsoluteFill>
   );
 };
+
+/** Só o texto, já completo e com fundo transparente (para exportar em PNG). Mesma posição do vídeo. */
+export const TextoSozinho: React.FC<{ titulo: string; apoio: string; kicker: string }> = ({ titulo, apoio, kicker }) => (
+  <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "flex-start", padding: "0 72px 150px" }}>
+    <Interessante f={999} titulo={titulo} apoio={apoio} kicker={kicker} />
+  </AbsoluteFill>
+);
