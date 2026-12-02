@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, OffthreadVideo, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, interpolate, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors, fontFamilies } from "../../design-systems/cfdesigner/tokens";
 import "../../design-systems/cfdesigner/fonts";
 import { clamp, outExpo } from "../../design-systems/cfdesigner/movimento";
@@ -65,12 +65,12 @@ const Calma: React.FC<{ f: number }> = ({ f }) => {
 };
 
 /** 2. Interessante: cada letra sobe de uma máscara em cascata; o fio se desenha com um brilho que o atravessa. */
-const Interessante: React.FC<{ f: number; titulo: string; apoio: string }> = ({ f, titulo: tit, apoio: apo }) => {
+const Interessante: React.FC<{ f: number; titulo: string; apoio: string; kicker: string }> = ({ f, titulo: tit, apoio: apo, kicker: kic }) => {
   const l = p(f, 18, 34);
   const brilho = p(f, 28, 44, Easing.inOut(Easing.quad));
   return (
     <div style={bloco}>
-      <Mascara texto="WORKFLOW:" f={f} inicio={1} passo={0.6} dur={10} estilo={{ ...kicker, letterSpacing: "0.2em", opacity: 0.85 }} />
+      <Mascara texto={kic.toUpperCase()} f={f} inicio={1} passo={0.6} dur={10} estilo={{ ...kicker, letterSpacing: "0.2em", opacity: 0.85 }} />
       <Mascara texto={tit.toUpperCase()} f={f} inicio={4} passo={0.7} dur={14} estilo={{ ...titulo, letterSpacing: "0.03em" }} />
       <div style={{ ...fio(), transform: `scaleX(${l})`, position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", top: 0, bottom: 0, width: 70, left: -70 + brilho * 230, background: "linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent)" }} />
@@ -111,10 +111,11 @@ const Agressiva: React.FC<{ f: number }> = ({ f }) => {
 };
 
 /** Personagem intacto; só muda a aparição do texto (CFDesigner). Canto inferior esquerdo. */
-export const HyperRealist: React.FC<{ versao: Versao; titulo?: string; apoio?: string; fonte?: string; saida?: number }> = ({
-  versao, titulo = "hyper-realistic-skill", apoio = "Seedance 2.5", fonte = "entrada/hyper-realist.mov", saida,
+export const HyperRealist: React.FC<{ versao: Versao; titulo?: string; apoio?: string; fonte?: string; saida?: number; kicker?: string }> = ({
+  versao, titulo = "hyper-realistic-skill", apoio = "Seedance 2.5", fonte = "entrada/hyper-realist.mov", saida, kicker = "Workflow:",
 }) => {
-  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const f = (useCurrentFrame() * 24) / fps; // tempos calculados em quadros de 24 fps, valem para qualquer fps
   const q = saida === undefined ? 0 : p(f, saida, saida + 10, Easing.in(Easing.quad));
   return (
     <AbsoluteFill style={{ backgroundColor: c.void }}>
@@ -122,7 +123,7 @@ export const HyperRealist: React.FC<{ versao: Versao; titulo?: string; apoio?: s
       <AbsoluteFill style={{ background: "linear-gradient(to top, rgba(11,12,14,.55) 0%, rgba(11,12,14,0) 28%)" }} />
       <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "flex-start", padding: "0 72px 150px" }}>
         <div style={{ opacity: 1 - q, filter: `blur(${q * 8}px)`, transform: `translateY(${-q * 14}px)` }}>
-          {versao === "calma" ? <Calma f={f} /> : versao === "interessante" ? <Interessante f={f} titulo={titulo} apoio={apoio} /> : <Agressiva f={f} />}
+          {versao === "calma" ? <Calma f={f} /> : versao === "interessante" ? <Interessante f={f} titulo={titulo} apoio={apoio} kicker={kicker} /> : <Agressiva f={f} />}
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
