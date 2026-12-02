@@ -6,7 +6,7 @@ import { CarrosselClaudeCode, CARROSSEL_H, CARROSSEL_W } from "./carrossel-video
 import { C02_FRAMES, C02Legendas } from "./c02-legendas/C02Legendas";
 import { C02_BROLL_FRAMES, C02Broll } from "./c02-broll/C02Broll";
 import { C02Cena1Teste } from "./c02-broll/TextoAtras";
-import { HYPER_FRAMES, HyperRealist } from "./hyper-realist/HyperRealist";
+import { HYPER_FRAMES, HyperRealist, TextoSozinho } from "./hyper-realist/HyperRealist";
 import { NASCE_FRAMES, UmVideoNasceAqui } from "./um-video-nasce-aqui/UmVideoNasceAqui";
 import { CERTI_NEWS_FRAMES, CertiNews } from "./certi-news/CertiNews";
 import { VideoTiagoLemos, calculaMetadados, type Edicao } from "../design-systems/tiago-lemos-01";
@@ -88,6 +88,7 @@ export const Producoes: React.FC = () => (
     <Composition id="SkateAlien" component={HyperRealist} durationInFrames={939} fps={60} width={1080} height={1920} defaultProps={{ versao: "interessante" as const, kicker: "studies", titulo: "skate-alien", apoio: "motion control", fonte: "entrada/skate-alien.mov", saida: 48 }} />
     <Composition id="AlienClean" component={HyperRealist} durationInFrames={376} fps={24} width={1080} height={1920} defaultProps={{ versao: "interessante" as const, kicker: "", titulo: "Clean up image", apoio: "add Bokeh effect with green fog tone", fonte: "entrada/render-alien-10.mov", saida: 48 }} />
     <Composition id="AlienSkate" component={HyperRealist} durationInFrames={376} fps={24} width={1080} height={1920} defaultProps={{ versao: "interessante" as const, kicker: "studies", titulo: "skate-alien", apoio: "motion control", fonte: "entrada/render-alien-10.mov", saida: 60 }} />
+    <Still id="TextoSkateAlienPng" component={TextoSozinho} width={1080} height={1920} defaultProps={{ kicker: "studies", titulo: "skate-alien", apoio: "motion control" }} />
     <Composition id="C02Broll" component={C02Broll} durationInFrames={C02_BROLL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition
       id="UmVideoNasceAqui"
