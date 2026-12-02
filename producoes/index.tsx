@@ -87,7 +87,7 @@ export const Producoes: React.FC = () => (
     <Composition id="GuardiaoOrmuk" component={HyperRealist} durationInFrames={193} fps={24} width={1080} height={1920} defaultProps={{ versao: "interessante" as const, titulo: "Guardião-Ormuk", apoio: "Magi 2", fonte: "entrada/ormuk.mov", saida: 48 }} />
     <Composition id="SkateAlien" component={HyperRealist} durationInFrames={939} fps={60} width={1080} height={1920} defaultProps={{ versao: "interessante" as const, kicker: "studies", titulo: "skate-alien", apoio: "motion control", fonte: "entrada/skate-alien.mov", saida: 48 }} />
     <Composition id="AlienClean" component={HyperRealist} durationInFrames={376} fps={24} width={1080} height={1920} defaultProps={{ versao: "interessante" as const, kicker: "", titulo: "Clean up image", apoio: "add Bokeh effect with green fog tone", fonte: "entrada/render-alien-10.mov", saida: 48 }} />
-    <Composition id="AlienLut" component={HyperRealist} durationInFrames={376} fps={24} width={1080} height={1920} defaultProps={{ versao: "interessante" as const, kicker: "studies", titulo: "skate-alien", apoio: "motion control", fonte: "entrada/render-alien-10-lut.mp4", saida: 60 }} />
+    <Composition id="AlienSkate" component={HyperRealist} durationInFrames={376} fps={24} width={1080} height={1920} defaultProps={{ versao: "interessante" as const, kicker: "studies", titulo: "skate-alien", apoio: "motion control", fonte: "entrada/render-alien-10.mov", saida: 60 }} />
     <Composition id="C02Broll" component={C02Broll} durationInFrames={C02_BROLL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition
       id="UmVideoNasceAqui"
