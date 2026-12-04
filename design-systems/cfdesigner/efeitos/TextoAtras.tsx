@@ -5,6 +5,7 @@ import {
   Img,
   interpolate,
   staticFile,
+  spring,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
@@ -39,6 +40,8 @@ export type TextoAtrasProps = {
   deslocamento?: number;
   /** Escurecimento do fundo para o texto ler (0 a 1). Padrão 0,07: quase nada. */
   escurece?: number;
+  /** Cada linha sobe de baixo para cima com bounce próprio, de cima para baixo; o bloco sai em 0,2 s com um quique. */
+  bounce?: boolean;
 };
 
 /**
@@ -58,9 +61,10 @@ export const TextoAtras: React.FC<TextoAtrasProps> = ({
   fundoPct = 41,
   deslocamento = 0,
   escurece = 0.07,
+  bounce = false,
 }) => {
   const fr = useCurrentFrame();
-  const { width, height, durationInFrames } = useVideoConfig();
+  const { width, height, fps, durationInFrames } = useVideoConfig();
   const k = width / 1080;
   const fim = sai ?? durationInFrames;
 
@@ -69,6 +73,15 @@ export const TextoAtras: React.FC<TextoAtrasProps> = ({
       ...clamp,
       easing: Easing.out(Easing.exp),
     });
+  const SAIDA = Math.round(0.2 * fps);
+  const fora = fr - (fim - 1 - SAIDA);
+  const mola = (atraso: number) =>
+    spring({ frame: fr - entra - atraso, fps, config: { damping: 12, stiffness: 170, mass: 0.8 } });
+  const escala =
+    !bounce || fora < 0 ? 1 : interpolate(fora, [0, SAIDA / 2, SAIDA], [1, 1.07, 0.65], clamp);
+  const some = bounce
+    ? interpolate(fora, [SAIDA / 2, SAIDA], [1, 0], clamp)
+    : 1;
   const escuro = interpolate(fr, [entra, entra + 14], [0, escurece], clamp);
   const n = String(Math.min(fr + deslocamento + 1, quadros)).padStart(3, "0");
   const visivel = fr >= entra && fr < fim;
@@ -82,10 +95,23 @@ export const TextoAtras: React.FC<TextoAtrasProps> = ({
             justifyContent: "flex-end",
             alignItems: "center",
             paddingBottom: height * (1 - fundoPct / 100),
+            opacity: some,
+            transform: `scale(${escala})`,
+            transformOrigin: `50% ${fundoPct - 7}%`,
           }}
         >
           {linhas.map((partes, i) => {
-            const p = sobe(i * 4);
+            const atraso = bounce ? Math.round(i * 0.22 * fps) : i * 4;
+            const p = bounce ? mola(atraso) : sobe(atraso);
+            const opacidade = bounce ? interpolate(fr - entra - atraso, [0, 4], [0, 1], clamp) : p;
+            const percurso = bounce ? 230 : 150;
+            // no pico do quique, a linha de baixo empurra a de cima, para não sobrepor
+            const empurra = bounce
+              ? Math.min(
+                  0,
+                  ...linhas.slice(i + 1).map((_, j) => (1 - mola(Math.round((i + 1 + j) * 0.22 * fps))) * percurso),
+                )
+              : 0;
             return (
               <div
                 key={i}
@@ -93,8 +119,8 @@ export const TextoAtras: React.FC<TextoAtrasProps> = ({
                   display: "flex",
                   alignItems: "baseline",
                   gap: 26 * k,
-                  opacity: p,
-                  transform: `translateY(${(1 - p) * 150 * k}px)`,
+                  opacity: opacidade,
+                  transform: `translateY(${((1 - p) * percurso + empurra) * k}px)`,
                 }}
               >
                 {partes.map((parte) => (

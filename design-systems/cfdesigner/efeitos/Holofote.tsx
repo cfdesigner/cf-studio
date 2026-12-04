@@ -36,7 +36,7 @@ export const Holofote: React.FC<HolofoteProps> = ({ video, pessoa, quadros, linh
           background: "radial-gradient(ellipse 60% 35% at 45% 30%,rgba(217,164,65,.20),rgba(11,12,14,.82) 100%)",
         }}
       />
-      <TextoAtras pessoa={pessoa} quadros={quadros} entra={entra} escurece={0} fundoPct={fundoPct} linhas={linhas} />
+      <TextoAtras pessoa={pessoa} quadros={quadros} entra={entra} escurece={0} fundoPct={fundoPct} linhas={linhas} bounce />
       {legenda && f >= legenda.de && f < legenda.ate ? (
         <div
           style={{

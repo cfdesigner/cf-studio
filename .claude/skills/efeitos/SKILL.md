@@ -9,7 +9,7 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 
 | Nome | Componente | O que faz | Precisa de |
 | --- | --- | --- | --- |
-| `holofote` | `Holofote` | fundo escurece, luz âmbar, texto gigante atrás da pessoa | vídeo 9:16, recorte, 1 ou 2 linhas de texto |
+| `holofote` | `Holofote` | fundo escurece, luz âmbar, texto gigante atrás da pessoa subindo com bounce | vídeo 9:16, recorte, 1 ou 2 linhas de texto |
 | `tela-dividida` | `TelaDividida` | cartões de vidro e título em cima, pessoa embaixo | vídeo 9:16, 1 a 3 imagens do dono, título curto |
 | `legenda-viva` | `Legendas` (`components/`) | frase no peito com a palavra falada em âmbar | vídeo e tempos por palavra (skill `whisper`) |
 | `checklist` | `ChecklistVertical` (`graficos/`) | cartão que entra com bounce, gira de leve no eixo Y e marca cada item | título curto e itens com os tempos da fala |
@@ -31,12 +31,16 @@ Entrada em mola, saída rápida (0,2 s) com quique leve. Marque cada item pouco 
 
 Cartões e título entram com bounce e saem em 0,2 s com quique; wiggle de posição bem leve (`wiggle` 4 px, lento). A palavra forte do título surge letra por letra (cerca de 0,5 s), subindo de leve, com o traço se desenhando. `sai` define o quadro em que tudo termina de sumir.
 
+### `holofote` (refinado e aprovado em 04/12/2026)
+
+As linhas sobem de baixo para cima, uma depois da outra, cada uma com o seu bounce (sem scale na entrada); a de baixo empurra a de cima no pico, sem sobrepor. Saída em 0,2 s com um quique. Recorte: `scripts/recortar-video-rvm.py` com `rvm_resnet50_fp32.onnx` (releases do RobustVideoMatting no GitHub), em 4K, no mesmo fps da composição. Boné ou objeto contra fundo parecido pode pedir retoque manual; peça ao dono um fundo liso que contraste. Vídeo completo com os 4 efeitos: `producoes/efeitos-reel-01/`.
+
 ## Passos
 
 1. Transcreva o vídeo (skill `whisper`) para marcar os tempos pela fala.
 2. Proponha textos e imagens. Peça imagens ao dono quando faltar; não gere com IA paga.
 3. `holofote`: recorte só o trecho, no mesmo fps da composição:
-   `python3 scripts/recortar-video-rvm.py <video> public/entrada/pessoa-<nome> --modelo <rvm.onnx> --inicio S --duracao D --fps 30`
+   `python3 scripts/recortar-video-rvm.py <video> public/entrada/pessoa-<nome> --modelo <rvm_resnet50_fp32.onnx> --inicio S --duracao D --fps 30`
 4. Monte a composição em `producoes/<nome>/`, 1080x1920, com o áudio original em `<Audio>`.
 5. Confira quadros: nada na frente do rosto; texto legível acima da cabeça (`fundoPct`); rosto inteiro na moldura (`sobeVideo`).
 6. Mostre uma amostra curta e espere aprovação antes do vídeo todo.

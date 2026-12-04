@@ -16,6 +16,8 @@ import { EP05_TRANSF_FRAMES, Ep05Transformacao } from "./serie-conteudos-cfdesig
 import { EP04_FRAMES, Ep04MesmaCena } from "./serie-conteudos-cfdesigner/ep04-mesma-cena/Ep04MesmaCena";
 import { EP04_SOM_FRAMES, EP04_TEXTO_FRAMES, Ep04Convite, Ep04Gancho, Ep04SomTeste } from "./serie-conteudos-cfdesigner/ep04-mesma-cena/Ep04SomTeste";
 
+import { EFEITOS_REEL_01_FRAMES, EfeitosReel01 } from "./efeitos-reel-01/EfeitosReel01";
+
 /**
  * Registro das produções (vídeos e peças de verdade).
  * Convenção: uma pasta por produção em producoes/<nome>/, com uma composição que usa UM design system.
@@ -23,6 +25,7 @@ import { EP04_SOM_FRAMES, EP04_TEXTO_FRAMES, Ep04Convite, Ep04Gancho, Ep04SomTes
  */
 export const Producoes: React.FC = () => (
   <>
+    <Composition id="EfeitosReel01" component={EfeitosReel01} durationInFrames={EFEITOS_REEL_01_FRAMES} fps={30} width={1080} height={1920} />
     <Composition
       id="C02TiagoLemos"
       component={VideoTiagoLemos}

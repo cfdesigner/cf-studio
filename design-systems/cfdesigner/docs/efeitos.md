@@ -84,4 +84,4 @@ Os efeitos foram **inspirados** no catálogo de blocos do HyperFrames (https://g
 
 ## Holofote e Tela dividida (aprovados em 04/12/2026)
 
-`Holofote` (texto gigante atrás da pessoa com fundo escurecido e luz âmbar) e `TelaDividida` (cartões de imagem e título em cima, pessoa embaixo). Catálogo, passos e exemplo: skill `.claude/skills/efeitos` (`/efeitos`).
+`Holofote` (texto gigante atrás da pessoa com fundo escurecido e luz âmbar) e `TelaDividida` (cartões de imagem e título em cima, pessoa embaixo). Catálogo, passos e exemplo: skill `.claude/skills/efeitos` (`/efeitos`). No holofote, `TextoAtras` usa `bounce`: cada linha sobe com o próprio quique e o bloco sai em 0,2 s.
