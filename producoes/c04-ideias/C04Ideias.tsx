@@ -1,9 +1,10 @@
 import React from "react";
-import { AbsoluteFill, OffthreadVideo, Sequence, staticFile } from "remotion";
+import { AbsoluteFill, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
 import { Holofote, TelaDividida } from "../../design-systems/cfdesigner/efeitos";
 import { Legendas } from "../../design-systems/cfdesigner/components/Legendas";
-import { FechoSimples } from "../../design-systems/cfdesigner/graficos/FechoSimples";
+import { Logo } from "../../design-systems/cfdesigner/components/Logo";
+import { FundoCF } from "../../design-systems/cfdesigner/fundos/FundoCF";
 import { colors } from "../../design-systems/cfdesigner/tokens";
 import type { Caption } from "../../tecnicas/legendas/texto";
 import captionsJson from "./legendas.json";
@@ -16,7 +17,7 @@ const captions = captionsJson as Caption[];
 const CORTE = 62; // quadros cortados do começo do bruto (2,07 s)
 const S = (t: number) => Math.round(t * 30) - CORTE; // segundo do bruto → quadro da composição
 const CORPO = S(22.5); // 613
-const FECHO = 45;
+const FECHO = 114; // escurece (14 quadros no fim do corpo) → logo → fundo de losangos
 export const C04_FRAMES = CORPO + FECHO;
 
 // legenda viva num trecho (tempos das palavras deslocados para o início da Sequence)
@@ -39,6 +40,34 @@ const Br: React.FC<{ n: number; t0: number; t1: number; pula?: number }> = ({ n,
     <OffthreadVideo muted src={f(`C04-BR-0${n}.mp4`)} trimBefore={pula} />
   </Sequence>
 );
+
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+
+// Fecho: a tela escurece, a logo surge do desfoque e só depois o fundo de losangos aparece atrás dela.
+const FechoLogo: React.FC = () => {
+  const fr = useCurrentFrame();
+  const logo = interpolate(fr, [8, 26], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const desf = interpolate(fr, [8, 34], [18, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const fundo = interpolate(fr, [44, 70], [0, 1], clamp);
+  const sai = interpolate(fr, [FECHO - 12, FECHO], [1, 0], clamp);
+  return (
+    <AbsoluteFill style={{ background: "#000", opacity: sai, justifyContent: "center", alignItems: "center" }}>
+      <AbsoluteFill style={{ opacity: fundo }}>
+        <Sequence from={44}>
+          <FundoCF variante="losangos" intensidade={0.9} foco={{ x: 0.5, y: 0.5 }} />
+        </Sequence>
+      </AbsoluteFill>
+      <div style={{ opacity: logo, filter: `blur(${desf}px)` }}>
+        <Logo layout="horizontal" finish="white" height={110} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const EscureceFim: React.FC = () => {
+  const fr = useCurrentFrame();
+  return <AbsoluteFill style={{ background: "#000", opacity: interpolate(fr, [0, 13], [0, 1], clamp) }} />;
+};
 
 const T_TELA = S(15.4);
 const T_ABERTO = S(18.1);
@@ -96,8 +125,12 @@ export const C04Ideias: React.FC = () => (
     <Leg de={T_TELA} ate={T_TELA + 43} sobe />
     <Leg de={T_ABERTO} ate={CORPO} />
 
+    {/* a tela escurece nos últimos 14 quadros do corpo */}
+    <Sequence from={CORPO - 14} durationInFrames={14}>
+      <EscureceFim />
+    </Sequence>
     <Sequence from={CORPO} durationInFrames={FECHO}>
-      <FechoSimples durationInFrames={FECHO} />
+      <FechoLogo />
     </Sequence>
 
     <Sequence durationInFrames={CORPO}>
