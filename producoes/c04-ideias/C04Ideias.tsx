@@ -82,9 +82,16 @@ const HOLO_C = 33; // quadros do recorte C (14,3 a 15,4 s)
 const HOLO_B = 106; // quadros do recorte B (até 22,5 s)
 
 // o holofote some em fusão com a filmagem por baixo (o fundo escurecido não "estoura" de volta)
-const FadeFim: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, children }) => {
+// `peito` (opcional): em % da altura, até onde o holofote vale; abaixo disso ele some em fusão e aparece a filmagem normal
+// (o recorte só precisa valer do peito para cima).
+const FadeFim: React.FC<{ dur: number; peito?: [number, number]; children: React.ReactNode }> = ({ dur, peito, children }) => {
   const fr = useCurrentFrame();
-  return <AbsoluteFill style={{ opacity: interpolate(fr, [dur - 10, dur], [1, 0], clamp) }}>{children}</AbsoluteFill>;
+  const mask = peito ? `linear-gradient(180deg,#000 0%,#000 ${peito[0]}%,transparent ${peito[1]}%)` : undefined;
+  return (
+    <AbsoluteFill style={{ opacity: interpolate(fr, [dur - 10, dur], [1, 0], clamp), maskImage: mask, WebkitMaskImage: mask }}>
+      {children}
+    </AbsoluteFill>
+  );
 };
 
 export const C04Ideias: React.FC = () => (
@@ -138,7 +145,7 @@ export const C04Ideias: React.FC = () => (
 
     {/* holofote B: "repertório" (plano aberto) */}
     <Sequence from={T_HOLO_B} durationInFrames={HOLO_B}>
-      <FadeFim dur={HOLO_B}>
+      <FadeFim dur={HOLO_B} peito={[50, 58]}>
       <Holofote
         video={f(HQ ? "holo-b4.mp4" : "holo-b.mp4")}
         pessoa={`entrada/c04/pessoa-b${Q}`}
