@@ -27,6 +27,10 @@ Entrada em mola, saída rápida (0,2 s) com quique leve. Marque cada item pouco 
 </Sequence>
 ```
 
+### `tela-dividida` (refinada em 04/12/2026)
+
+Cartões e título entram com bounce e saem em 0,2 s com quique; wiggle de posição bem leve (`wiggle` 4 px, lento). A palavra forte do título surge letra por letra (cerca de 0,5 s), subindo de leve, com o traço se desenhando. `sai` define o quadro em que tudo termina de sumir.
+
 ## Passos
 
 1. Transcreva o vídeo (skill `whisper`) para marcar os tempos pela fala.

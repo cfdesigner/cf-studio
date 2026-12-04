@@ -19,6 +19,10 @@ export type TituloScriptProps = BaseProps & {
   tamanho?: number;
   /** Traço fino sob a palavra de pincel. Padrão: só na kaushan. */
   sublinhado?: boolean;
+  /** Estilo por letra da palavra de destaque, para animar (use `position: relative`, que não quebra a letra de pincel). */
+  estiloLetra?: (i: number, total: number) => React.CSSProperties;
+  /** Quanto do traço já foi desenhado, de 0 a 1 (padrão 1). */
+  tracoProgresso?: number;
 };
 
 const PRESET = {
@@ -41,6 +45,8 @@ export const TituloScript: React.FC<TituloScriptProps> = ({
   fundo = "preto",
   tamanho = 150,
   sublinhado,
+  estiloLetra,
+  tracoProgresso = 1,
   scale = 1,
   style,
 }) => {
@@ -103,7 +109,13 @@ export const TituloScript: React.FC<TituloScriptProps> = ({
               }}
             />
           ) : null}
-          {palavra}
+          {estiloLetra
+            ? Array.from(palavra).map((letra, i, todas) => (
+                <span key={i} style={estiloLetra(i, todas.length)}>
+                  {letra}
+                </span>
+              ))
+            : palavra}
           {traco ? (
             <svg
               viewBox="0 0 100 20"
@@ -116,6 +128,7 @@ export const TituloScript: React.FC<TituloScriptProps> = ({
                 width: "100%",
                 height: "0.14em",
                 overflow: "visible",
+                clipPath: `inset(-100% ${(1 - tracoProgresso) * 100}% -100% -5%)`,
               }}
             >
               <path
