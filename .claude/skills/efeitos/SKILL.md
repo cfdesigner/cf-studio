@@ -22,6 +22,11 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 | `documentario` | `Documentario` | faixas de cinema, cor de filme, capítulo e cortes para outras cenas enquanto a voz continua | vídeo 9:16, clipes 9:16 do dono, título do capítulo |
 | `papelaria` | `Papelaria` | mural de papel kraft, a pessoa com borda de adesivo e recortes colados | vídeo 9:16, recorte, 5 imagens do dono, 3 palavras |
 | `telas-flutuando` | `TelasFlutuando` | o quarto escurece e telas com vídeos pairam em 3D atrás da pessoa; palavra grande no peito | vídeo 9:16, recorte, 7 clipes do dono, 3 palavras |
+| `interface` | `InterfaceApp` | app genérico no peito: a pergunta é digitada, clica em enviar e as respostas aparecem | vídeo 9:16, pergunta curta, 3 respostas com imagem |
+
+### `interface` (aprovado em 04/12/2026)
+
+A digitação substitui a legenda da abertura; clique em enviar antes de "três coisas"; um item por palavra, com miniatura e visto. Sem marca de app real. A janela tem a base a 190 px do fim, abaixo do queixo (confira a cada vídeo). Sai assim que a última palavra termina. Modelo: `producoes/efeitos-interface/`.
 
 ### `telas-flutuando` (aprovado em 04/12/2026)
 

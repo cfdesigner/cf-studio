@@ -28,6 +28,7 @@ import { WIDGETS_FRAMES, Widgets } from "./efeitos-widgets/Widgets";
 import { DOC_FRAMES, DocumentarioDemo } from "./efeitos-documentario/Documentario";
 import { PAPEL_FRAMES, PapelariaDemo } from "./efeitos-papelaria/Papelaria";
 import { TELAS_FRAMES, Telas } from "./efeitos-telas/Telas";
+import { INTERFACE_FRAMES, Interface } from "./efeitos-interface/Interface";
 
 /**
  * Registro das produções (vídeos e peças de verdade).
@@ -36,6 +37,7 @@ import { TELAS_FRAMES, Telas } from "./efeitos-telas/Telas";
  */
 export const Producoes: React.FC = () => (
   <>
+    <Composition id="Interface" component={Interface} durationInFrames={INTERFACE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="TelasFlutuando" component={Telas} durationInFrames={TELAS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Papelaria" component={PapelariaDemo} durationInFrames={PAPEL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Documentario" component={DocumentarioDemo} durationInFrames={DOC_FRAMES} fps={30} width={1080} height={1920} />
