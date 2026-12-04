@@ -4,7 +4,7 @@ import { Audio } from "@remotion/media";
 import { Orbita as Efeito } from "../../design-systems/cfdesigner/efeitos";
 import { Legendas } from "../../design-systems/cfdesigner/components/Legendas";
 import type { Caption } from "../../tecnicas/legendas/texto";
-import { TituloIdeia } from "./TituloIdeia";
+import { TituloDiagonal } from "../../design-systems/cfdesigner/components/TituloDiagonal";
 
 // Órbita 1 (um anel) e órbita 2 (`solta`). Composição 1080x1920, 30 fps, 8 s.
 // Material em public/entrada/orbita/ (não versionado): base.mp4, voz.wav, pessoa/001.png... e os clipes dos personagens.
@@ -29,14 +29,17 @@ const Titulo: React.FC = () => {
   const mola = spring({ frame: fr - titulo * fps, fps, config: { damping: 11, stiffness: 170, mass: 0.8 } });
   if (t < titulo || saiT >= 0.2) return null;
   return (
-    <AbsoluteFill style={{ alignItems: "center", paddingTop: 105, paddingRight: 0 }}>
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: 105 }}>
       <div
         style={{
           opacity: p(titulo, titulo + 0.13) * interpolate(saiT, [0.1, 0.2], [1, 0], clamp),
           transform: `scale(${saiT < 0 ? 0.65 + 0.35 * mola : interpolate(saiT, [0, 0.1, 0.2], [1, 1.07, 0.65], clamp)})`,
         }}
       >
-        <TituloIdeia
+        <TituloDiagonal
+          linha1="começa"
+          linha2="com uma"
+          palavra="ideia"
           estiloLetra={(i) => {
             const q = p(titulo + 0.25 + i * 0.05, titulo + 0.4 + i * 0.05);
             return { position: "relative", top: (1 - q) * (1 - q) * 28, opacity: q };

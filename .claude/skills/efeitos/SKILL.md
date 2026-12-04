@@ -18,7 +18,7 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 
 ### `orbita-1` e `orbita-2` (aprovados em 04/12/2026)
 
-O primeiro cartão nasce entre as mãos, voa para a órbita e os outros entram com bounce; saem rápido com quique. Nunca na frente do rosto: confira `cx`/`cy` das filas e `nasMaos` contra o enquadramento (os valores aprovados são para pessoa em pé, centro em x≈390, rosto em y 480 a 640). Pedir ao dono: corpo inteiro, espaço dos lados, fundo claro e liso, e de preferência um gesto de mãos abertas. Clipes: cortar para 400x580, cerca de 6,5 s, mudos. Recorte com `recortar-video-rvm.py --downsample 0.2`. Modelo: `producoes/efeitos-orbita/` (`Orbita1`, `Orbita2`).
+O primeiro cartão nasce entre as mãos, voa para a órbita e os outros entram com bounce; saem rápido com quique. Nunca na frente do rosto: confira `cx`/`cy` das filas e `nasMaos` contra o enquadramento (os valores aprovados são para pessoa em pé, centro em x≈390, rosto em y 480 a 640). Pedir ao dono: corpo inteiro, espaço dos lados, fundo claro e liso, e de preferência um gesto de mãos abertas. Clipes: cortar para 400x580, cerca de 6,5 s, mudos. Recorte com `recortar-video-rvm.py --downsample 0.2`. Modelo: `producoes/efeitos-orbita/` (`Orbita1`, `Orbita2`). Título que acompanha: `TituloDiagonal` (`components/`), duas linhas retas e a palavra de pincel âmbar na diagonal sobre o fim da segunda, letra por letra, acima da cabeça.
 
 ### `checklist` (aprovado em 04/12/2026): sempre com `giro={[4, 26]} animaCheck bounce`
 
