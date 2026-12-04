@@ -21,6 +21,11 @@ import { EFEITOS_REEL_01_FRAMES, EfeitosReel01 } from "./efeitos-reel-01/Efeitos
 import { ORBITA_FRAMES, Orbita } from "./efeitos-orbita/Orbita";
 import { C04_FRAMES, C04Ideias } from "./c04-ideias/C04Ideias";
 
+import { TITULO_FRAMES, TituloGigante } from "./efeitos-titulo/TituloGigante";
+
+import { LINHA_FRAMES, LinhaDoTempo } from "./efeitos-linha/LinhaDoTempo";
+import { LINHA2_FRAMES, LinhaEditor } from "./efeitos-linha/LinhaEditor";
+
 /**
  * Registro das produções (vídeos e peças de verdade).
  * Convenção: uma pasta por produção em producoes/<nome>/, com uma composição que usa UM design system.
@@ -29,6 +34,9 @@ import { C04_FRAMES, C04Ideias } from "./c04-ideias/C04Ideias";
 export const Producoes: React.FC = () => (
   <>
     <Composition id="C04Ideias" component={C04Ideias} durationInFrames={C04_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="LinhaDoTempo2" component={LinhaEditor} durationInFrames={LINHA2_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="LinhaDoTempo1" component={LinhaDoTempo} durationInFrames={LINHA_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="TituloGigante" component={TituloGigante} durationInFrames={TITULO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Orbita1" component={Orbita} defaultProps={{ solta: false }} durationInFrames={ORBITA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Orbita2" component={Orbita} defaultProps={{ solta: true }} durationInFrames={ORBITA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="EfeitosReel01" component={EfeitosReel01} durationInFrames={EFEITOS_REEL_01_FRAMES} fps={30} width={1080} height={1920} />
