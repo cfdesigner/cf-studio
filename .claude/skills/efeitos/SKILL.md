@@ -18,6 +18,11 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 | `titulo-gigante` | `TituloGigante` | duas palavras enormes: uma atrás da pessoa, outra na frente sobre o peito, sem escurecer | vídeo 9:16, recorte, 2 palavras curtas |
 | `linha-do-tempo-1` | `LinhaDoTempo1` | painel no peito com três passos; a linha âmbar avança e acende cada um | título curto por passo e os tempos da fala |
 | `linha-do-tempo-2` | `LinhaDoTempo2` | a pessoa recortada na frente de uma página de editor com a timeline rodando | vídeo 9:16, recorte, imagens e clipes do dono, 3 palavras |
+| `widgets-de-vidro` | `WidgetsDeVidro` | três cartões de vidro com imagens: dois atrás da pessoa, no topo, e um no peito | vídeo 9:16, recorte, 7 imagens do dono, 3 palavras |
+
+### `widgets-de-vidro` (aprovado em 04/12/2026)
+
+Um cartão por palavra, entrando pouco antes dela, com bounce e flutuação bem leve, inclinados para o centro; saem juntos em 0,2 s. Referência (esquerda, 3 imagens) e direção (direita, imagem numa grade de câmera) ficam atrás da pessoa, acima da cabeça; consistência (3 cenas do mesmo personagem com visto) fica no peito. Confira cabeça e queixo a cada vídeo. A legenda sai antes do primeiro cartão. Modelo: `producoes/efeitos-widgets/`.
 
 ### `linha-do-tempo-2` (aprovada em 04/12/2026)
 
