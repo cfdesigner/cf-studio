@@ -1,12 +1,16 @@
 import React from "react";
-import { AbsoluteFill, Img, OffthreadVideo, spring, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, OffthreadVideo, Sequence, spring, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { TituloScript } from "../components/TituloScript";
 import { FundoCF, type VarianteFundo } from "../fundos/FundoCF";
 import { colors } from "../tokens";
 
 export type CartaoImagem = {
-  /** URL ou staticFile da imagem. */
+  /** URL ou staticFile da imagem (ou do vídeo, com `video`). */
   src: string;
+  /** Se verdadeiro, `src` é um vídeo: toca mudo, a partir do quadro em que o cartão entra. */
+  video?: boolean;
+  /** Quadro do vídeo em que começa a tocar (só com `video`; padrão 0). */
+  trimBefore?: number;
   /** Quadro (dentro da Sequence) em que o cartão aparece, em corte seco. */
   entra: number;
   /** Enquadramento (object-position), ex.: "50% 35%". */
@@ -85,10 +89,21 @@ export const TelaDividida: React.FC<TelaDivididaProps> = ({
                 transform: `${m.mover} perspective(1400px) rotateY(${-Math.sign(lado) * 14}deg)`,
               }}
             >
-              <Img
-                src={cartao.src}
-                style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: cartao.foco ?? "center", borderRadius: 18 }}
-              />
+              {cartao.video ? (
+                <Sequence from={cartao.entra} layout="none">
+                  <OffthreadVideo
+                    muted
+                    src={cartao.src}
+                    trimBefore={cartao.trimBefore ?? 0}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: cartao.foco ?? "center", borderRadius: 18 }}
+                  />
+                </Sequence>
+              ) : (
+                <Img
+                  src={cartao.src}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: cartao.foco ?? "center", borderRadius: 18 }}
+                />
+              )}
             </div>
           );
         })}

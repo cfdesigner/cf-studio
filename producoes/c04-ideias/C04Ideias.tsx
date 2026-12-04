@@ -103,8 +103,8 @@ export const C04Ideias: React.FC = () => (
         video={f("C04_1.mp4")}
         inicio={Math.round(15.4 * 30)}
         cartoes={[
-          { src: f("br3.png"), entra: 12, foco: "50% 60%" },
-          { src: f("br5.png"), entra: 28, foco: "50% 70%" },
+          { src: f("C04-BR-03.mp4"), video: true, trimBefore: 10, entra: 12, foco: "50% 60%" },
+          { src: f("C04-BR-05.mp4"), video: true, trimBefore: 10, entra: 28, foco: "50% 70%" },
         ]}
         titulo={{ linha1: "alimentando a", palavra: "criatividade", entra: 43 }}
       />
