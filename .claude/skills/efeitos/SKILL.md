@@ -21,6 +21,11 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 | `widgets-de-vidro` | `WidgetsDeVidro` | três cartões de vidro com imagens: dois atrás da pessoa, no topo, e um no peito | vídeo 9:16, recorte, 7 imagens do dono, 3 palavras |
 | `documentario` | `Documentario` | faixas de cinema, cor de filme, capítulo e cortes para outras cenas enquanto a voz continua | vídeo 9:16, clipes 9:16 do dono, título do capítulo |
 | `papelaria` | `Papelaria` | mural de papel kraft, a pessoa com borda de adesivo e recortes colados | vídeo 9:16, recorte, 5 imagens do dono, 3 palavras |
+| `telas-flutuando` | `TelasFlutuando` | o quarto escurece e telas com vídeos pairam em 3D atrás da pessoa; palavra grande no peito | vídeo 9:16, recorte, 7 clipes do dono, 3 palavras |
+
+### `telas-flutuando` (aprovado em 04/12/2026)
+
+Quatro telas pequenas de fundo nas bordas e três grandes (esquerda, direita, alto) que entram e acendem em âmbar com cada palavra; todas viradas para o centro, flutuando de leve. Palavra grande no peito, abaixo do queixo. Sai assim que a última palavra termina. Clipes 400x580 mudos (os mesmos da órbita). Modelo: `producoes/efeitos-telas/`.
 
 ### `papelaria` (aprovado em 04/12/2026)
 
