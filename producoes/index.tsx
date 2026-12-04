@@ -26,6 +26,7 @@ import { LINHA_FRAMES, LinhaDoTempo } from "./efeitos-linha/LinhaDoTempo";
 import { LINHA2_FRAMES, LinhaEditor } from "./efeitos-linha/LinhaEditor";
 import { WIDGETS_FRAMES, Widgets } from "./efeitos-widgets/Widgets";
 import { DOC_FRAMES, DocumentarioDemo } from "./efeitos-documentario/Documentario";
+import { PAPEL_FRAMES, PapelariaDemo } from "./efeitos-papelaria/Papelaria";
 
 /**
  * Registro das produções (vídeos e peças de verdade).
@@ -34,6 +35,7 @@ import { DOC_FRAMES, DocumentarioDemo } from "./efeitos-documentario/Documentari
  */
 export const Producoes: React.FC = () => (
   <>
+    <Composition id="Papelaria" component={PapelariaDemo} durationInFrames={PAPEL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Documentario" component={DocumentarioDemo} durationInFrames={DOC_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="WidgetsDeVidro" component={Widgets} durationInFrames={WIDGETS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="LinhaDoTempo2" component={LinhaEditor} durationInFrames={LINHA2_FRAMES} fps={30} width={1080} height={1920} />

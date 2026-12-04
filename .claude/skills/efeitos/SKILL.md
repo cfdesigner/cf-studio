@@ -20,6 +20,11 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 | `linha-do-tempo-2` | `LinhaDoTempo2` | a pessoa recortada na frente de uma página de editor com a timeline rodando | vídeo 9:16, recorte, imagens e clipes do dono, 3 palavras |
 | `widgets-de-vidro` | `WidgetsDeVidro` | três cartões de vidro com imagens: dois atrás da pessoa, no topo, e um no peito | vídeo 9:16, recorte, 7 imagens do dono, 3 palavras |
 | `documentario` | `Documentario` | faixas de cinema, cor de filme, capítulo e cortes para outras cenas enquanto a voz continua | vídeo 9:16, clipes 9:16 do dono, título do capítulo |
+| `papelaria` | `Papelaria` | mural de papel kraft, a pessoa com borda de adesivo e recortes colados | vídeo 9:16, recorte, 5 imagens do dono, 3 palavras |
+
+### `papelaria` (aprovado em 04/12/2026)
+
+Polaroid e papel rasgado com fita no topo, tira de 3 fotos no peito; cada um "bate" na parede e treme de leve. Pedido do dono: fita só no que está colado na parede, **nunca no que está na frente da pessoa**. Letra de pincel, minúsculas. Sai assim que a última palavra termina. Modelo: `producoes/efeitos-papelaria/`.
 
 ### `documentario` (aprovado em 04/12/2026)
 

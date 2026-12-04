@@ -35,3 +35,4 @@ export { LinhaDoTempo1, type LinhaDoTempo1Props } from "./LinhaDoTempo1";
 export { LinhaDoTempo2, type LinhaDoTempo2Props } from "./LinhaDoTempo2";
 export { WidgetsDeVidro, type WidgetsDeVidroProps } from "./WidgetsDeVidro";
 export { Documentario, type DocumentarioProps } from "./Documentario";
+export { Papelaria, type PapelariaProps } from "./Papelaria";
