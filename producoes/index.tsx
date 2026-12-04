@@ -20,6 +20,7 @@ import { EFEITOS_REEL_01_FRAMES, EfeitosReel01 } from "./efeitos-reel-01/Efeitos
 
 import { ORBITA_FRAMES, Orbita } from "./efeitos-orbita/Orbita";
 import { C04_FRAMES, C04Ideias } from "./c04-ideias/C04Ideias";
+import { PREV_FRAMES, PrevSempre } from "./c04-ideias/PrevSempre";
 
 import { TITULO_FRAMES, TituloGigante } from "./efeitos-titulo/TituloGigante";
 
@@ -33,6 +34,7 @@ import { LINHA2_FRAMES, LinhaEditor } from "./efeitos-linha/LinhaEditor";
  */
 export const Producoes: React.FC = () => (
   <>
+    <Composition id="C04PrevSempre" component={PrevSempre} defaultProps={{ v: 1 as 1 | 2 | 3 }} durationInFrames={PREV_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="C04Ideias" component={C04Ideias} durationInFrames={C04_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="LinhaDoTempo2" component={LinhaEditor} durationInFrames={LINHA2_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="LinhaDoTempo1" component={LinhaDoTempo} durationInFrames={LINHA_FRAMES} fps={30} width={1080} height={1920} />
