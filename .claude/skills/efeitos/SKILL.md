@@ -18,6 +18,26 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 | `titulo-gigante` | `TituloGigante` | duas palavras enormes: uma atrás da pessoa, outra na frente sobre o peito, sem escurecer | vídeo 9:16, recorte, 2 palavras curtas |
 | `linha-do-tempo-1` | `LinhaDoTempo1` | painel no peito com três passos; a linha âmbar avança e acende cada um | título curto por passo e os tempos da fala |
 | `linha-do-tempo-2` | `LinhaDoTempo2` | a pessoa recortada na frente de uma página de editor com a timeline rodando | vídeo 9:16, recorte, imagens e clipes do dono, 3 palavras |
+| `widgets-de-vidro` | `WidgetsDeVidro` | três cartões de vidro com imagens: dois atrás da pessoa, no topo, e um no peito | vídeo 9:16, recorte, 7 imagens do dono, 3 palavras |
+| `documentario` | `Documentario` | faixas de cinema, cor de filme, capítulo e cortes para outras cenas enquanto a voz continua | vídeo 9:16, clipes 9:16 do dono, título do capítulo |
+| `papelaria` | `Papelaria` | mural de papel kraft, a pessoa com borda de adesivo e recortes colados | vídeo 9:16, recorte, 5 imagens do dono, 3 palavras |
+| `telas-flutuando` | `TelasFlutuando` | o quarto escurece e telas com vídeos pairam em 3D atrás da pessoa; palavra grande no peito | vídeo 9:16, recorte, 7 clipes do dono, 3 palavras |
+
+### `telas-flutuando` (aprovado em 04/12/2026)
+
+Quatro telas pequenas de fundo nas bordas e três grandes (esquerda, direita, alto) que entram e acendem em âmbar com cada palavra; todas viradas para o centro, flutuando de leve. Palavra grande no peito, abaixo do queixo. Sai assim que a última palavra termina. Clipes 400x580 mudos (os mesmos da órbita). Modelo: `producoes/efeitos-telas/`.
+
+### `papelaria` (aprovado em 04/12/2026)
+
+Polaroid e papel rasgado com fita no topo, tira de 3 fotos no peito; cada um "bate" na parede e treme de leve. Pedido do dono: fita só no que está colado na parede, **nunca no que está na frente da pessoa**. Letra de pincel, minúsculas. Sai assim que a última palavra termina. Modelo: `producoes/efeitos-papelaria/`.
+
+### `documentario` (aprovado em 04/12/2026)
+
+Para contar uma história mostrando exemplos. Faixas pretas fecham (240 em cima, 420 embaixo), capítulo na de cima, legenda na de baixo; um corte por palavra, numerado. Pedido do dono: assim que a última palavra termina, voltar na hora para a pessoa e abrir as faixas (`sai` = fim da fala, medido no áudio); cor e aproximação voltam ao normal junto. Modelo: `producoes/efeitos-documentario/`.
+
+### `widgets-de-vidro` (aprovado em 04/12/2026)
+
+Um cartão por palavra, entrando pouco antes dela, com bounce e flutuação bem leve, inclinados para o centro; saem juntos em 0,2 s. Referência (esquerda, 3 imagens) e direção (direita, imagem numa grade de câmera) ficam atrás da pessoa, acima da cabeça; consistência (3 cenas do mesmo personagem com visto) fica no peito. Confira cabeça e queixo a cada vídeo. A legenda sai antes do primeiro cartão. Modelo: `producoes/efeitos-widgets/`.
 
 ### `linha-do-tempo-2` (aprovada em 04/12/2026)
 
