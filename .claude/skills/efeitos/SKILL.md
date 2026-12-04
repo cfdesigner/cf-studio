@@ -1,6 +1,6 @@
 ---
 name: efeitos
-description: Banco de efeitos aprovados para Reels de pessoa falando (CFDesigner). Use quando o dono digitar /efeitos, pedir "holofote", "tela dividida", "legenda viva", "checklist" ou perguntar quais efeitos existem.
+description: Banco de efeitos aprovados para Reels de pessoa falando (CFDesigner). Use quando o dono digitar /efeitos, pedir "órbita", "holofote", "tela dividida", "legenda viva", "checklist" ou perguntar quais efeitos existem.
 ---
 
 # Banco de efeitos (`/efeitos <nome>`)
@@ -13,6 +13,12 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 | `tela-dividida` | `TelaDividida` | cartões de vidro e título em cima, pessoa embaixo | vídeo 9:16, 1 a 3 imagens do dono, título curto |
 | `legenda-viva` | `Legendas` (`components/`) | frase no peito com a palavra falada em âmbar | vídeo e tempos por palavra (skill `whisper`) |
 | `checklist` | `ChecklistVertical` (`graficos/`) | cartão que entra com bounce, gira de leve no eixo Y e marca cada item | título curto e itens com os tempos da fala |
+| `orbita-1` | `Orbita` | um anel organizado de 8 vídeos girando em volta da pessoa, na frente e atrás do corpo | corpo inteiro com espaço dos lados, recorte, 8 clipes do dono |
+| `orbita-2` | `Orbita solta` | 13 vídeos soltos em três alturas (ombros, cintura, pernas) | o mesmo, 8 a 13 clipes |
+
+### `orbita-1` e `orbita-2` (aprovados em 04/12/2026)
+
+O primeiro cartão nasce entre as mãos, voa para a órbita e os outros entram com bounce; saem rápido com quique. Nunca na frente do rosto: confira `cx`/`cy` das filas e `nasMaos` contra o enquadramento (os valores aprovados são para pessoa em pé, centro em x≈390, rosto em y 480 a 640). Pedir ao dono: corpo inteiro, espaço dos lados, fundo claro e liso, e de preferência um gesto de mãos abertas. Clipes: cortar para 400x580, cerca de 6,5 s, mudos. Recorte com `recortar-video-rvm.py --downsample 0.2`. Modelo: `producoes/efeitos-orbita/` (`Orbita1`, `Orbita2`). Título que acompanha: `TituloDiagonal` (`components/`), duas linhas retas e a palavra de pincel âmbar na diagonal sobre o fim da segunda, letra por letra, acima da cabeça.
 
 ### `checklist` (aprovado em 04/12/2026): sempre com `giro={[4, 26]} animaCheck bounce`
 
