@@ -19,6 +19,11 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 | `linha-do-tempo-1` | `LinhaDoTempo1` | painel no peito com três passos; a linha âmbar avança e acende cada um | título curto por passo e os tempos da fala |
 | `linha-do-tempo-2` | `LinhaDoTempo2` | a pessoa recortada na frente de uma página de editor com a timeline rodando | vídeo 9:16, recorte, imagens e clipes do dono, 3 palavras |
 | `widgets-de-vidro` | `WidgetsDeVidro` | três cartões de vidro com imagens: dois atrás da pessoa, no topo, e um no peito | vídeo 9:16, recorte, 7 imagens do dono, 3 palavras |
+| `documentario` | `Documentario` | faixas de cinema, cor de filme, capítulo e cortes para outras cenas enquanto a voz continua | vídeo 9:16, clipes 9:16 do dono, título do capítulo |
+
+### `documentario` (aprovado em 04/12/2026)
+
+Para contar uma história mostrando exemplos. Faixas pretas fecham (240 em cima, 420 embaixo), capítulo na de cima, legenda na de baixo; um corte por palavra, numerado. Pedido do dono: assim que a última palavra termina, voltar na hora para a pessoa e abrir as faixas (`sai` = fim da fala, medido no áudio); cor e aproximação voltam ao normal junto. Modelo: `producoes/efeitos-documentario/`.
 
 ### `widgets-de-vidro` (aprovado em 04/12/2026)
 
