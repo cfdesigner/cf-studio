@@ -93,7 +93,8 @@ export const C04Ideias: React.FC = () => (
         pessoa="entrada/c04/pessoa-a2"
         quadros={74}
         entra={6}
-        linhas={[[{ texto: "BOAS", tamanho: 140 }], [{ texto: "IDEIAS", tamanho: 250, cor: colors.cinema.amber }]]}
+        fundoPct={36.5}
+        linhas={[[{ texto: "BOAS", tamanho: 165 }], [{ texto: "IDEIAS", tamanho: 295, cor: colors.cinema.amber }]]}
       />
     </Sequence>
 
@@ -117,7 +118,8 @@ export const C04Ideias: React.FC = () => (
         pessoa="entrada/c04/pessoa-b2"
         quadros={105}
         entra={6}
-        linhas={[[{ texto: "QUANTO MAIS", tamanho: 120 }], [{ texto: "REPERTÓRIO", tamanho: 190, cor: colors.cinema.amber }]]}
+        fundoPct={31}
+        linhas={[[{ texto: "QUANTO MAIS", tamanho: 142 }], [{ texto: "REPERTÓRIO", tamanho: 224, cor: colors.cinema.amber }]]}
       />
     </Sequence>
 
