@@ -17,6 +17,13 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 | `orbita-2` | `Orbita solta` | 13 vídeos soltos em três alturas (ombros, cintura, pernas) | o mesmo, 8 a 13 clipes |
 | `titulo-gigante` | `TituloGigante` | duas palavras enormes: uma atrás da pessoa, outra na frente sobre o peito, sem escurecer | vídeo 9:16, recorte, 2 palavras curtas |
 | `linha-do-tempo-1` | `LinhaDoTempo1` | painel no peito com três passos; a linha âmbar avança e acende cada um | título curto por passo e os tempos da fala |
+| `linha-do-tempo-2` | `LinhaDoTempo2` | a pessoa recortada na frente de uma página de editor com a timeline rodando | vídeo 9:16, recorte, imagens e clipes do dono, 3 palavras |
+
+### `linha-do-tempo-2` (aprovada em 04/12/2026)
+
+O quarto é trocado por uma página de editor genérica (sem marca de programa real, sem timecode): biblioteca, monitor, ajustes e trilhas. A pessoa fica na frente, recortada, e desce 400 px para as palavras aparecerem acima da cabeça. No monitor entra um personagem por palavra (nunca o rosto do dono repetido). Entra com bounce depois da frase de abertura e volta ao vídeo normal no fim; sem legenda enquanto o editor estiver na tela.
+
+Preparo: recorte desde 3 quadros antes da entrada; aperte o alfa para tirar o halo do cabelo (`alfa = (alfa - 50) * 255 / 185`); monitor 600x400 a 30 fps com um corte por palavra; miniaturas do monitor a cada 10 quadros; 8 imagens para a biblioteca; volume da voz a 50 valores por segundo (`onda.json`). Modelo: `producoes/efeitos-linha/LinhaEditor.tsx`.
 
 ### `linha-do-tempo-1` (aprovada em 04/12/2026)
 
