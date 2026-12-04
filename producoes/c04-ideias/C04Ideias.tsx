@@ -10,7 +10,8 @@ import type { Caption } from "../../tecnicas/legendas/texto";
 import captionsJson from "./legendas.json";
 
 // Material em public/entrada/c04/ (não versionado): C04_1.mp4 (30 fps), C04-BR-0N.mp4, voz.wav (−14 LUFS),
-// pessoa-a/ e pessoa-b/ (recortes a 30 fps), br3.png e br5.png (cartões).
+// holo-a.mp4 e holo-b.mp4 (os MESMOS quadros dos recortes pessoa-a2/ e pessoa-b2/, senão fundo e pessoa ficam dessincronizados),
+// (recortes a 30 fps), br3.png e br5.png (cartões).
 const f = (n: string) => staticFile(`entrada/c04/${n}`);
 const captions = captionsJson as Caption[];
 
@@ -88,7 +89,7 @@ export const C04Ideias: React.FC = () => (
     {/* holofote A: "boas ideias" (plano aberto) */}
     <Sequence from={S(5.4)} durationInFrames={S(7.87) - S(5.4)}>
       <Holofote
-        video={f("C04_1.mp4")}
+        video={f("holo-a.mp4")}
         pessoa="entrada/c04/pessoa-a2"
         quadros={74}
         entra={6}
@@ -112,7 +113,7 @@ export const C04Ideias: React.FC = () => (
     {/* holofote B: "repertório" (plano aberto) */}
     <Sequence from={T_HOLO_B} durationInFrames={CORPO - T_HOLO_B}>
       <Holofote
-        video={f("C04_1.mp4")}
+        video={f("holo-b.mp4")}
         pessoa="entrada/c04/pessoa-b2"
         quadros={105}
         entra={6}
