@@ -1,6 +1,6 @@
 ---
 name: efeitos
-description: Banco de efeitos aprovados para Reels de pessoa falando (CFDesigner). Use quando o dono digitar /efeitos, pedir "título gigante", "órbita", "holofote", "tela dividida", "legenda viva", "checklist" ou perguntar quais efeitos existem.
+description: Banco de efeitos aprovados para Reels de pessoa falando (CFDesigner). Use quando o dono digitar /efeitos, pedir "linha do tempo", "título gigante", "órbita", "holofote", "tela dividida", "legenda viva", "checklist" ou perguntar quais efeitos existem.
 ---
 
 # Banco de efeitos (`/efeitos <nome>`)
@@ -16,6 +16,11 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 | `orbita-1` | `Orbita` | um anel organizado de 8 vídeos girando em volta da pessoa, na frente e atrás do corpo | corpo inteiro com espaço dos lados, recorte, 8 clipes do dono |
 | `orbita-2` | `Orbita solta` | 13 vídeos soltos em três alturas (ombros, cintura, pernas) | o mesmo, 8 a 13 clipes |
 | `titulo-gigante` | `TituloGigante` | duas palavras enormes: uma atrás da pessoa, outra na frente sobre o peito, sem escurecer | vídeo 9:16, recorte, 2 palavras curtas |
+| `linha-do-tempo-1` | `LinhaDoTempo1` | painel no peito com três passos; a linha âmbar avança e acende cada um | título curto por passo e os tempos da fala |
+
+### `linha-do-tempo-1` (aprovada em 04/12/2026)
+
+Entra com bounce depois da frase de abertura, acende cada passo pouco antes da palavra e sai em 0,2 s. Sem legenda enquanto o painel estiver na tela. Fica no peito (`topo={1330}`; confira o queixo). Modelo: `producoes/efeitos-linha/`.
 
 ### `titulo-gigante` (aprovado em 04/12/2026)
 
