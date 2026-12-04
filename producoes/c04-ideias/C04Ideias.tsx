@@ -77,6 +77,8 @@ const FechoLogo: React.FC = () => {
 const T_TELA = S(15.4);
 const T_ABERTO = S(18.1);
 const T_HOLO_B = S(19.0);
+const T_HOLO_C = S(14.3);
+const HOLO_C = 33; // quadros do recorte C (14,3 a 15,4 s)
 const HOLO_B = 106; // quadros do recorte B (até 22,5 s)
 
 // o holofote some em fusão com a filmagem por baixo (o fundo escurecido não "estoura" de volta)
@@ -106,6 +108,18 @@ export const C04Ideias: React.FC = () => (
         entra={6}
         fundoPct={36.5}
         linhas={[[{ texto: "BOAS", tamanho: 165 }], [{ texto: "IDEIAS", tamanho: 295, cor: colors.cinema.amber }]]}
+      />
+    </Sequence>
+
+    {/* holofote C: "sempre observando" (close-up) */}
+    <Sequence from={T_HOLO_C} durationInFrames={HOLO_C}>
+      <Holofote
+        video={f(HQ ? "holo-c4.mp4" : "holo-c.mp4")}
+        pessoa={`entrada/c04/pessoa-c${Q}`}
+        quadros={33}
+        entra={4}
+        fundoPct={25}
+        linhas={[[{ texto: "SEMPRE", tamanho: 150 }], [{ texto: "OBSERVANDO", tamanho: 205, cor: colors.cinema.amber }]]}
       />
     </Sequence>
 
