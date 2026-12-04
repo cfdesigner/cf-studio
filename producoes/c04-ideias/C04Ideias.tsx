@@ -15,6 +15,11 @@ import captionsJson from "./legendas.json";
 const f = (n: string) => staticFile(`entrada/c04/${n}`);
 const captions = captionsJson as Caption[];
 
+// Render 4K (ProRes): arquivos em resolução cheia (C04_1_4k.mp4, holo-a4/b4.mp4, pessoa-a4/b4). Com HQ=false usa os de 1080p (prévia leve).
+const HQ = true;
+const Q = HQ ? "4" : "2";
+const VIDEO_BASE = HQ ? "C04_1_4k.mp4" : "C04_1.mp4";
+
 const CORTE = 0; // o vídeo usa o bruto inteiro, do primeiro quadro até você sair de cena
 const S = (t: number) => Math.round(t * 30) - CORTE; // segundo do bruto → quadro da composição
 const VIDEO = 738; // o bruto inteiro (24,6 s)
@@ -84,7 +89,7 @@ export const C04Ideias: React.FC = () => (
   <AbsoluteFill style={{ background: colors.cinema.void }}>
     {/* vídeo base (voz tratada à parte) */}
     <Sequence durationInFrames={VIDEO}>
-      <OffthreadVideo muted src={f("C04_1.mp4")} trimBefore={CORTE} />
+      <OffthreadVideo muted src={f(VIDEO_BASE)} trimBefore={CORTE} />
     </Sequence>
 
     {/* B-rolls em tela cheia, no ponto da fala */}
@@ -95,8 +100,8 @@ export const C04Ideias: React.FC = () => (
     {/* holofote A: "boas ideias" (plano aberto) */}
     <Sequence from={S(5.4)} durationInFrames={S(7.87) - S(5.4)}>
       <Holofote
-        video={f("holo-a.mp4")}
-        pessoa="entrada/c04/pessoa-a2"
+        video={f(HQ ? "holo-a4.mp4" : "holo-a.mp4")}
+        pessoa={`entrada/c04/pessoa-a${Q}`}
         quadros={74}
         entra={6}
         fundoPct={36.5}
@@ -107,7 +112,7 @@ export const C04Ideias: React.FC = () => (
     {/* tela dividida: referências e criatividade (close-up) */}
     <Sequence from={T_TELA} durationInFrames={T_ABERTO - T_TELA}>
       <TelaDividida
-        video={f("C04_1.mp4")}
+        video={f(VIDEO_BASE)}
         inicio={Math.round(15.4 * 30)}
         cartoes={[
           { src: f("C04-BR-03.mp4"), video: true, trimBefore: 10, entra: 12, foco: "50% 60%" },
@@ -121,8 +126,8 @@ export const C04Ideias: React.FC = () => (
     <Sequence from={T_HOLO_B} durationInFrames={HOLO_B}>
       <FadeFim dur={HOLO_B}>
       <Holofote
-        video={f("holo-b.mp4")}
-        pessoa="entrada/c04/pessoa-b2"
+        video={f(HQ ? "holo-b4.mp4" : "holo-b.mp4")}
+        pessoa={`entrada/c04/pessoa-b${Q}`}
         quadros={105}
         entra={6}
         fundoPct={31}
