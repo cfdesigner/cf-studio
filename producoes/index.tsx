@@ -20,6 +20,8 @@ import { EFEITOS_REEL_01_FRAMES, EfeitosReel01 } from "./efeitos-reel-01/Efeitos
 
 import { ORBITA_FRAMES, Orbita } from "./efeitos-orbita/Orbita";
 
+import { TITULO_FRAMES, TituloGigante } from "./efeitos-titulo/TituloGigante";
+
 /**
  * Registro das produções (vídeos e peças de verdade).
  * Convenção: uma pasta por produção em producoes/<nome>/, com uma composição que usa UM design system.
@@ -27,6 +29,7 @@ import { ORBITA_FRAMES, Orbita } from "./efeitos-orbita/Orbita";
  */
 export const Producoes: React.FC = () => (
   <>
+    <Composition id="TituloGigante" component={TituloGigante} durationInFrames={TITULO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Orbita1" component={Orbita} defaultProps={{ solta: false }} durationInFrames={ORBITA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Orbita2" component={Orbita} defaultProps={{ solta: true }} durationInFrames={ORBITA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="EfeitosReel01" component={EfeitosReel01} durationInFrames={EFEITOS_REEL_01_FRAMES} fps={30} width={1080} height={1920} />

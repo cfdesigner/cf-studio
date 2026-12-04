@@ -30,3 +30,4 @@ export { TextoAtras, type TextoAtrasProps, type ParteTextoAtras } from "./TextoA
 export { Holofote, type HolofoteProps } from "./Holofote";
 export { TelaDividida, type TelaDivididaProps, type CartaoImagem } from "./TelaDividida";
 export { Orbita, type OrbitaProps } from "./Orbita";
+export { TituloGigante, type TituloGiganteProps, type PalavraGigante } from "./TituloGigante";

@@ -1,6 +1,6 @@
 ---
 name: efeitos
-description: Banco de efeitos aprovados para Reels de pessoa falando (CFDesigner). Use quando o dono digitar /efeitos, pedir "órbita", "holofote", "tela dividida", "legenda viva", "checklist" ou perguntar quais efeitos existem.
+description: Banco de efeitos aprovados para Reels de pessoa falando (CFDesigner). Use quando o dono digitar /efeitos, pedir "título gigante", "órbita", "holofote", "tela dividida", "legenda viva", "checklist" ou perguntar quais efeitos existem.
 ---
 
 # Banco de efeitos (`/efeitos <nome>`)
@@ -15,6 +15,11 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 | `checklist` | `ChecklistVertical` (`graficos/`) | cartão que entra com bounce, gira de leve no eixo Y e marca cada item | título curto e itens com os tempos da fala |
 | `orbita-1` | `Orbita` | um anel organizado de 8 vídeos girando em volta da pessoa, na frente e atrás do corpo | corpo inteiro com espaço dos lados, recorte, 8 clipes do dono |
 | `orbita-2` | `Orbita solta` | 13 vídeos soltos em três alturas (ombros, cintura, pernas) | o mesmo, 8 a 13 clipes |
+| `titulo-gigante` | `TituloGigante` | duas palavras enormes: uma atrás da pessoa, outra na frente sobre o peito, sem escurecer | vídeo 9:16, recorte, 2 palavras curtas |
+
+### `titulo-gigante` (aprovado em 04/12/2026)
+
+Palavra branca atrás, acima da cabeça; palavra âmbar na frente, sempre abaixo do queixo (confira o acento). Sobem com bounce, uma depois da outra, e saem em 0,2 s; ficam cerca de 1 s. A legenda para antes e só volta depois que a saída termina (sai + 6 quadros). Valores aprovados (selfie): atrás `tamanho 660, topo 70`; frente `tamanho 500, topo 1370`. Modelo: `producoes/efeitos-titulo/`.
 
 ### `orbita-1` e `orbita-2` (aprovados em 04/12/2026)
 
