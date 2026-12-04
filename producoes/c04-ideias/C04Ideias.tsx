@@ -89,7 +89,7 @@ export const C04Ideias: React.FC = () => (
     <Sequence from={S(5.4)} durationInFrames={S(7.87) - S(5.4)}>
       <Holofote
         video={f("C04_1.mp4")}
-        pessoa="entrada/c04/pessoa-a"
+        pessoa="entrada/c04/pessoa-a2"
         quadros={74}
         entra={6}
         linhas={[[{ texto: "BOAS", tamanho: 140 }], [{ texto: "IDEIAS", tamanho: 250, cor: colors.cinema.amber }]]}
@@ -113,7 +113,7 @@ export const C04Ideias: React.FC = () => (
     <Sequence from={T_HOLO_B} durationInFrames={CORPO - T_HOLO_B}>
       <Holofote
         video={f("C04_1.mp4")}
-        pessoa="entrada/c04/pessoa-b"
+        pessoa="entrada/c04/pessoa-b2"
         quadros={105}
         entra={6}
         linhas={[[{ texto: "QUANTO MAIS", tamanho: 120 }], [{ texto: "REPERTÓRIO", tamanho: 190, cor: colors.cinema.amber }]]}
