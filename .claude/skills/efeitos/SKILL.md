@@ -17,11 +17,6 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 | `orbita-2` | `Orbita solta` | 13 vídeos soltos em três alturas (ombros, cintura, pernas) | o mesmo, 8 a 13 clipes |
 | `titulo-gigante` | `TituloGigante` | duas palavras enormes: uma atrás da pessoa, outra na frente sobre o peito, sem escurecer | vídeo 9:16, recorte, 2 palavras curtas |
 | `linha-do-tempo-1` | `LinhaDoTempo1` | painel no peito com três passos; a linha âmbar avança e acende cada um | título curto por passo e os tempos da fala |
-| `linha-do-tempo-2` | `LinhaDoTempo2` | timeline de edição que desce e passa atrás da cabeça; um bloco acende por palavra | vídeo 9:16, recorte, miniaturas, volume da voz, 3 palavras |
-
-### `linha-do-tempo-2` (aprovada em 04/12/2026)
-
-Painel escuro desce por cima com bounce, a agulha fica parada no centro e o conteúdo passa, parando um instante em cada palavra; sai para cima em 0,2 s. Miniaturas reais do take e forma de onda real da voz; sem timecode. Sem legenda enquanto o painel estiver na tela. Modelo: `producoes/efeitos-linha/LinhaEdicao.tsx`.
 
 ### `linha-do-tempo-1` (aprovada em 04/12/2026)
 

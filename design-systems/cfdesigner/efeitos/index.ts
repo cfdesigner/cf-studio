@@ -32,4 +32,3 @@ export { TelaDividida, type TelaDivididaProps, type CartaoImagem } from "./TelaD
 export { Orbita, type OrbitaProps } from "./Orbita";
 export { TituloGigante, type TituloGiganteProps, type PalavraGigante } from "./TituloGigante";
 export { LinhaDoTempo1, type LinhaDoTempo1Props } from "./LinhaDoTempo1";
-export { LinhaDoTempo2, type LinhaDoTempo2Props } from "./LinhaDoTempo2";
