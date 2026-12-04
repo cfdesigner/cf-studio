@@ -144,6 +144,12 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 - [x] **Episódio 04 aprovado pelo dono em 24/11/2026** (versão só com a narração; ele faz música e efeitos). Calendário e recapitulação em `producoes/serie-conteudos-cfdesigner/CALENDARIO.md`
 - [x] **Episódio 04 finalizado pelo dono por conta própria** (música e efeitos feitos por ele): nada mais a fazer
 
+### Vídeo C04 "De onde vêm as boas ideias" (CFDesigner, Reels 9:16)
+
+- [x] **[Claude + dono]** Vídeo **fechado pelo dono em 04/12/2026** (`producoes/c04-ideias/`, composição `C04Ideias`, 25,8 s): bruto inteiro (do primeiro quadro até ele sair de cena), legenda viva, holofote em "BOAS IDEIAS", "SEMPRE OBSERVANDO" e "QUANTO MAIS REPERTÓRIO", B-rolls 04, 01 e 02 em tela cheia, tela dividida com B-rolls 03 e 05 em vídeo, fecho com a logo surgindo enquanto ele sai (losangos em fusão). Só a voz (−14 LUFS), sem efeitos sonoros. Entregue em MP4 4K (`out/c04-ideias-final-4k.mp4`); o ProRes 4K (2,6 GB) passa do limite de envio da conversa
+- [x] Novos no banco de efeitos: cartões da `TelaDividida` aceitam vídeo; recorte com BiRefNet (`scripts/recortar-video-birefnet.py`, bem mais limpo que o RVM em corpo inteiro sentado); `remotion.prores.config.ts` para render em ProRes. **Lições:** o fundo do `Holofote` precisa ter os mesmos quadros do recorte; render 4K com `--concurrency=1` (com 2 saíram quadros em branco)
+- [ ] **[dono]** Dizer como quer receber o ProRes 4K (2,6 GB): em partes de até 500 MB ou por link (o ambiente só alcança o Drive para baixar, não para subir)
+
 ### Episódio 05 (CFDesigner): "Qual sou eu?"
 
 - [x] Pasta da série renomeada: `producoes/serie-conteudos-cfdesigner/` (ep04, ep05, ep06 e `CALENDARIO.md`)

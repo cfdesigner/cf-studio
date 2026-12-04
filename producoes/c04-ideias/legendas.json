@@ -1,0 +1,513 @@
+[
+{
+"text": " Uma",
+"startMs": 2350,
+"endMs": 2810,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " coisa",
+"startMs": 2810,
+"endMs": 2990,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " que",
+"startMs": 2990,
+"endMs": 3150,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " eu",
+"startMs": 3150,
+"endMs": 3170,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " aprendi",
+"startMs": 3170,
+"endMs": 3510,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " trabalhando",
+"startMs": 3510,
+"endMs": 3950,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " com",
+"startMs": 3950,
+"endMs": 4070,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " criação",
+"startMs": 4070,
+"endMs": 4610,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " é",
+"startMs": 4610,
+"endMs": 4790,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " que",
+"startMs": 4790,
+"endMs": 4910,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " nem",
+"startMs": 4910,
+"endMs": 5010,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " sempre",
+"startMs": 5010,
+"endMs": 5270,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " as",
+"startMs": 5270,
+"endMs": 5410,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " boas",
+"startMs": 5410,
+"endMs": 5650,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " ideias",
+"startMs": 5650,
+"endMs": 5950,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " aparecem",
+"startMs": 5950,
+"endMs": 6410,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " quando",
+"startMs": 6410,
+"endMs": 6550,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 6550,
+"endMs": 6630,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " gente",
+"startMs": 6630,
+"endMs": 6790,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " está",
+"startMs": 6790,
+"endMs": 6930,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " procurando",
+"startMs": 6930,
+"endMs": 7350,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " por",
+"startMs": 7350,
+"endMs": 7550,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " elas.",
+"startMs": 7550,
+"endMs": 7770,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " Às",
+"startMs": 7890,
+"endMs": 8050,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " vezes,",
+"startMs": 8050,
+"endMs": 8310,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " uma",
+"startMs": 8450,
+"endMs": 8610,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " ideia",
+"startMs": 8610,
+"endMs": 8810,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " nasce",
+"startMs": 8810,
+"endMs": 9150,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " de",
+"startMs": 9150,
+"endMs": 9270,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " uma",
+"startMs": 9270,
+"endMs": 9390,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " música,",
+"startMs": 9390,
+"endMs": 9790,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " de",
+"startMs": 10130,
+"endMs": 10170,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " uma",
+"startMs": 10170,
+"endMs": 10310,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " imagem,",
+"startMs": 10310,
+"endMs": 10750,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " de",
+"startMs": 10990,
+"endMs": 11050,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " uma",
+"startMs": 11050,
+"endMs": 11190,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " conversa",
+"startMs": 11190,
+"endMs": 12070,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " ou",
+"startMs": 12070,
+"endMs": 12190,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " até",
+"startMs": 12190,
+"endMs": 12350,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " de",
+"startMs": 12350,
+"endMs": 12470,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " alguma",
+"startMs": 12470,
+"endMs": 12610,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " coisa",
+"startMs": 12610,
+"endMs": 12910,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " que",
+"startMs": 12910,
+"endMs": 13070,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 13070,
+"endMs": 13110,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " gente",
+"startMs": 13110,
+"endMs": 13230,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " viu",
+"startMs": 13230,
+"endMs": 13430,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " na",
+"startMs": 13430,
+"endMs": 13570,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " rua.",
+"startMs": 13570,
+"endMs": 13770,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " O",
+"startMs": 13850,
+"endMs": 13910,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " segredo",
+"startMs": 13910,
+"endMs": 14210,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " é",
+"startMs": 14210,
+"endMs": 14290,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " estar",
+"startMs": 14290,
+"endMs": 14450,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " sempre",
+"startMs": 14450,
+"endMs": 14670,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " observando,",
+"startMs": 14670,
+"endMs": 15310,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " buscando",
+"startMs": 15530,
+"endMs": 15790,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " referências",
+"startMs": 15790,
+"endMs": 16530,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " e",
+"startMs": 16530,
+"endMs": 16850,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " alimentando",
+"startMs": 16850,
+"endMs": 17310,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " a",
+"startMs": 17310,
+"endMs": 17390,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " criatividade.",
+"startMs": 17390,
+"endMs": 17970,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " Porque",
+"startMs": 18190,
+"endMs": 18250,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " no",
+"startMs": 18250,
+"endMs": 18370,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " final,",
+"startMs": 18370,
+"endMs": 18630,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " quanto",
+"startMs": 19010,
+"endMs": 19190,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " mais",
+"startMs": 19190,
+"endMs": 19390,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " repertório",
+"startMs": 19390,
+"endMs": 19870,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " você",
+"startMs": 19870,
+"endMs": 20110,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " tem,",
+"startMs": 20110,
+"endMs": 20430,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " mais",
+"startMs": 20690,
+"endMs": 20790,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " possibilidades",
+"startMs": 20790,
+"endMs": 21430,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " você",
+"startMs": 21430,
+"endMs": 21630,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " consegue",
+"startMs": 21630,
+"endMs": 21950,
+"timestampMs": null,
+"confidence": null
+},
+{
+"text": " enxergar.",
+"startMs": 21950,
+"endMs": 22390,
+"timestampMs": null,
+"confidence": null
+}
+]

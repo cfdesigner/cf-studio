@@ -19,6 +19,8 @@ import { EP04_SOM_FRAMES, EP04_TEXTO_FRAMES, Ep04Convite, Ep04Gancho, Ep04SomTes
 import { EFEITOS_REEL_01_FRAMES, EfeitosReel01 } from "./efeitos-reel-01/EfeitosReel01";
 
 import { ORBITA_FRAMES, Orbita } from "./efeitos-orbita/Orbita";
+import { C04_FRAMES, C04Ideias } from "./c04-ideias/C04Ideias";
+import { PREV_FRAMES, PrevSempre } from "./c04-ideias/PrevSempre";
 
 import { TITULO_FRAMES, TituloGigante } from "./efeitos-titulo/TituloGigante";
 
@@ -38,6 +40,8 @@ import { INTERFACE_FRAMES, Interface } from "./efeitos-interface/Interface";
 export const Producoes: React.FC = () => (
   <>
     <Composition id="Interface" component={Interface} durationInFrames={INTERFACE_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="C04PrevSempre" component={PrevSempre} defaultProps={{ v: 1 as 1 | 2 | 3 }} durationInFrames={PREV_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="C04Ideias" component={C04Ideias} durationInFrames={C04_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="TelasFlutuando" component={Telas} durationInFrames={TELAS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Papelaria" component={PapelariaDemo} durationInFrames={PAPEL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Documentario" component={DocumentarioDemo} durationInFrames={DOC_FRAMES} fps={30} width={1080} height={1920} />

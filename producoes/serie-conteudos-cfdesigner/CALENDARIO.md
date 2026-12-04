@@ -12,7 +12,7 @@ Registro vivo do que já foi feito e do que vem. Base: auditoria de 23/11/2026 (
 | 04 | **Mesma cena** (ritmo, cor, som) | Reel 21,4 s, narração em off, plano contínuo + varredura âmbar | Aprovado em 24/11/2026; o dono faz música e efeitos | `producoes/serie-conteudos-cfdesigner/ep04-mesma-cena` | Conhecimento técnico |
 | fora da série | CERTI News | Vertical, fala real, design system CERTI | Entregue | `producoes/certi-news` | (cliente CERTI) |
 
-O episódio 03 do calendário de referência ("De onde vêm as boas ideias?") **não tem vídeo**; o making off ocupou o lugar do conteúdo de processo.
+O episódio 03 do calendário de referência ("De onde vêm as boas ideias?") virou o vídeo **C04** (`producoes/c04-ideias`), fechado pelo dono em 04/12/2026: dono falando, holofote, tela dividida e fecho com a logo. O making off ocupou antes o lugar do conteúdo de processo.
 
 ## Componentes novos que saíram do episódio 04 (no design system CFDesigner)
 
