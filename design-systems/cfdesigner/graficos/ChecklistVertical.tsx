@@ -2,6 +2,7 @@ import React from "react";
 import {
   AbsoluteFill,
   interpolate,
+  spring,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
@@ -33,6 +34,12 @@ export type ChecklistVerticalProps = {
   inclinacaoX?: number;
   /** Perspectiva leve no eixo Y, em graus (padrão 14). O sentido é automático: o cartão fica sempre virado para o centro da imagem. */
   inclinacaoY?: number;
+  /** Giro lento no eixo Y: graus no começo e no fim (o sentido continua virado para o centro). Sem isto, fica parado em `inclinacaoY`. */
+  giro?: [number, number];
+  /** Entra e sai com um quique leve (escala), no lugar do fade simples. */
+  bounce?: boolean;
+  /** O ✓ se desenha e a caixinha dá um leve pulso ao marcar (padrão: corte seco). */
+  animaCheck?: boolean;
   /** Fade de saída em ms (padrão 250). */
   saidaMs?: number;
 };
@@ -53,6 +60,9 @@ export const ChecklistVertical: React.FC<ChecklistVerticalProps> = ({
   inclinacaoX = 12,
   inclinacaoY = 14,
   saidaMs = 250,
+  giro,
+  animaCheck = false,
+  bounce = false,
 }) => {
   const f = useCurrentFrame();
   const { fps, width } = useVideoConfig();
@@ -60,12 +70,29 @@ export const ChecklistVertical: React.FC<ChecklistVerticalProps> = ({
   const k = k0 * escala;
   const ms = (f / fps) * 1000;
   const endMs = (durationInFrames / fps) * 1000;
-  const opacity =
+  // entrada: mola que passa um pouco do tamanho e assenta; saída: cresce um tico e encolhe
+  const SAIDA = Math.round(0.2 * fps); // saída rápida (pedido do dono)
+  const fSai = durationInFrames - 1 - SAIDA;
+  const entrada = spring({ frame: f, fps, config: { damping: 11, stiffness: 170, mass: 0.8 } });
+  const escalaBounce = !bounce
+    ? 1
+    : f < fSai
+      ? 0.65 + 0.35 * entrada
+      : interpolate(f - fSai, [0, SAIDA / 2, SAIDA], [1, 1.07, 0.65], clamp);
+  const opacityBounce =
+    interpolate(f, [0, 5], [0, 1], clamp) *
+    interpolate(f - fSai, [SAIDA / 2, SAIDA], [1, 0], clamp);
+  const opacity = bounce
+    ? opacityBounce
+    :
     interpolate(ms, [endMs - saidaMs, endMs], [1, 0], clamp) *
     interpolate(f, [0, 10], [0, 1], clamp);
   // cartão à esquerda do centro: afasta o lado direito (+); à direita: afasta o lado esquerdo (−)
   const centroCartao = esquerda * k0 + 180 * k;
   const sentidoY = centroCartao <= width / 2 ? 1 : -1;
+  const anguloY = giro
+    ? interpolate(f, [0, durationInFrames - 1], giro, clamp)
+    : inclinacaoY;
   return (
     <AbsoluteFill style={{ opacity, pointerEvents: "none" }}>
       <div
@@ -78,7 +105,7 @@ export const ChecklistVertical: React.FC<ChecklistVerticalProps> = ({
           background: "rgba(11,12,14,0.82)",
           border: `${1 * k}px solid rgba(217,164,65,0.45)`,
           borderLeft: `${5 * k}px solid ${c.amber}`,
-          transform: `perspective(${1100 * k}px) rotateX(${inclinacaoX}deg) rotateY(${sentidoY * Math.abs(inclinacaoY)}deg)`,
+          transform: `scale(${escalaBounce}) perspective(${1100 * k}px) rotateX(${inclinacaoX}deg) rotateY(${sentidoY * Math.abs(anguloY)}deg)`,
           transformOrigin: "50% 50%",
         }}
       >
@@ -98,6 +125,9 @@ export const ChecklistVertical: React.FC<ChecklistVerticalProps> = ({
         <div style={{ display: "flex", flexDirection: "column", gap: 14 * k }}>
           {itens.map((it) => {
             const on = ms >= it.marcaEmMs;
+            const p = animaCheck
+              ? interpolate(ms, [it.marcaEmMs, it.marcaEmMs + 280], [0, 1], clamp)
+              : 1;
             return (
               <div
                 key={it.texto}
@@ -114,6 +144,7 @@ export const ChecklistVertical: React.FC<ChecklistVerticalProps> = ({
                     display: "grid",
                     placeItems: "center",
                     flex: "none",
+                    transform: `scale(${on ? 1 + 0.18 * Math.sin(Math.PI * p) : 1})`,
                   }}
                 >
                   {on && (
@@ -124,6 +155,9 @@ export const ChecklistVertical: React.FC<ChecklistVerticalProps> = ({
                         strokeWidth={4.4}
                         strokeLinecap="square"
                         fill="none"
+                        pathLength={1}
+                        strokeDasharray={1}
+                        strokeDashoffset={1 - p}
                       />
                     </svg>
                   )}
