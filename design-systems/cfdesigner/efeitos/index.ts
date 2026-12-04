@@ -37,3 +37,4 @@ export { WidgetsDeVidro, type WidgetsDeVidroProps } from "./WidgetsDeVidro";
 export { Documentario, type DocumentarioProps } from "./Documentario";
 export { Papelaria, type PapelariaProps } from "./Papelaria";
 export { TelasFlutuando, type TelasFlutuandoProps, type TelaSolta } from "./TelasFlutuando";
+export { InterfaceApp, type InterfaceAppProps } from "./InterfaceApp";
