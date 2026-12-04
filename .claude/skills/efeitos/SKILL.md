@@ -35,6 +35,18 @@ Cartões e título entram com bounce e saem em 0,2 s com quique; wiggle de posi�
 
 As linhas sobem de baixo para cima, uma depois da outra, cada uma com o seu bounce (sem scale na entrada); a de baixo empurra a de cima no pico, sem sobrepor. Saída em 0,2 s com um quique. Recorte: `scripts/recortar-video-rvm.py` com `rvm_resnet50_fp32.onnx` (releases do RobustVideoMatting no GitHub), em 4K, no mesmo fps da composição. Boné ou objeto contra fundo parecido pode pedir retoque manual; peça ao dono um fundo liso que contraste. Vídeo completo com os 4 efeitos: `producoes/efeitos-reel-01/`.
 
+### `legenda-viva` (aprovada em 04/12/2026)
+
+Usar em toda a fala. Não repetir o que já está grande na tela (texto do holofote, título da tela dividida, itens do checklist). Na tela dividida, a legenda vai no vão entre os cartões e o vídeo (`<AbsoluteFill style={{ transform: "translateY(-30%)" }}>`) e sai quando o título entra.
+
+## Vídeo completo com os efeitos (aprovado em 04/12/2026)
+
+Modelo pronto: `producoes/efeitos-reel-01/EfeitosReel01.tsx` (holofote → tela dividida → legenda viva → checklist, 12 s).
+
+- Tudo a 30 fps: converta cada take para 30 fps e o recorte também (mesmo filtro `fps=30`).
+- Nivele a voz de cada take em -14 LUFS (`loudnorm`) antes de montar, com fade de 20 ms nas pontas; passe `loudnorm` de novo no vídeo final.
+- Corte seco entre takes. Sem efeitos sonoros, a menos que o dono peça.
+
 ## Passos
 
 1. Transcreva o vídeo (skill `whisper`) para marcar os tempos pela fala.
