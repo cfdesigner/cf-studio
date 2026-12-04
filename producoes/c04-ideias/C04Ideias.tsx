@@ -15,11 +15,12 @@ import captionsJson from "./legendas.json";
 const f = (n: string) => staticFile(`entrada/c04/${n}`);
 const captions = captionsJson as Caption[];
 
-const CORTE = 62; // quadros cortados do começo do bruto (2,07 s)
+const CORTE = 0; // o vídeo usa o bruto inteiro, do primeiro quadro até você sair de cena
 const S = (t: number) => Math.round(t * 30) - CORTE; // segundo do bruto → quadro da composição
-const CORPO = S(22.5); // 613
-const FECHO = 114; // escurece (14 quadros no fim do corpo) → logo → fundo de losangos
-export const C04_FRAMES = CORPO + FECHO;
+const VIDEO = 738; // o bruto inteiro (24,6 s)
+const T_FECHO = S(22.4); // o fecho começa quando você levanta para sair
+const FECHO = 102; // até 1,2 s depois do fim da filmagem
+export const C04_FRAMES = T_FECHO + FECHO;
 
 // legenda viva num trecho (tempos das palavras deslocados para o início da Sequence)
 const Leg: React.FC<{ de: number; ate: number; sobe?: boolean }> = ({ de, ate, sobe }) => {
@@ -44,17 +45,20 @@ const Br: React.FC<{ n: number; t0: number; t1: number; pula?: number }> = ({ n,
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-// Fecho: a tela escurece, a logo surge do desfoque e só depois o fundo de losangos aparece atrás dela.
+// Fecho: a logo aparece por cima da filmagem (que só escurece de leve e continua passando enquanto você sai)
+// e o fundo de losangos entra em fusão por cima dela, sem tela preta no meio.
 const FechoLogo: React.FC = () => {
   const fr = useCurrentFrame();
-  const logo = interpolate(fr, [8, 26], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const desf = interpolate(fr, [8, 34], [18, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const fundo = interpolate(fr, [44, 70], [0, 1], clamp);
+  const dim = interpolate(fr, [0, 36], [0, 0.5], clamp);
+  const logo = interpolate(fr, [14, 38], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const desf = interpolate(fr, [14, 46], [18, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const fundo = interpolate(fr, [40, 66], [0, 1], clamp);
   const sai = interpolate(fr, [FECHO - 12, FECHO], [1, 0], clamp);
   return (
-    <AbsoluteFill style={{ background: "#000", opacity: sai, justifyContent: "center", alignItems: "center" }}>
+    <AbsoluteFill style={{ opacity: sai, justifyContent: "center", alignItems: "center" }}>
+      <AbsoluteFill style={{ background: "#000", opacity: dim }} />
       <AbsoluteFill style={{ opacity: fundo }}>
-        <Sequence from={44}>
+        <Sequence from={40}>
           <FundoCF variante="losangos" intensidade={0.9} foco={{ x: 0.5, y: 0.5 }} />
         </Sequence>
       </AbsoluteFill>
@@ -65,19 +69,21 @@ const FechoLogo: React.FC = () => {
   );
 };
 
-const EscureceFim: React.FC = () => {
-  const fr = useCurrentFrame();
-  return <AbsoluteFill style={{ background: "#000", opacity: interpolate(fr, [0, 13], [0, 1], clamp) }} />;
-};
-
 const T_TELA = S(15.4);
 const T_ABERTO = S(18.1);
 const T_HOLO_B = S(19.0);
+const HOLO_B = 106; // quadros do recorte B (até 22,5 s)
+
+// o holofote some em fusão com a filmagem por baixo (o fundo escurecido não "estoura" de volta)
+const FadeFim: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, children }) => {
+  const fr = useCurrentFrame();
+  return <AbsoluteFill style={{ opacity: interpolate(fr, [dur - 10, dur], [1, 0], clamp) }}>{children}</AbsoluteFill>;
+};
 
 export const C04Ideias: React.FC = () => (
   <AbsoluteFill style={{ background: colors.cinema.void }}>
     {/* vídeo base (voz tratada à parte) */}
-    <Sequence durationInFrames={CORPO}>
+    <Sequence durationInFrames={VIDEO}>
       <OffthreadVideo muted src={f("C04_1.mp4")} trimBefore={CORTE} />
     </Sequence>
 
@@ -112,7 +118,8 @@ export const C04Ideias: React.FC = () => (
     </Sequence>
 
     {/* holofote B: "repertório" (plano aberto) */}
-    <Sequence from={T_HOLO_B} durationInFrames={CORPO - T_HOLO_B}>
+    <Sequence from={T_HOLO_B} durationInFrames={HOLO_B}>
+      <FadeFim dur={HOLO_B}>
       <Holofote
         video={f("holo-b.mp4")}
         pessoa="entrada/c04/pessoa-b2"
@@ -121,22 +128,19 @@ export const C04Ideias: React.FC = () => (
         fundoPct={31}
         linhas={[[{ texto: "QUANTO MAIS", tamanho: 142 }], [{ texto: "REPERTÓRIO", tamanho: 224, cor: colors.cinema.amber }]]}
       />
+      </FadeFim>
     </Sequence>
 
     {/* legenda viva em toda a fala; no vão da tela dividida até o título entrar */}
     <Leg de={0} ate={T_TELA} />
     <Leg de={T_TELA} ate={T_TELA + 43} sobe />
-    <Leg de={T_ABERTO} ate={CORPO} />
+    <Leg de={T_ABERTO} ate={T_FECHO} />
 
-    {/* a tela escurece nos últimos 14 quadros do corpo */}
-    <Sequence from={CORPO - 14} durationInFrames={14}>
-      <EscureceFim />
-    </Sequence>
-    <Sequence from={CORPO} durationInFrames={FECHO}>
+    <Sequence from={T_FECHO} durationInFrames={FECHO}>
       <FechoLogo />
     </Sequence>
 
-    <Sequence durationInFrames={CORPO}>
+    <Sequence durationInFrames={VIDEO}>
       <Audio src={f("voz.wav")} />
     </Sequence>
   </AbsoluteFill>
