@@ -81,3 +81,7 @@ import trilha from "./trilha-parapeito.json";
 ## Créditos
 
 Os efeitos foram **inspirados** no catálogo de blocos do HyperFrames (https://github.com/heygen-com/hyperframes, licença Apache-2.0): a ideia de cada efeito e a ordem/tempo da animação do `LowerThird` (bloco `lt-kicker-name`). O código foi escrito do zero em Remotion/React com os tokens do CFDesigner; nenhum arquivo do HyperFrames foi copiado ou é usado como dependência.
+
+## Holofote e Tela dividida (aprovados em 04/12/2026)
+
+`Holofote` (texto gigante atrás da pessoa com fundo escurecido e luz âmbar) e `TelaDividida` (cartões de imagem e título em cima, pessoa embaixo). Catálogo, passos e exemplo: skill `.claude/skills/efeitos` (`/efeitos`).

@@ -27,3 +27,5 @@ export {
   type QuadroTrilha,
 } from "./TextoNoPlano";
 export { TextoAtras, type TextoAtrasProps, type ParteTextoAtras } from "./TextoAtras";
+export { Holofote, type HolofoteProps } from "./Holofote";
+export { TelaDividida, type TelaDivididaProps, type CartaoImagem } from "./TelaDividida";
