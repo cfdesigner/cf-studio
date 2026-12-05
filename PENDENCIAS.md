@@ -224,6 +224,7 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 ### Banco de efeitos `/efeitos` (CFDesigner)
 
 - [x] **[Claude + dono]** Banco **fechado pelo dono em 05/12/2026** com 20 efeitos. `palavra-chave` fica de fora (não precisa); sem outras pendências
+- [x] **[Claude]** Catálogo visual com uma animação de cada efeito: https://claude.ai/artifact/VcrKPhJaqx3tXv2UziNjb7 (privado; gerador em `materiais/banco-efeitos/gerar.py`)
 
 ## Regras que valem para tudo
 
