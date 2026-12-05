@@ -25,6 +25,7 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 | `interface` | `InterfaceApp` | app genérico no peito: a pergunta é digitada, clica em enviar e as respostas aparecem | vídeo 9:16, pergunta curta, 3 respostas com imagem |
 | `titulo-laranja` | `TituloLaranja` | títulos dourados no peito e caixinhas laranja empilhando | vídeo 9:16, 2 títulos curtos, 3 palavras |
 | `moldura` | `Moldura` | o vídeo recua para uma moldura sobre o fundo em grade, com textos fora dela | vídeo 9:16, 2 títulos curtos, 3 palavras |
+| `cartao-creme` | `CartaoCreme` | destaque: tela creme e a pessoa saltando para fora de um cartão | vídeo 9:16, recorte do vídeo inteiro, 2 títulos, legenda com tempos |
 
 ### `titulo-laranja` (aprovado em 04/12/2026)
 
@@ -33,6 +34,10 @@ Abertura com linha pequena branca e palavra grande **em dourado** (nunca branca)
 ### `moldura` (aprovado em 04/12/2026)
 
 O vídeo recua com bounce para uma moldura branca fina (cantos suaves, wiggle de 4 px); títulos em cima, uma palavra por vez embaixo com marcador de progresso; volta à tela cheia quando a última palavra termina (a palavra some antes de o vídeo crescer). Escolha do dono: **um só fundo do começo ao fim** (`FundoCF` `grade`, intensidade 1,8), sem troca de fundo e sem o próprio vídeo desfocado atrás. Neste efeito isso vale no lugar da regra de variar o fundo por cena. Modelo: `producoes/efeitos-moldura/`.
+
+### `cartao-creme` (aprovado em 05/12/2026)
+
+Uso, nas palavras do dono: como a identidade é sempre preta, o creme serve para **dar destaque a algo importante**, para saltar na tela. Não usar como visual padrão. Elementos da marca: título em Montserrat com a palavra de pincel sobre marca-texto âmbar, losangos, selo com o @, legenda com a palavra falada em âmbar, borda dourada. O dono achou o **recorte mal feito** nesta versão: antes de usar em peça final, refinar o recorte e conferir o cabelo em movimento. Modelo: `producoes/efeitos-creme/`.
 
 ### `interface` (aprovado em 04/12/2026)
 
