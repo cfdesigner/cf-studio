@@ -39,6 +39,7 @@ import { CAPITULO_FRAMES, CapituloDemo } from "./motion-capitulo/Capitulo";
 import { FRASE_FRAMES, FraseDemo } from "./motion-frase/Frase";
 import { NUMERO_FRAMES, NumeroDemo } from "./motion-numero/Numero";
 import { ASSINATURA_FRAMES, AssinaturaDemo } from "./motion-assinatura/Assinatura";
+import { GRAFICO_FRAMES, GraficoDemo } from "./motion-grafico/Grafico";
 import { BARRA_FRAMES, BarraDemo } from "./efeitos-barra/Barra";
 import { CARTOES_FRAMES, CartoesDemo, CartoesFotosDemo } from "./efeitos-cartoes/Cartoes";
 
@@ -49,6 +50,8 @@ import { CARTOES_FRAMES, CartoesDemo, CartoesFotosDemo } from "./efeitos-cartoes
  */
 export const Producoes: React.FC = () => (
   <>
+    <Composition id="MotionGraficoPreto" component={GraficoDemo} defaultProps={{ versao: "preto" as const }} durationInFrames={GRAFICO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="MotionGraficoCreme" component={GraficoDemo} defaultProps={{ versao: "creme" as const }} durationInFrames={GRAFICO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MotionAssinaturaPreto" component={AssinaturaDemo} defaultProps={{ versao: "preto" as const }} durationInFrames={ASSINATURA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MotionAssinaturaCreme" component={AssinaturaDemo} defaultProps={{ versao: "creme" as const }} durationInFrames={ASSINATURA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MotionNumeroPreto" component={NumeroDemo} defaultProps={{ versao: "preto" as const }} durationInFrames={NUMERO_FRAMES} fps={30} width={1080} height={1920} />
