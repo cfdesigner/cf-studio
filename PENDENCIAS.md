@@ -241,6 +241,7 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 - [x] **[Claude + dono]** `comparacao` aprovada em 05/12/2026
 - [x] **[Claude + dono]** `prompt` aprovado em 05/12/2026
 - [x] **[Claude + dono]** `colagem` aprovada em 05/12/2026: banco dos 10 completo
+- [x] **[Claude]** Catálogo visual dos 10 (preto e creme): https://claude.ai/artifact/UQt226CR3aUn6AujtLkcs5 (privado; gerador em `materiais/banco-motion/gerar.py`)
 
 ## Regras que valem para tudo
 
