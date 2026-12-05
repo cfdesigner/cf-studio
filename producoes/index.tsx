@@ -31,6 +31,7 @@ import { DOC_FRAMES, DocumentarioDemo } from "./efeitos-documentario/Documentari
 import { PAPEL_FRAMES, PapelariaDemo } from "./efeitos-papelaria/Papelaria";
 import { TELAS_FRAMES, Telas } from "./efeitos-telas/Telas";
 import { INTERFACE_FRAMES, Interface } from "./efeitos-interface/Interface";
+import { LARANJA_FRAMES, TituloLaranjaDemo } from "./efeitos-titulo-laranja/TituloLaranja";
 
 /**
  * Registro das produções (vídeos e peças de verdade).
@@ -39,6 +40,7 @@ import { INTERFACE_FRAMES, Interface } from "./efeitos-interface/Interface";
  */
 export const Producoes: React.FC = () => (
   <>
+    <Composition id="TituloLaranja" component={TituloLaranjaDemo} durationInFrames={LARANJA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Interface" component={Interface} durationInFrames={INTERFACE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="C04PrevSempre" component={PrevSempre} defaultProps={{ v: 1 as 1 | 2 | 3 }} durationInFrames={PREV_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="C04Ideias" component={C04Ideias} durationInFrames={C04_FRAMES} fps={30} width={1080} height={1920} />

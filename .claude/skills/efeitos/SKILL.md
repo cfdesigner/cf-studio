@@ -23,6 +23,11 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 | `papelaria` | `Papelaria` | mural de papel kraft, a pessoa com borda de adesivo e recortes colados | vídeo 9:16, recorte, 5 imagens do dono, 3 palavras |
 | `telas-flutuando` | `TelasFlutuando` | o quarto escurece e telas com vídeos pairam em 3D atrás da pessoa; palavra grande no peito | vídeo 9:16, recorte, 7 clipes do dono, 3 palavras |
 | `interface` | `InterfaceApp` | app genérico no peito: a pergunta é digitada, clica em enviar e as respostas aparecem | vídeo 9:16, pergunta curta, 3 respostas com imagem |
+| `titulo-laranja` | `TituloLaranja` | títulos dourados no peito e caixinhas laranja empilhando | vídeo 9:16, 2 títulos curtos, 3 palavras |
+
+### `titulo-laranja` (aprovado em 04/12/2026)
+
+Abertura com linha pequena branca e palavra grande **em dourado** (nunca branca); depois uma caixinha por palavra. Escolhas do dono: letra branca só nas caixinhas, borda branca fina (3 px), cantos bem pouco arredondados (14 px), entrada com o mesmo bounce dos outros e wiggle quase imperceptível (4 px, igual à tela dividida). Os títulos substituem a legenda. Modelo: `producoes/efeitos-titulo-laranja/`.
 
 ### `interface` (aprovado em 04/12/2026)
 
