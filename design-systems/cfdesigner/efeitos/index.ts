@@ -42,3 +42,4 @@ export { TituloLaranja, type TituloLaranjaProps } from "./TituloLaranja";
 export { Moldura, type MolduraProps } from "./Moldura";
 export { CartaoCreme, type CartaoCremeProps } from "./CartaoCreme";
 export { Mapa, type MapaProps } from "./Mapa";
+export { BarraDeEnvio, type BarraDeEnvioProps } from "./BarraDeEnvio";

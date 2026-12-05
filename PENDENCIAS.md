@@ -221,6 +221,13 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 - [x] **[Claude + dono]** Estilo aprovado e 21 imagens (uma por prompt, personagens diferentes) geradas em 30/11/2026: 21 × 25 = **525 créditos** + 25 do banco de emoções refeito (o 1º, de raposa, foi bloqueado pelo filtro) = ~550 no total
 - [x] **[Claude]** `prompt-master-visual.html` montado (imagem em destaque, prompt abre ao clicar, copiar), versão de texto mantida. Publicada como segundo artefato
 
+### Banco de efeitos `/efeitos` (CFDesigner)
+
+- [x] **[Claude + dono]** 19 efeitos aprovados e salvos (último: `barra-de-envio`, 05/12/2026)
+- [ ] **[Claude]** `cartoes`: storyboard (referência 19)
+- [ ] **[dono]** `palavra-chave`: mandar print ou gravação sem o botão "Saiba mais" por cima
+- [ ] **[dono]** (opcional) Decidir: refazer o `titulo-laranja` fiel à referência; refinar o recorte do `cartao-creme`; aplicar a entrada nova de título no `moldura`
+
 ## Regras que valem para tudo
 
 Estão no `CLAUDE.md`: sem ponto final nas legendas, sem barras de REC, visual limpo e premium, aprovar escolhas de estilo antes de renderizar, nunca versionar vídeos.
