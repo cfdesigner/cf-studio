@@ -3,6 +3,7 @@ import { AbsoluteFill, Easing, OffthreadVideo, Sequence, interpolate, useCurrent
 import { FilmGrain } from "./FilmGrain";
 import { colors, fontFamilies } from "../tokens";
 import "../fonts";
+import { FundoCF } from "../fundos";
 
 const c = colors.cinema;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -23,7 +24,7 @@ export type DocumentarioProps = {
   sai: number;
 };
 
-/** Trecho de documentário: faixas de cinema, cor de filme, grão e cortes narrados. Aprovado pelo dono em 04/12/2026. Base 1080x1920. */
+/** Trecho de documentário: faixas de cinema com o fundo da marca, cor de filme, grão e cortes narrados. Aprovado pelo dono em 04/12/2026. Base 1080x1920. */
 export const Documentario: React.FC<DocumentarioProps> = ({ video, capitulo, legendas, cenas, sai }) => {
   const fr = useCurrentFrame();
   const abre = interpolate(fr, [0, 16], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
@@ -47,8 +48,17 @@ export const Documentario: React.FC<DocumentarioProps> = ({ video, capitulo, leg
       ))}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 60% at 50% 45%, transparent 55%, rgba(0,0,0,.5))", opacity: p }} />
       <FilmGrain opacity={0.14 * p} />
-      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: CIMA * p, background: "#000", zIndex: 4 }} />
-      <div style={{ position: "absolute", left: 0, bottom: 0, width: 1080, height: BAIXO * p, background: "#000", zIndex: 4 }} />
+      {/* faixas com o fundo em grade da marca, o mesmo desenho em cima e embaixo */}
+      {[
+        { altura: CIMA * p, topo: 0, desloca: 0, foco: CIMA / 2 },
+        { altura: BAIXO * p, topo: 1920 - BAIXO * p, desloca: BAIXO * p - 1920, foco: 1920 - BAIXO / 2 },
+      ].map((faixa, i) => (
+        <div key={i} style={{ position: "absolute", left: 0, top: faixa.topo, width: 1080, height: faixa.altura, overflow: "hidden", zIndex: 4 }}>
+          <div style={{ position: "absolute", left: 0, top: faixa.desloca, width: 1080, height: 1920 }}>
+            <FundoCF variante="grade" intensidade={1.8} foco={{ x: 0.5, y: faixa.foco / 1920 }} />
+          </div>
+        </div>
+      ))}
       {/* capítulo, na faixa de cima */}
       <div style={{ position: "absolute", top: 96, width: 1080, textAlign: "center", zIndex: 5, opacity: interpolate(fr, [14, 26, 82, 90], [0, 1, 1, 0], clamp) }}>
         <div style={{ fontFamily: fontFamilies.heading, fontWeight: 700, fontSize: 28, letterSpacing: 12, lineHeight: 1, color: c.amber, textTransform: "uppercase" }}>{capitulo.numero}</div>

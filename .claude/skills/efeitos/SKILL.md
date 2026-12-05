@@ -74,7 +74,7 @@ Polaroid e papel rasgado com fita no topo, tira de 3 fotos no peito; cada um "ba
 
 ### `documentario` (aprovado em 04/12/2026)
 
-Para contar uma história mostrando exemplos. Faixas pretas fecham (240 em cima, 420 embaixo), capítulo na de cima, legenda na de baixo; um corte por palavra, numerado. Pedido do dono: assim que a última palavra termina, voltar na hora para a pessoa e abrir as faixas (`sai` = fim da fala, medido no áudio); cor e aproximação voltam ao normal junto. Modelo: `producoes/efeitos-documentario/`.
+Para contar uma história mostrando exemplos. As faixas fecham (240 em cima, 420 embaixo) com o `FundoCF` em grade, intensidade 1,8 (pedido do dono em 05/12/2026: não usar preto liso), capítulo na de cima, legenda na de baixo; um corte por palavra, numerado. Pedido do dono: assim que a última palavra termina, voltar na hora para a pessoa e abrir as faixas (`sai` = fim da fala, medido no áudio); cor e aproximação voltam ao normal junto. Modelo: `producoes/efeitos-documentario/`.
 
 ### `widgets-de-vidro` (aprovado em 04/12/2026)
 
