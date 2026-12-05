@@ -232,7 +232,8 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 - [x] **[dono]** Lista dos 10 aprovada; só 9:16
 - [x] **[Claude + dono]** `capitulo` aprovado em 05/12/2026
 - [x] **[Claude + dono]** `frase` aprovada em 05/12/2026
-- [ ] **[Claude]** Próximos, um por vez: `numero`, `assinatura`, `grafico`, `passos`, `ranking`, `comparacao`, `prompt`, `colagem`
+- [x] **[Claude + dono]** `numero` aprovado em 05/12/2026
+- [ ] **[Claude]** Próximos, um por vez: `assinatura`, `grafico`, `passos`, `ranking`, `comparacao`, `prompt`, `colagem`
 
 ## Regras que valem para tudo
 

@@ -32,7 +32,8 @@ Pedido do dono em 05/12/2026: banco separado do `efeitos`. Cenas **sem pessoa em
 | --- | --- | --- | --- |
 | `capitulo` | `Capitulo` | losango se desenha, número com bounce e título; 4 s, sem som | número, linha curta e uma palavra |
 | `frase` | `Frase` | duas linhas sobem inteiras, palavra gigante com bounce e palavra em pincel letra por letra; sai crescendo com bounce e voltando para trás; 4 s, sem som | duas linhas curtas, uma palavra gigante e uma palavra de fecho |
+| `numero` | `Numero` | contador com anel de marcas acendendo, bounce na chegada, palavra em pincel e linha de apoio subindo; mesma saída da `frase`; 4 s, sem som | valor, uma palavra e uma linha curta |
 
-Modelos: `producoes/motion-capitulo/` e `producoes/motion-frase/` (composições `MotionCapituloPreto`/`Creme` e `MotionFrasePreto`/`Creme`). Fundo visor nas duas versões.
+Modelos: `producoes/motion-capitulo/`, `producoes/motion-frase/` e `producoes/motion-numero/` (composições `Motion<Nome>Preto` e `Motion<Nome>Creme`). Fundo visor nas duas versões.
 
 Ritmo (ajuste do dono na `frase`): entrada rápida, tudo na tela em menos de 1 s; saída curta.

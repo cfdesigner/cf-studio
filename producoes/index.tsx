@@ -37,6 +37,7 @@ import { CREME_FRAMES, CartaoCremeDemo } from "./efeitos-creme/Creme";
 import { MAPA_FRAMES, MapaDemo } from "./efeitos-mapa/Mapa";
 import { CAPITULO_FRAMES, CapituloDemo } from "./motion-capitulo/Capitulo";
 import { FRASE_FRAMES, FraseDemo } from "./motion-frase/Frase";
+import { NUMERO_FRAMES, NumeroDemo } from "./motion-numero/Numero";
 import { BARRA_FRAMES, BarraDemo } from "./efeitos-barra/Barra";
 import { CARTOES_FRAMES, CartoesDemo, CartoesFotosDemo } from "./efeitos-cartoes/Cartoes";
 
@@ -47,6 +48,8 @@ import { CARTOES_FRAMES, CartoesDemo, CartoesFotosDemo } from "./efeitos-cartoes
  */
 export const Producoes: React.FC = () => (
   <>
+    <Composition id="MotionNumeroPreto" component={NumeroDemo} defaultProps={{ versao: "preto" as const }} durationInFrames={NUMERO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="MotionNumeroCreme" component={NumeroDemo} defaultProps={{ versao: "creme" as const }} durationInFrames={NUMERO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MotionFrasePreto" component={FraseDemo} defaultProps={{ versao: "preto" as const }} durationInFrames={FRASE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MotionFraseCreme" component={FraseDemo} defaultProps={{ versao: "creme" as const }} durationInFrames={FRASE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MotionCapituloPreto" component={CapituloDemo} defaultProps={{ versao: "preto" as const }} durationInFrames={CAPITULO_FRAMES} fps={30} width={1080} height={1920} />
