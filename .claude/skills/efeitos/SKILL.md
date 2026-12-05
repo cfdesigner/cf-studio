@@ -56,7 +56,7 @@ O vídeo desce (sem recorte) e abre espaço acima da cabeça: barra de vidro esf
 
 ### `cartoes` (aprovado em 05/12/2026)
 
-Fundo creme com losangos; o vídeo desce para uma caixa com borda dourada, número grande e palavra em pincel (sobe letra por letra) e leque de três cartões: o da palavra falada vem para a frente. Cada cartão aceita ícone (`ICONES_CARTAO` ou desenho próprio) ou foto (`imagem`, com `foco`). Sem legenda: os cartões já mostram as palavras. Modelo: `producoes/efeitos-cartoes/`.
+Fundo creme com losangos; o vídeo desce para uma caixa com borda dourada, número grande e palavra em pincel (sobe letra por letra) e leque de três cartões: o da palavra falada vem para a frente. Cada cartão aceita ícone (`ICONES_CARTAO` ou desenho próprio) ou foto (`imagem`, com `foco`). Sem legenda: os cartões já mostram as palavras. As duas versões (ícones e fotos) foram aprovadas; na foto, assunto no centro, porque o cartão é quase quadrado (composições `Cartoes` e `CartoesFotos`). Modelo: `producoes/efeitos-cartoes/`.
 
 ### `interface` (aprovado em 04/12/2026)
 
