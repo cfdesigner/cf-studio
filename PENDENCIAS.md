@@ -231,7 +231,8 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 - [x] **[Claude]** Skill `motion-graphics` criada, com a proposta dos 10 primeiros
 - [x] **[dono]** Lista dos 10 aprovada; só 9:16
 - [x] **[Claude + dono]** `capitulo` aprovado em 05/12/2026
-- [ ] **[Claude]** Próximos, um por vez: `frase`, `numero`, `assinatura`, `grafico`, `passos`, `ranking`, `comparacao`, `prompt`, `colagem`
+- [x] **[Claude + dono]** `frase` aprovada em 05/12/2026
+- [ ] **[Claude]** Próximos, um por vez: `numero`, `assinatura`, `grafico`, `passos`, `ranking`, `comparacao`, `prompt`, `colagem`
 
 ## Regras que valem para tudo
 
