@@ -21,7 +21,9 @@ export type TituloScriptProps = BaseProps & {
   sublinhado?: boolean;
   /** Estilo por letra da palavra de destaque, para animar (use `position: relative`, que não quebra a letra de pincel). */
   estiloLetra?: (i: number, total: number) => React.CSSProperties;
-  /** Quanto do traço já foi desenhado, de 0 a 1 (padrão 1). */
+  /** Estilo do texto curto antes da palavra, para animar. */
+  estiloPrefixo?: React.CSSProperties;
+  /** Quanto do traço (ou da faixa de marca-texto) já foi desenhado, de 0 a 1 (padrão 1). */
   tracoProgresso?: number;
 };
 
@@ -47,6 +49,7 @@ export const TituloScript: React.FC<TituloScriptProps> = ({
   sublinhado,
   estiloLetra,
   tracoProgresso = 1,
+  estiloPrefixo,
   scale = 1,
   style,
 }) => {
@@ -78,7 +81,7 @@ export const TituloScript: React.FC<TituloScriptProps> = ({
     >
       <div style={{ whiteSpace: "nowrap" }}>{linha1}</div>
       <div style={{ whiteSpace: "nowrap" }}>
-        {prefixo ? <span>{prefixo} </span> : null}
+        {prefixo ? <span style={estiloPrefixo}>{prefixo} </span> : null}
         <span
           style={{
             position: "relative",
@@ -106,6 +109,7 @@ export const TituloScript: React.FC<TituloScriptProps> = ({
                 background: c.amber,
                 borderRadius: "0.16em",
                 zIndex: -1,
+                clipPath: tracoProgresso < 1 ? `inset(0 ${(1 - tracoProgresso) * 100}% 0 0)` : undefined,
               }}
             />
           ) : null}

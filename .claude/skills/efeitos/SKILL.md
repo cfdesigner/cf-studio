@@ -38,7 +38,7 @@ O vídeo recua com bounce para uma moldura branca fina (cantos suaves, wiggle de
 
 ### `cartao-creme` (aprovado em 05/12/2026)
 
-Uso, nas palavras do dono: como a identidade é sempre preta, o creme serve para **dar destaque a algo importante**, para saltar na tela. Não usar como visual padrão. Elementos da marca: título em Montserrat com a palavra de pincel sobre marca-texto âmbar, losangos, selo com o @, legenda com a palavra falada em âmbar, borda dourada. O dono achou o **recorte mal feito** nesta versão: antes de usar em peça final, refinar o recorte e conferir o cabelo em movimento. Modelo: `producoes/efeitos-creme/`.
+Uso, nas palavras do dono: como a identidade é sempre preta, o creme serve para **dar destaque a algo importante**, para saltar na tela. Não usar como visual padrão. Elementos da marca: título em Montserrat com a palavra de pincel sobre marca-texto âmbar, losangos, legenda com a palavra falada em âmbar, borda dourada. O dono achou o **recorte mal feito** nesta versão: antes de usar em peça final, refinar o recorte e conferir o cabelo em movimento. Modelo: `producoes/efeitos-creme/`. Ajuste de 05/12/2026: sem selo; título grande, centralizado entre o topo da tela e a caixa, com a entrada descrita em "Entrada de título".
 
 ### `mapa` (aprovado em 05/12/2026)
 

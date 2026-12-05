@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { colors, fontFamilies } from "../tokens";
+import { colors } from "../tokens";
 import "../fonts";
 import { FundoCF } from "../fundos";
 import { TituloScript } from "../components/TituloScript";
@@ -27,7 +27,6 @@ export type CartaoCremeProps = {
   titulos: { de: number; linha1: string; prefixo?: string; palavra: string }[];
   /** Legenda com tempos; a palavra falada fica em âmbar. */
   captions: Caption[];
-  selo?: string;
   entra?: number;
   /** Quadro em que volta à tela cheia (fim da fala). */
   sai: number;
@@ -37,7 +36,7 @@ export type CartaoCremeProps = {
  * Destaque em creme: a pessoa salta para fora de um cartão, com a identidade CFDesigner.
  * Aprovado pelo dono em 05/12/2026. Base 1080x1920.
  */
-export const CartaoCreme: React.FC<CartaoCremeProps> = ({ video: videoSrc, pessoa, quadros, titulos, captions, selo = "@CFDESIGNER.OFICIAL", entra = 6, sai }) => {
+export const CartaoCreme: React.FC<CartaoCremeProps> = ({ video: videoSrc, pessoa, quadros, titulos, captions, entra = 6, sai }) => {
   const fr = useCurrentFrame();
   const { fps } = useVideoConfig();
   const mola = (em: number, d = 11) => spring({ frame: fr - em, fps, config: { damping: d, stiffness: 160, mass: 0.8 } });
@@ -75,18 +74,31 @@ export const CartaoCreme: React.FC<CartaoCremeProps> = ({ video: videoSrc, pesso
           </AbsoluteFill>
         ) : null}
       </AbsoluteFill>
-      {/* selo e título da marca (letra quadrada + pincel) */}
-      {tit && fim > 0 ? (
-        <>
-          <div style={{ position: "absolute", top: 120, width: 1080, display: "flex", justifyContent: "center", alignItems: "center", gap: 18, opacity: fim * 0.85 }}>
-            <div style={{ width: 12, height: 12, background: c.amber, transform: "rotate(45deg)" }} />
-            <div style={{ fontFamily: fontFamilies.heading, fontWeight: 600, fontSize: 24, letterSpacing: "0.18em", color: c.void }}>{selo}</div>
-          </div>
-          <div key={tit.palavra} style={{ position: "absolute", top: 232, width: 1080, display: "flex", justifyContent: "center", textAlign: "center", opacity: interpolate(fr - tit.de, [0, 4], [0, 1], clamp) * fim, transform: `scale(${0.7 + 0.3 * mola(tit.de)})` }}>
-            <TituloScript linha1={tit.linha1} prefixo={tit.prefixo} palavra={tit.palavra} tamanho={96} fonte={"damion"} fundo={"branco"} />
-          </div>
-        </>
-      ) : null}
+      {/* título: a linha de cima primeiro, a de baixo sobe letra por letra; centralizado acima do cabelo */}
+      {tit && fim > 0
+        ? (() => {
+            const sobe = (de: number) => {
+              const q = interpolate(fr, [de, de + 0.15 * fps], [0, 1], clamp);
+              return { position: "relative" as const, top: (1 - q) * (1 - q) * 28, opacity: q };
+            };
+            const baixo = tit.de + 8;
+            return (
+              <div key={tit.palavra} style={{ position: "absolute", top: 247, width: 1080, display: "flex", justifyContent: "center", textAlign: "center", opacity: interpolate(fr - tit.de, [0, 4], [0, 1], clamp) * fim, transform: `translate(${wx}px, ${wy}px) scale(${0.65 + 0.35 * mola(tit.de)})` }}>
+                <TituloScript
+                  linha1={tit.linha1}
+                  prefixo={tit.prefixo}
+                  palavra={tit.palavra}
+                  tamanho={112}
+                  fonte="damion"
+                  fundo="branco"
+                  estiloPrefixo={sobe(baixo)}
+                  estiloLetra={(i) => sobe(baixo + 2 + i * 0.03 * fps)}
+                  tracoProgresso={interpolate(fr, [baixo, baixo + 2 + tit.palavra.length * 0.03 * fps + 0.15 * fps], [0, 1], clamp)}
+                />
+              </div>
+            );
+          })()
+        : null}
       {/* legenda da marca: palavra falada em âmbar */}
       {fim > 0 ? <AbsoluteFill style={{ opacity: fim, transformOrigin: "50% 76%", transform: "scale(0.88)" }}><Legendas captions={captions} /></AbsoluteFill> : null}
     </AbsoluteFill>
