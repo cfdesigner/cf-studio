@@ -26,6 +26,7 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 | `titulo-laranja` | `TituloLaranja` | títulos dourados no peito e caixinhas laranja empilhando | vídeo 9:16, 2 títulos curtos, 3 palavras |
 | `moldura` | `Moldura` | o vídeo recua para uma moldura sobre o fundo em grade, com textos fora dela | vídeo 9:16, 2 títulos curtos, 3 palavras |
 | `cartao-creme` | `CartaoCreme` | destaque: tela creme e a pessoa saltando para fora de um cartão | vídeo 9:16, recorte do vídeo inteiro, 2 títulos, legenda com tempos |
+| `mapa` | `Mapa` | cena de mapa real com zoom do estado até a cidade, sobre a fala | vídeo 9:16, mapa gerado, título curto, nome do estado e da cidade |
 
 ### `titulo-laranja` (aprovado em 04/12/2026)
 
@@ -38,6 +39,14 @@ O vídeo recua com bounce para uma moldura branca fina (cantos suaves, wiggle de
 ### `cartao-creme` (aprovado em 05/12/2026)
 
 Uso, nas palavras do dono: como a identidade é sempre preta, o creme serve para **dar destaque a algo importante**, para saltar na tela. Não usar como visual padrão. Elementos da marca: título em Montserrat com a palavra de pincel sobre marca-texto âmbar, losangos, selo com o @, legenda com a palavra falada em âmbar, borda dourada. O dono achou o **recorte mal feito** nesta versão: antes de usar em peça final, refinar o recorte e conferir o cabelo em movimento. Modelo: `producoes/efeitos-creme/`.
+
+### `mapa` (aprovado em 05/12/2026)
+
+A cena substitui a pessoa enquanto a voz continua: fundo preto em grade, título grande centralizado entre o topo e o cartão, mapa com borda dourada, zoom da região até a cidade. Sem selo com o @. Para outro lugar, gerar novo mapa com `producoes/efeitos-mapa/gerar-mapa.py`. Modelo: `producoes/efeitos-mapa/`.
+
+### Entrada de título (pedido do dono, 05/12/2026)
+
+Não usar a entrada genérica (bloco só aparecendo com escala): o dono acha monótono e parado. Fazer como na tela dividida e no mapa: a linha de cima aparece primeiro, a de baixo sobe letra por letra com o traço se desenhando, e o título fica com o wiggle sutil. Título grande, centralizado no espaço livre acima do cartão.
 
 ### `interface` (aprovado em 04/12/2026)
 

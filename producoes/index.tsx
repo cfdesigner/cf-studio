@@ -34,6 +34,7 @@ import { INTERFACE_FRAMES, Interface } from "./efeitos-interface/Interface";
 import { LARANJA_FRAMES, TituloLaranjaDemo } from "./efeitos-titulo-laranja/TituloLaranja";
 import { MOLDURA_FRAMES, MolduraDemo } from "./efeitos-moldura/Moldura";
 import { CREME_FRAMES, CartaoCremeDemo } from "./efeitos-creme/Creme";
+import { MAPA_FRAMES, MapaDemo } from "./efeitos-mapa/Mapa";
 
 /**
  * Registro das produções (vídeos e peças de verdade).
@@ -42,6 +43,7 @@ import { CREME_FRAMES, CartaoCremeDemo } from "./efeitos-creme/Creme";
  */
 export const Producoes: React.FC = () => (
   <>
+    <Composition id="Mapa" component={MapaDemo} durationInFrames={MAPA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CartaoCreme" component={CartaoCremeDemo} durationInFrames={CREME_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Moldura" component={MolduraDemo} durationInFrames={MOLDURA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="TituloLaranja" component={TituloLaranjaDemo} durationInFrames={LARANJA_FRAMES} fps={30} width={1080} height={1920} />

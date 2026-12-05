@@ -41,3 +41,4 @@ export { InterfaceApp, type InterfaceAppProps } from "./InterfaceApp";
 export { TituloLaranja, type TituloLaranjaProps } from "./TituloLaranja";
 export { Moldura, type MolduraProps } from "./Moldura";
 export { CartaoCreme, type CartaoCremeProps } from "./CartaoCreme";
+export { Mapa, type MapaProps } from "./Mapa";
