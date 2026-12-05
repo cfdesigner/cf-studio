@@ -7,3 +7,4 @@ export { Passos, type PassosProps } from "./Passos";
 export { Ranking, type RankingProps } from "./Ranking";
 export { Comparacao, type ComparacaoProps } from "./Comparacao";
 export { Prompt, type PromptProps } from "./Prompt";
+export { Colagem, type ColagemProps, type FotoColagem } from "./Colagem";

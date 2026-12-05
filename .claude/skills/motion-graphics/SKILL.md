@@ -39,8 +39,9 @@ Pedido do dono em 05/12/2026: banco separado do `efeitos`. Cenas **sem pessoa em
 | `ranking` | `Ranking` | cartões entrando do último para o 1º, que chega por último, em âmbar e maior; fundo `orbitas`; 4 s, sem som | título, palavra e 3 a 5 itens (nome + complemento) |
 | `comparacao` | `Comparacao` | cartão "antes" entra pela esquerda, o destacado pela direita com bounce e o primeiro apaga; fundo `pontos`; 4 s, sem som | título, palavra e dois lados (rótulo + até 3 itens) |
 | `prompt` | `Prompt` | texto digitado na caixa, botão apertado, barra e a imagem nascendo do borrado ao nítido; fundo `grade`; 4 s, sem som | título, palavra, duas linhas de texto e a imagem |
+| `colagem` | `Colagem` | fotos de borda rasgada caindo sobre papel, fitas âmbar, etiqueta e camadas com profundidade; fundo `timeline`; 4 s, sem som | título, palavra, 4 fotos ou recortes e a etiqueta |
 
-Modelos: `producoes/motion-capitulo/`, `producoes/motion-frase/`, `producoes/motion-numero/`, `producoes/motion-assinatura/`, `producoes/motion-grafico/`, `producoes/motion-passos/`, `producoes/motion-ranking/`, `producoes/motion-comparacao/` e `producoes/motion-prompt/` (composições `Motion<Nome>Preto` e `Motion<Nome>Creme`). Fundo visor nas duas versões (exceções: `assinatura` e `passos` usam losangos, `grafico` usa grade, `ranking` usa órbitas, `comparacao` usa pontos e `prompt` usa grade). O dono pede fundos da marca que apareçam bem.
+Modelos: `producoes/motion-capitulo/`, `producoes/motion-frase/`, `producoes/motion-numero/`, `producoes/motion-assinatura/`, `producoes/motion-grafico/`, `producoes/motion-passos/`, `producoes/motion-ranking/`, `producoes/motion-comparacao/`, `producoes/motion-prompt/` e `producoes/motion-colagem/` (composições `Motion<Nome>Preto` e `Motion<Nome>Creme`). Fundo visor nas duas versões (exceções: `assinatura` e `passos` usam losangos, `grafico` usa grade, `ranking` usa órbitas, `comparacao` usa pontos, `prompt` usa grade e `colagem` usa timeline). O dono pede fundos da marca que apareçam bem.
 
 Título com palavra em pincel sobre a linha de cima: na creme a faixa âmbar não pode cobrir as letras de cima (descer a palavra).
 
