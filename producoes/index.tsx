@@ -43,6 +43,7 @@ import { GRAFICO_FRAMES, GraficoDemo } from "./motion-grafico/Grafico";
 import { PASSOS_FRAMES, PassosDemo } from "./motion-passos/Passos";
 import { RANKING_FRAMES, RankingDemo } from "./motion-ranking/Ranking";
 import { COMPARACAO_FRAMES, ComparacaoDemo } from "./motion-comparacao/Comparacao";
+import { PROMPT_FRAMES, PromptDemo } from "./motion-prompt/Prompt";
 import { BARRA_FRAMES, BarraDemo } from "./efeitos-barra/Barra";
 import { CARTOES_FRAMES, CartoesDemo, CartoesFotosDemo } from "./efeitos-cartoes/Cartoes";
 
@@ -53,6 +54,8 @@ import { CARTOES_FRAMES, CartoesDemo, CartoesFotosDemo } from "./efeitos-cartoes
  */
 export const Producoes: React.FC = () => (
   <>
+    <Composition id="MotionPromptPreto" component={PromptDemo} defaultProps={{ versao: "preto" as const }} durationInFrames={PROMPT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="MotionPromptCreme" component={PromptDemo} defaultProps={{ versao: "creme" as const }} durationInFrames={PROMPT_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MotionComparacaoPreto" component={ComparacaoDemo} defaultProps={{ versao: "preto" as const }} durationInFrames={COMPARACAO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MotionComparacaoCreme" component={ComparacaoDemo} defaultProps={{ versao: "creme" as const }} durationInFrames={COMPARACAO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MotionRankingPreto" component={RankingDemo} defaultProps={{ versao: "preto" as const }} durationInFrames={RANKING_FRAMES} fps={30} width={1080} height={1920} />
