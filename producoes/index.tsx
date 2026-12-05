@@ -35,6 +35,7 @@ import { LARANJA_FRAMES, TituloLaranjaDemo } from "./efeitos-titulo-laranja/Titu
 import { MOLDURA_FRAMES, MolduraDemo } from "./efeitos-moldura/Moldura";
 import { CREME_FRAMES, CartaoCremeDemo } from "./efeitos-creme/Creme";
 import { MAPA_FRAMES, MapaDemo } from "./efeitos-mapa/Mapa";
+import { CAPITULO_FRAMES, CapituloDemo } from "./motion-capitulo/Capitulo";
 import { BARRA_FRAMES, BarraDemo } from "./efeitos-barra/Barra";
 import { CARTOES_FRAMES, CartoesDemo, CartoesFotosDemo } from "./efeitos-cartoes/Cartoes";
 
@@ -45,6 +46,8 @@ import { CARTOES_FRAMES, CartoesDemo, CartoesFotosDemo } from "./efeitos-cartoes
  */
 export const Producoes: React.FC = () => (
   <>
+    <Composition id="MotionCapituloPreto" component={CapituloDemo} defaultProps={{ versao: "preto" as const }} durationInFrames={CAPITULO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="MotionCapituloCreme" component={CapituloDemo} defaultProps={{ versao: "creme" as const }} durationInFrames={CAPITULO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CartoesFotos" component={CartoesFotosDemo} durationInFrames={CARTOES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Cartoes" component={CartoesDemo} durationInFrames={CARTOES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BarraDeEnvio" component={BarraDemo} durationInFrames={BARRA_FRAMES} fps={30} width={1080} height={1920} />

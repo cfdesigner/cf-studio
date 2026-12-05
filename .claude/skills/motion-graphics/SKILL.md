@@ -26,4 +26,10 @@ Pedido do dono em 05/12/2026: banco separado do `efeitos`. Cenas **sem pessoa em
 | `colagem` | fotos e recortes sobre papel, com profundidade |
 | `assinatura` | revelação do logo para abrir ou fechar |
 
-Nenhum componente aprovado ainda.
+## Aprovados
+
+| Nome | Componente | O que faz | Precisa de |
+| --- | --- | --- | --- |
+| `capitulo` | `Capitulo` | losango se desenha, número com bounce e título; 4 s, sem som | número, linha curta e uma palavra |
+
+Modelo: `producoes/motion-capitulo/` (composições `MotionCapituloPreto` e `MotionCapituloCreme`). Fundo visor nas duas versões.
