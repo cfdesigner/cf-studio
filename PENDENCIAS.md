@@ -226,6 +226,11 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 - [x] **[Claude + dono]** Banco **fechado pelo dono em 05/12/2026** com 20 efeitos. `palavra-chave` fica de fora (não precisa); sem outras pendências
 - [x] **[Claude]** Catálogo visual com uma animação de cada efeito: https://claude.ai/artifact/VcrKPhJaqx3tXv2UziNjb7 (privado; gerador em `materiais/banco-efeitos/gerar.py`)
 
+### Motion graphics (parte 2, CFDesigner)
+
+- [x] **[Claude]** Skill `motion-graphics` criada, com a proposta dos 10 primeiros
+- [ ] **[dono]** Aprovar a lista e o formato (9:16 ou também 16:9)
+
 ## Regras que valem para tudo
 
 Estão no `CLAUDE.md`: sem ponto final nas legendas, sem barras de REC, visual limpo e premium, aprovar escolhas de estilo antes de renderizar, nunca versionar vídeos.

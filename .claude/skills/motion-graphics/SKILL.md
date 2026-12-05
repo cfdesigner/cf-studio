@@ -1,0 +1,27 @@
+---
+name: motion-graphics
+description: Banco de motion graphics em tela cheia, sem pessoa em cena (CFDesigner). Use quando o dono digitar /motion-graphics, pedir "motion graphics", "cartão de capítulo", "texto animado", "gráfico animado" ou uma cena só de arte, sem gravação. Para efeitos sobre vídeo de pessoa falando, use a skill efeitos.
+---
+
+# Motion graphics (`/motion-graphics <nome>`)
+
+Pedido do dono em 05/12/2026: banco separado do `efeitos`. Cenas **sem pessoa em vídeo**, só a tela com a arte animada. Design system: CFDesigner (preto como padrão, creme só para destaque, `FundoCF`, `TituloScript`, âmbar, losangos). Componentes em `design-systems/cfdesigner/motion/`.
+
+**Fluxo** (o mesmo do banco de efeitos): um por vez → storyboard → aprovação → vídeo curto → "pode implementar" → salvar aqui, commit e push. Valem as regras do `CLAUDE.md` e a entrada de título da skill `efeitos` (linha de cima primeiro, a de baixo sobe letra por letra).
+
+## Os 10 primeiros (proposta, aguardando aprovação do dono)
+
+| Nome | O que é |
+| --- | --- |
+| `capitulo` | cartão de capítulo: número grande e título |
+| `frase` | frase em tipografia cinética, palavra por palavra |
+| `numero` | número grande que conta, com complemento em outra linha |
+| `grafico` | barras e linha que crescem |
+| `passos` | processo em etapas, com a linha avançando |
+| `comparacao` | A contra B (antes e depois) |
+| `ranking` | lista de 3 a 5 itens em cartões |
+| `prompt` | caixa de texto digitando e o resultado aparecendo |
+| `colagem` | fotos e recortes sobre papel, com profundidade |
+| `assinatura` | revelação do logo para abrir ou fechar |
+
+Nenhum componente aprovado ainda.
