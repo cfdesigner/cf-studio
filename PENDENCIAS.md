@@ -233,7 +233,9 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 - [x] **[Claude + dono]** `capitulo` aprovado em 05/12/2026
 - [x] **[Claude + dono]** `frase` aprovada em 05/12/2026
 - [x] **[Claude + dono]** `numero` aprovado em 05/12/2026
-- [ ] **[Claude]** Próximos, um por vez: `assinatura`, `grafico`, `passos`, `ranking`, `comparacao`, `prompt`, `colagem`
+- [x] **[Claude + dono]** `assinatura` aprovada em 05/12/2026
+- [ ] **[dono]** Se tiver, mandar o logo branco em alta ou em SVG (o atual tem 268 × 325)
+- [ ] **[Claude]** Próximos, um por vez: `grafico`, `passos`, `ranking`, `comparacao`, `prompt`, `colagem`
 
 ## Regras que valem para tudo
 
