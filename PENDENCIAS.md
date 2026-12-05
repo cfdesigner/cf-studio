@@ -229,7 +229,8 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 ### Motion graphics (parte 2, CFDesigner)
 
 - [x] **[Claude]** Skill `motion-graphics` criada, com a proposta dos 10 primeiros
-- [ ] **[dono]** Aprovar a lista e o formato (9:16 ou também 16:9)
+- [x] **[dono]** Lista dos 10 aprovada; só 9:16
+- [ ] **[Claude]** Fazer um por vez, começando por `capitulo`
 
 ## Regras que valem para tudo
 

@@ -9,7 +9,7 @@ Pedido do dono em 05/12/2026: banco separado do `efeitos`. Cenas **sem pessoa em
 
 **Fluxo** (o mesmo do banco de efeitos): um por vez → storyboard → aprovação → vídeo curto → "pode implementar" → salvar aqui, commit e push. Valem as regras do `CLAUDE.md` e a entrada de título da skill `efeitos` (linha de cima primeiro, a de baixo sobe letra por letra).
 
-## Os 10 primeiros (proposta, aguardando aprovação do dono)
+## Os 10 primeiros (lista aprovada pelo dono em 05/12/2026; só 9:16)
 
 | Nome | O que é |
 | --- | --- |
