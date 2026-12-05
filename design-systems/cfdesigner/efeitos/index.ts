@@ -43,3 +43,4 @@ export { Moldura, type MolduraProps } from "./Moldura";
 export { CartaoCreme, type CartaoCremeProps } from "./CartaoCreme";
 export { Mapa, type MapaProps } from "./Mapa";
 export { BarraDeEnvio, type BarraDeEnvioProps } from "./BarraDeEnvio";
+export { Cartoes, ICONES_CARTAO, type Cartao, type CartoesProps } from "./Cartoes";

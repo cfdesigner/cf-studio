@@ -28,6 +28,7 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 | `cartao-creme` | `CartaoCreme` | destaque: tela creme e a pessoa saltando para fora de um cartão | vídeo 9:16, recorte do vídeo inteiro, 2 títulos, legenda com tempos |
 | `mapa` | `Mapa` | cena de mapa real com zoom do estado até a cidade, sobre a fala | vídeo 9:16, mapa gerado, título curto, nome do estado e da cidade |
 | `barra-de-envio` | `BarraDeEnvio` | barra que digita e envia, e gráfico que sobe a cada palavra | vídeo 9:16, frase curta, 3 palavras |
+| `cartoes` | `Cartoes` | leque de três cartões que gira a cada palavra, número e pincel no alto | vídeo 9:16, 3 palavras, ícones ou fotos |
 
 ### `titulo-laranja` (aprovado em 04/12/2026)
 
@@ -52,6 +53,10 @@ Não usar a entrada genérica (bloco só aparecendo com escala): o dono acha mon
 ### `barra-de-envio` (aprovado em 05/12/2026)
 
 O vídeo desce (sem recorte) e abre espaço acima da cabeça: barra de vidro esfumaçado digita a frase, o botão de enviar é apertado e abre o painel com um ponto do gráfico a cada palavra; volta ao normal no fim da última. Modelo: `producoes/efeitos-barra/`.
+
+### `cartoes` (aprovado em 05/12/2026)
+
+Fundo creme com losangos; o vídeo desce para uma caixa com borda dourada, número grande e palavra em pincel (sobe letra por letra) e leque de três cartões: o da palavra falada vem para a frente. Cada cartão aceita ícone (`ICONES_CARTAO` ou desenho próprio) ou foto (`imagem`, com `foco`). Sem legenda: os cartões já mostram as palavras. Modelo: `producoes/efeitos-cartoes/`.
 
 ### `interface` (aprovado em 04/12/2026)
 

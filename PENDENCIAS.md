@@ -223,8 +223,7 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 
 ### Banco de efeitos `/efeitos` (CFDesigner)
 
-- [x] **[Claude + dono]** 19 efeitos aprovados e salvos (último: `barra-de-envio`, 05/12/2026)
-- [ ] **[Claude]** `cartoes`: storyboard (referência 19)
+- [x] **[Claude + dono]** 20 efeitos aprovados e salvos (último: `cartoes`, 05/12/2026)
 - [ ] **[dono]** `palavra-chave`: mandar print ou gravação sem o botão "Saiba mais" por cima
 - [ ] **[dono]** (opcional) Decidir: refazer o `titulo-laranja` fiel à referência; refinar o recorte do `cartao-creme`; aplicar a entrada nova de título no `moldura`
 

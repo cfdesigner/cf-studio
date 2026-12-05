@@ -36,6 +36,7 @@ import { MOLDURA_FRAMES, MolduraDemo } from "./efeitos-moldura/Moldura";
 import { CREME_FRAMES, CartaoCremeDemo } from "./efeitos-creme/Creme";
 import { MAPA_FRAMES, MapaDemo } from "./efeitos-mapa/Mapa";
 import { BARRA_FRAMES, BarraDemo } from "./efeitos-barra/Barra";
+import { CARTOES_FRAMES, CartoesDemo } from "./efeitos-cartoes/Cartoes";
 
 /**
  * Registro das produções (vídeos e peças de verdade).
@@ -44,6 +45,7 @@ import { BARRA_FRAMES, BarraDemo } from "./efeitos-barra/Barra";
  */
 export const Producoes: React.FC = () => (
   <>
+    <Composition id="Cartoes" component={CartoesDemo} durationInFrames={CARTOES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BarraDeEnvio" component={BarraDemo} durationInFrames={BARRA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Mapa" component={MapaDemo} durationInFrames={MAPA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CartaoCreme" component={CartaoCremeDemo} durationInFrames={CREME_FRAMES} fps={30} width={1080} height={1920} />
