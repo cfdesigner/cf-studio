@@ -7,6 +7,8 @@ description: Banco de efeitos aprovados para Reels de pessoa falando (CFDesigner
 
 Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-systems/cfdesigner/efeitos/`.
 
+**Banco fechado pelo dono em 05/12/2026 com 20 efeitos.** Não propor efeitos novos nem retomar o `palavra-chave` sem ele pedir.
+
 | Nome | Componente | O que faz | Precisa de |
 | --- | --- | --- | --- |
 | `holofote` | `Holofote` | fundo escurece, luz âmbar, texto gigante atrás da pessoa subindo com bounce | vídeo 9:16, recorte, 1 ou 2 linhas de texto |
