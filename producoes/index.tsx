@@ -32,6 +32,7 @@ import { PAPEL_FRAMES, PapelariaDemo } from "./efeitos-papelaria/Papelaria";
 import { TELAS_FRAMES, Telas } from "./efeitos-telas/Telas";
 import { INTERFACE_FRAMES, Interface } from "./efeitos-interface/Interface";
 import { LARANJA_FRAMES, TituloLaranjaDemo } from "./efeitos-titulo-laranja/TituloLaranja";
+import { MOLDURA_FRAMES, MolduraDemo } from "./efeitos-moldura/Moldura";
 
 /**
  * Registro das produções (vídeos e peças de verdade).
@@ -40,6 +41,7 @@ import { LARANJA_FRAMES, TituloLaranjaDemo } from "./efeitos-titulo-laranja/Titu
  */
 export const Producoes: React.FC = () => (
   <>
+    <Composition id="Moldura" component={MolduraDemo} durationInFrames={MOLDURA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="TituloLaranja" component={TituloLaranjaDemo} durationInFrames={LARANJA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Interface" component={Interface} durationInFrames={INTERFACE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="C04PrevSempre" component={PrevSempre} defaultProps={{ v: 1 as 1 | 2 | 3 }} durationInFrames={PREV_FRAMES} fps={30} width={1080} height={1920} />

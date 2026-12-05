@@ -24,10 +24,15 @@ Sem nome: liste o catálogo. Design system: CFDesigner. Componentes em `design-s
 | `telas-flutuando` | `TelasFlutuando` | o quarto escurece e telas com vídeos pairam em 3D atrás da pessoa; palavra grande no peito | vídeo 9:16, recorte, 7 clipes do dono, 3 palavras |
 | `interface` | `InterfaceApp` | app genérico no peito: a pergunta é digitada, clica em enviar e as respostas aparecem | vídeo 9:16, pergunta curta, 3 respostas com imagem |
 | `titulo-laranja` | `TituloLaranja` | títulos dourados no peito e caixinhas laranja empilhando | vídeo 9:16, 2 títulos curtos, 3 palavras |
+| `moldura` | `Moldura` | o vídeo recua para uma moldura sobre o fundo em grade, com textos fora dela | vídeo 9:16, 2 títulos curtos, 3 palavras |
 
 ### `titulo-laranja` (aprovado em 04/12/2026)
 
 Abertura com linha pequena branca e palavra grande **em dourado** (nunca branca); depois uma caixinha por palavra. Escolhas do dono: letra branca só nas caixinhas, borda branca fina (3 px), cantos bem pouco arredondados (14 px), entrada com o mesmo bounce dos outros e wiggle quase imperceptível (4 px, igual à tela dividida). Os títulos substituem a legenda. Modelo: `producoes/efeitos-titulo-laranja/`.
+
+### `moldura` (aprovado em 04/12/2026)
+
+O vídeo recua com bounce para uma moldura branca fina (cantos suaves, wiggle de 4 px); títulos em cima, uma palavra por vez embaixo com marcador de progresso; volta à tela cheia quando a última palavra termina (a palavra some antes de o vídeo crescer). Escolha do dono: **um só fundo do começo ao fim** (`FundoCF` `grade`, intensidade 1,8), sem troca de fundo e sem o próprio vídeo desfocado atrás. Neste efeito isso vale no lugar da regra de variar o fundo por cena. Modelo: `producoes/efeitos-moldura/`.
 
 ### `interface` (aprovado em 04/12/2026)
 
