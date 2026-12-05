@@ -7,6 +7,8 @@ description: Banco de motion graphics em tela cheia, sem pessoa em cena (CFDesig
 
 Pedido do dono em 05/12/2026: banco separado do `efeitos`. Cenas **sem pessoa em vídeo**, só a tela com a arte animada. Design system: CFDesigner (preto como padrão, creme só para destaque, `FundoCF`, `TituloScript`, âmbar, losangos). Componentes em `design-systems/cfdesigner/motion/`.
 
+**Sempre duas versões** (pedido do dono, 05/12/2026): preto e creme, com os mesmos movimentos. Os movimentos seguem os do banco `efeitos`: bounce na entrada, flutuação bem leve (4 px), linha de cima primeiro e a de baixo subindo letra por letra com o traço se desenhando.
+
 **Fluxo** (o mesmo do banco de efeitos): um por vez → storyboard → aprovação → vídeo curto → "pode implementar" → salvar aqui, commit e push. Valem as regras do `CLAUDE.md` e a entrada de título da skill `efeitos` (linha de cima primeiro, a de baixo sobe letra por letra).
 
 ## Os 10 primeiros (lista aprovada pelo dono em 05/12/2026; só 9:16)
