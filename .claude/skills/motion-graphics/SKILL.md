@@ -35,8 +35,9 @@ Pedido do dono em 05/12/2026: banco separado do `efeitos`. Cenas **sem pessoa em
 | `numero` | `Numero` | contador com anel de marcas acendendo, bounce na chegada, palavra em pincel e linha de apoio subindo; mesma saída da `frase`; 4 s, sem som | valor, uma palavra e uma linha curta |
 | `assinatura` | `Assinatura` | símbolo com bounce, nome subindo, reflexo (visível na creme) e frase em 2 linhas; fundo `losangos`; logo branco no preto e metálico no creme; sem cantos em volta; 3 s, sem som | nada (frase opcional, em 2 linhas) |
 | `grafico` | `Grafico` | título com a palavra em pincel grande passando um pouco sobre a linha de cima, barras com bounce, linha se desenhando, selo e complemento; fundo `grade`; 4 s, sem som | título, palavra, 3 a 6 valores com rótulos, selo e uma linha curta |
+| `passos` | `Passos` | título com palavra em pincel, losangos numerados com bounce, linha avançando e texto subindo; fundo `losangos`; 4 s, sem som | título, palavra e 2 a 4 passos (nome + complemento) |
 
-Modelos: `producoes/motion-capitulo/`, `producoes/motion-frase/`, `producoes/motion-numero/`, `producoes/motion-assinatura/` e `producoes/motion-grafico/` (composições `Motion<Nome>Preto` e `Motion<Nome>Creme`). Fundo visor nas duas versões (exceções: `assinatura` usa losangos e `grafico` usa grade). O dono pede fundos da marca que apareçam bem.
+Modelos: `producoes/motion-capitulo/`, `producoes/motion-frase/`, `producoes/motion-numero/`, `producoes/motion-assinatura/`, `producoes/motion-grafico/` e `producoes/motion-passos/` (composições `Motion<Nome>Preto` e `Motion<Nome>Creme`). Fundo visor nas duas versões (exceções: `assinatura` e `passos` usam losangos, `grafico` usa grade). O dono pede fundos da marca que apareçam bem.
 
 Título com palavra em pincel sobre a linha de cima: na creme a faixa âmbar não pode cobrir as letras de cima (descer a palavra).
 

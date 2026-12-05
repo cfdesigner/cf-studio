@@ -236,7 +236,8 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 - [x] **[Claude + dono]** `assinatura` aprovada em 05/12/2026
 - [ ] **[dono]** Se tiver, mandar o logo branco em alta ou em SVG (o atual tem 268 × 325)
 - [x] **[Claude + dono]** `grafico` aprovado em 05/12/2026
-- [ ] **[Claude]** Próximos, um por vez: `passos`, `ranking`, `comparacao`, `prompt`, `colagem`
+- [x] **[Claude + dono]** `passos` aprovado em 05/12/2026
+- [ ] **[Claude]** Próximos, um por vez: `ranking`, `comparacao`, `prompt`, `colagem`
 
 ## Regras que valem para tudo
 
