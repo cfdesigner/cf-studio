@@ -1,5 +1,6 @@
 import React from "react";
 import { Composition, Still } from "remotion";
+import { MAPA_FRAMES, MapaEstacoes } from "./eletroposto-celesc/mapa-estacoes/MapaEstacoes";
 import { GRAFICO_FROTA_FRAMES, GraficoFrota, GraficoFrotaAlpha } from "./eletroposto-celesc/grafico-frota/GraficoFrota";
 import { CarrosselImpacto } from "./carrossel-video-ia/CarrosselImpacto";
 import { CarrosselGeradores3 } from "./carrossel-video-ia/CarrosselGeradores3";
@@ -167,6 +168,7 @@ export const Producoes: React.FC = () => (
     <Composition id="AlienSkate" component={HyperRealist} durationInFrames={376} fps={24} width={1080} height={1920} defaultProps={{ versao: "interessante" as const, kicker: "studies", titulo: "skate-alien", apoio: "motion control", fonte: "entrada/render-alien-10.mov", saida: 60 }} />
     <Still id="TextoSkateAlienPng" component={TextoSozinho} width={1080} height={1920} defaultProps={{ kicker: "studies", titulo: "skate-alien", apoio: "motion control" }} />
     <Composition id="EletropostoGraficoFrota" component={GraficoFrota} durationInFrames={GRAFICO_FROTA_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="EletropostoMapaEstacoes" component={MapaEstacoes} durationInFrames={MAPA_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="EletropostoGraficoFrotaAlpha" component={GraficoFrotaAlpha} durationInFrames={GRAFICO_FROTA_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="C02Broll" component={C02Broll} durationInFrames={C02_BROLL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition
