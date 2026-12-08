@@ -380,14 +380,39 @@ def ilu_defs():
 def grade(ns):
     return "".join(ilu(n, W/2, H/2, (i % 2) * W/2, (i // 2) * H/2) for i, n in enumerate(ns)) + f'<path d="M{W/2} 0V{H}M0 {H/2}H{W}" stroke="#fff" stroke-width="2"/>'
 
+
+# ---------------------------------------------------------------- animações de apoio (quadros reais, fundo transparente)
+QUADROS = AQUI / "animacoes" / "quadros"
+
+def anim_defs():
+    # cada quadro (PNG com transparência, reduzido) entra uma vez na página; os storyboards o reutilizam com <use>
+    from PIL import Image
+    import io
+    out = ""
+    for f in sorted(QUADROS.glob("*.png")):
+        im = Image.open(f).convert("RGBA").resize((960, 540), Image.LANCZOS)
+        buf = io.BytesIO(); im.save(buf, "PNG", optimize=True)
+        b = base64.b64encode(buf.getvalue()).decode()
+        out += f'<image id="an-{f.stem}" href="data:image/png;base64,{b}" width="{W}" height="{H}"/>'
+    return f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{out}</defs></svg>'
+
+def anim(nome, dim=0):
+    """Quadro da animação por cima do plano; dim escurece o plano de fundo para o gráfico ler bem."""
+    esc = f'<rect width="{W}" height="{H}" fill="#06140d" fill-opacity="{dim}"/>' if dim else ""
+    return f'{esc}<use href="#an-{nome}"/>'
+
+def fundo_mapa():
+    return f'<rect width="{W}" height="{H}" fill="#0d2a1a"/>'
+
 # ilustração (Seedream 5.5 no Magnific) de cada quadro, pelo timecode
 IA = {"0:02": "01", "0:05": "02", "0:07": "03", "0:09": "04", "0:11": "05", "0:13": "06", "0:15": "07", "0:17": "08",
-      "0:20": "09", "0:25": "10", "0:33": "11", "0:37": "12",
+      "0:20": "09", "0:24": "10", "0:30": "11", "0:32": "12", "0:34": "09", "0:37": "09", "0:39": "08", "0:43": "08", "0:53": "09",
       "0:55": "13", "1:00": "11", "1:03": "02", "1:06": "14", "1:09": "15", "1:12": "08", "1:16": "04", "1:21": "05",
-      "1:25": "02", "1:29": "12", "1:33": "16", "1:50": "09",
+      "1:25": "02", "1:29": "12", "1:33": "16", "1:35": "16", "1:38": "12", "1:41": "02", "1:44": "11", "1:50": "09",
       "1:55": "06", "2:00": "18", "2:04": "17", "2:08": "18", "2:12": "19", "2:17": "20", "2:21": "11",
-      "2:25": "04", "2:29": "05", "2:33": "21", "2:37": "22", "2:50": "19", "2:54": "12"}
-GRADE = {"1:45": ["11", "17", "12", "18"], "2:41": ["03", "05", "06", "19"], "2:46": ["12", "18", "11", "17"]}
+      "2:25": "11", "2:31": "12", "2:38": "21", "2:44": "08",
+      "2:50": "04", "2:54": "05", "2:58": "21", "3:02": "22", "3:15": "19", "3:19": "12"}
+GRADE = {"1:47": ["11", "17", "12", "18"], "3:06": ["03", "05", "06", "19"], "3:11": ["12", "18", "11", "17"]}
 
 def S(scene, tc, plano, diaria, desc, ov="", libras=False, ref=None):
     fonte = "svg"
@@ -412,10 +437,10 @@ SECOES = [
                 S(sc_plug(), "0:05", "Close", 1, "Cabo de recarga sendo conectado", ref="e2_100"),
                 S(sc_bridge_drone(), "0:07", "Drone", 1, "Ponte Hercílio Luz, corte rápido", ref="e2_184"),
                 S(sc_serra_drone(), "0:09", "Drone", 2, "Estrada em direção à Serra, corte rápido", ref="e1_116"),
-                S(sc_urubici(), "0:11", "Grande angular", 2, "Paisagem de Urubici, corte rápido"),
+                S(sc_urubici(), "0:11", "Grande angular", 2, "Paisagem de Urubici, corte rápido. Entra o título: o que começou como pesquisa / virou caminho", ov=anim("abertura-titulo", .35)),
                 S(sc_joinville(), "0:13", "Grande angular", 3, "Joinville, Rua das Palmeiras, corte rápido"),
-                S(sc_laguna(), "0:15", "Grande angular", 4, "Laguna, centro histórico, corte rápido"),
-                S(sc_highway(), "0:17", "Plano médio", 1, "O carro começa a rodar", ref="e2_108", ov= ov_number("", "2015", "INÍCIO DO PROJETO ELETROPOSTO CELESC", 26, 64))]),
+                S(sc_laguna(), "0:15", "Grande angular", 4, "Laguna, centro histórico, corte rápido. O título sai e entra o 2015", ov=anim("abertura-2015", .25)),
+                S(sc_highway(), "0:17", "Plano médio", 1, "O carro começa a rodar", ref="e2_108", ov=anim("abertura-2015", .25))]),
     dict(id="infra", no="01", titulo="De P&D à infraestrutura", t0=20, t1=55, cor="#00adee",
          ideia="A pesquisa ganha estrada: das primeiras estações ao Corredor Elétrico.",
          loc=["O desafio era entender como os veículos elétricos poderiam se integrar ao sistema de energia e como criar uma infraestrutura capaz de acompanhar essa transformação.",
@@ -425,19 +450,23 @@ SECOES = [
          tela="39 estações · 30 municípios · mais de 1.500 km de território conectado",
          som="A trilha ganha corpo. Ambiente de rodovia por baixo. Um som leve de “conexão” no close do carregador.",
          shots=[S(sc_highway_drone(), "0:20", "Drone", 4, "Carro percorrendo rodovia (BR-101), plano aéreo", ref="e2_160"),
-                S(sc_lab(), "0:25", "Plano médio", 1, "Equipe técnica / CERTI: a dimensão de P&D", ref="e2_052"),
-                S(sc_archive(), "0:29", "Arquivo", 0, "Imagens de arquivo das primeiras estações (contraste com a rede atual). Material já com a produção, entra na edição", ref="e1_080"),
-                S(sc_arrive_station(), "0:33", "Grande angular", 1, "Chegada a uma estação", ref="e2_064"),
-                S(sc_connected(), "0:37", "Close", 1, "Close no carregador, carro conectado", ref="e2_092"),
-                S(sc_map(False), "0:41", "Animação", 0, "Mapa de SC: a rede se expande ponto a ponto (mesmo mapa das etapas anteriores, atualizado)", ref="e2_164"),
-                S(sc_map(True), "0:47", "Animação", 0, "Rede completa e números",
-                  ov_number("", "39", "ESTAÇÕES", 20, 62) + ov_number("", "30", "MUNICÍPIOS", 20, 112) + ov_small("+1.500 KM CONECTADOS", 20, 150))]),
+                S(sc_lab(), "0:24", "Plano médio", 1, "Equipe técnica / CERTI: a dimensão de P&D", ref="e2_052"),
+                S(sc_archive(), "0:27", "Arquivo", 0, "Imagens de arquivo das primeiras estações (contraste com a rede atual). Material já com a produção, entra na edição", ref="e1_080"),
+                S(sc_arrive_station(), "0:30", "Grande angular", 1, "Chegada a uma estação", ref="e2_064"),
+                S(sc_connected(), "0:32", "Close", 1, "Close no carregador, carro conectado", ref="e2_092"),
+                S(sc_highway(), "0:34", "Animação", 0, "“O mercado também”: os quatro tipos de veículo entram sobre a estrada (combustão, híbrido, plug-in híbrido e elétrico puro)", ov=anim("tipos-veiculo-a", .5)),
+                S(sc_highway(), "0:37", "Animação", 0, "Plug-in híbrido e elétrico puro acendem: são a frota contada em SC", ov=anim("tipos-veiculo-b", .5)),
+                S(sc_highway(), "0:39", "Animação", 0, "Brasil: emplacamentos por ano, de 846 (2015) a 436 mil (2026, até outubro). Fonte ABVE", ov=anim("crescimento-brasil", .6)),
+                S(sc_highway(), "0:43", "Animação", 0, "Santa Catarina: frota de elétricos e híbridos plug-in, de 355 (dez/2021) a 23.787 (ago/2026). Fonte ZION/SENATRAN", ov=anim("crescimento-sc", .6)),
+                S(fundo_mapa(), "0:47", "Animação", 0, "Mapa de SC: as estradas se desenham de Florianópolis para fora e os pins entram com o nome de cada estação (azul rápido, laranja semirrápido)", ov=anim("mapa-a")),
+                S(fundo_mapa(), "0:50", "Animação", 0, "Rede completa: 23 estações com legenda", ov=anim("mapa-b")),
+                S(sc_connected(), "0:53", "Animação", 0, "Números da rede: 39 estações, 30 municípios, mais de 1.500 km de território conectado", ov=anim("numeros-rede", .55))]),
     dict(id="experiencia", no="02", titulo="Não é só um eletroposto", t0=55, t1=85, cor="#8bc53f",
          ideia="Da ponte à serra: a experiência de quem está do outro lado do carregador.",
          loc=["Mas construir uma rede de recarga não significa apenas instalar equipamentos.",
               "É preciso entender onde eles devem estar, como serão utilizados, como o sistema será operado e, principalmente, como tornar essa experiência simples para quem está do outro lado do carregador: o cliente.",
               "Por isso, tecnologia, infraestrutura, operação e experiência do usuário caminharam juntas ao longo do projeto."],
-         tela="Tecnologia + infraestrutura + operação + experiência",
+         tela="Tecnologia + infraestrutura + operação + experiência (animação Pilares: localização · flexibilidade · confiabilidade · conectividade)",
          som="A trilha respira (menos instrumentos) nos detalhes do celular e volta a abrir na subida da serra.",
          shots=[S(sc_bridge_car(), "0:55", "Plano médio", 1, "Carro passando pela Ponte Hercílio Luz", ref="e1_020"),
                 S(sc_arrive_station(), "1:00", "Grande angular", 1, "Corte para o carro chegando à estação"),
@@ -445,9 +474,9 @@ SECOES = [
                 S(sc_phone("app"), "1:06", "Close", 1, "Usuário utilizando o celular (app Eletroposto)", ref="e2_176"),
                 S(sc_phone("map"), "1:09", "Close", 1, "Mapa das estações no celular", ref="e2_076"),
                 S(sc_highway(), "1:12", "Plano médio", 2, "Carro novamente na estrada", ref="e2_144"),
-                S(sc_serra_drone(), "1:16", "Drone", 2, "Transição para Urubici: carro subindo a serra (Corvo Branco)",
-                  ov_lines(["TECNOLOGIA +", "INFRAESTRUTURA +", "OPERAÇÃO +", "EXPERIÊNCIA"], 20, 40, 10)),
-                S(sc_urubici(), "1:21", "Grande angular", 2, "Paisagens da Serra Catarinense")]),
+                S(sc_serra_drone(), "1:16", "Drone", 2, "Transição para Urubici: carro subindo a serra (Corvo Branco). Entram os pilares do projeto",
+                  ov=anim("pilares-a", .35)),
+                S(sc_urubici(), "1:21", "Grande angular", 2, "Paisagens da Serra Catarinense. Os quatro pilares completos: localização, flexibilidade, confiabilidade e conectividade", ov=anim("pilares-b", .4))]),
     dict(id="tarifa", no="03", titulo="Da recarga gratuita à tarifa", t0=85, t1=115, cor="#f08522",
          ideia="A virada: de infraestrutura experimental para serviço de mobilidade elétrica.",
          loc=["Durante quase dez anos, a utilização dos eletropostos foi gratuita.",
@@ -459,8 +488,11 @@ SECOES = [
          shots=[S(sc_plug(), "1:25", "Close", 3, "Close no conector sendo retirado"),
                 S(sc_connected(), "1:29", "Plano médio", 3, "Usuário conecta o veículo"),
                 S(sc_phone("qr"), "1:33", "Close", 3, "Celular enquadrando o QR Code / aplicativo"),
-                S(sc_flow(), "1:37", "Animação", 0, "Energia → Recarga → Pagamento → Operação"),
-                S(sc_stations_mosaic(), "1:45", "Montagem", 0, "Diferentes tipos de estação (rápida, semirrápida, com cobertura solar...)", ref="e2_148"),
+                S(sc_flow(), "1:35", "Animação", 0, "Energia → Recarga → Pagamento → Operação: o fio de energia liga os quatro nós", ov=anim("fluxo-a", .5)),
+                S(sc_flow(), "1:38", "Animação", 0, "Fluxo completo", ov=anim("fluxo-b", .5)),
+                S(sc_flow(), "1:41", "Animação", 0, "Quase dez anos de recarga gratuita: a barra branca avança de 2015 até 2024", ov=anim("gratuito-a", .55)),
+                S(sc_flow(), "1:44", "Animação", 0, "Setembro de 2024: início da cobrança, a barra vira verde (recarga tarifada)", ov=anim("gratuito-b", .55)),
+                S(sc_stations_mosaic(), "1:47", "Montagem", 0, "Diferentes tipos de estação (rápida, semirrápida, com cobertura solar...)", ref="e2_148"),
                 S(sc_highway(), "1:50", "Plano médio", 3, "Fecho do bloco com a frase na tela",
                   ov_phrase("DE INFRAESTRUTURA EXPERIMENTAL PARA", "SERVIÇO", 20, 66) + ov_small("DE MOBILIDADE ELÉTRICA", 20, 84))]),
     dict(id="negocio", no="04", titulo="O modelo de negócio", t0=115, t1=145, cor="#e5287b",
@@ -475,11 +507,24 @@ SECOES = [
                 S(sc_city_station(), "2:00", "Grande angular", 3, "Chegada ao eletroposto, comércio e circulação de pessoas", ref="e1_072"),
                 S(sc_ultra(), "2:04", "Já filmado", 3, "Detalhes da infraestrutura: estação ultrarrápida de Joinville (já instalada e filmada)"),
                 S(sc_city_station(), "2:08", "Plano médio", 3, "Estação em operação",
-                  ov_lines(["P&amp;D  →  MODELO DE NEGÓCIO  →  OPERAÇÃO"], 20, 34, 9)),
+                  anim("pd-negocio", .4)),
                 S(sc_anita_drone(), "2:12", "Drone", 4, "Transição para Laguna: carro atravessa a Ponte Anita Garibaldi"),
                 S(sc_lagoa(), "2:17", "Grande angular", 4, "Lagoa / centro histórico / litoral"),
                 S(sc_arrive_station(), "2:21", "Plano médio", 4, "Carro saindo da estação e retomando a estrada")]),
-    dict(id="futuro", no="05", titulo="Um caminho para o futuro", t0=145, t1=170, cor="#00578d",
+    dict(id="resultados", no="05", titulo="Resultados", t0=145, t1=170, cor="#8bc53f",
+         ideia="Os números do projeto entram na tela: os resultados já estão na estrada. Valores ainda a confirmar com a MoVE.",
+         loc=["E os resultados já estão na estrada.",
+              "A tarifação foi implantada. O modelo de negócio foi validado, com parceiros nos locais de instalação e na manutenção da rede.",
+              "Na terceira fase, foram [XX] recargas, [XX] MWh de energia fornecida e [XX] usuários atendidos, dados que orientaram a expansão da rede.",
+              "A receita obtida foi convertida em novas instalações.",
+              "E a rede chega ao fim do P&D pronta para seguir por conta própria."],
+         tela="[XX] recargas · [XX] MWh fornecidos · [XX] usuários atendidos · R$ [XX] em receita → [XX] novas estações (números a confirmar com a MoVE)",
+         som="A trilha cresce a cada número que entra; um respiro curto antes de “pronta para seguir por conta própria”.",
+         shots=[S(sc_arrive_station(), "2:25", "Grande angular", 1, "Estações em operação e usuários recarregando em diferentes regiões do Estado"),
+                S(sc_connected(), "2:31", "Animação", 0, "Recargas, MWh fornecidos e usuários atendidos entram em contagem (valores em XX até chegarem os números)", ov=anim("resultados-a", .55)),
+                S(sc_person_exit(), "2:38", "Animação", 0, "Receita convertida em novas estações", ov=anim("resultados-b", .55)),
+                S(sc_highway(), "2:44", "Plano médio", 1, "Carro retomando a estrada: a rede segue por conta própria")]),
+    dict(id="futuro", no="06", titulo="Um caminho para o futuro", t0=170, t1=195, cor="#00578d",
          ideia="Pausa e respiro na serra. Depois, as quatro cidades em sequência: o estado conectado.",
          loc=["De norte a sul. Do litoral à serra.",
               "De uma ideia pioneira a uma rede que conecta pessoas, cidades e oportunidades.",
@@ -488,20 +533,20 @@ SECOES = [
               "É criar as condições para que ele aconteça."],
          tela="(sem texto: deixar a imagem falar)",
          som="Ponto alto da trilha nos cortes rápidos das 4 cidades. Pequeno silêncio antes de “É criar as condições...”.",
-         shots=[S(sc_serra_drone(), "2:25", "Drone", 2, "Urubici: carro em estrada de serra"),
-                S(sc_urubici(), "2:29", "Grande angular", 2, "Plano aberto da paisagem"),
-                S(sc_person_exit(), "2:33", "Plano médio", 2, "Carro chega ao eletroposto, pessoa desce"),
-                S(sc_car_landscape(), "2:37", "Grande angular", 2, "Carro parado diante da paisagem"),
-                S(sc_cuts4(), "2:41", "Montagem", 0, "Cortes rápidos: Florianópolis, Urubici, Joinville, Laguna"),
-                S(sc_stations_mosaic(), "2:46", "Montagem", 0, "Imagens de outras estações do Estado")]),
-    dict(id="fecho", no="06", titulo="Encerramento", t0=170, t1=180, cor="#024a77",
+         shots=[S(sc_serra_drone(), "2:50", "Drone", 2, "Urubici: carro em estrada de serra"),
+                S(sc_urubici(), "2:54", "Grande angular", 2, "Plano aberto da paisagem"),
+                S(sc_person_exit(), "2:58", "Plano médio", 2, "Carro chega ao eletroposto, pessoa desce"),
+                S(sc_car_landscape(), "3:02", "Grande angular", 2, "Carro parado diante da paisagem"),
+                S(sc_cuts4(), "3:06", "Montagem", 0, "Cortes rápidos: Florianópolis, Urubici, Joinville, Laguna"),
+                S(sc_stations_mosaic(), "3:11", "Montagem", 0, "Imagens de outras estações do Estado")]),
+    dict(id="fecho", no="07", titulo="Encerramento", t0=195, t1=205, cor="#024a77",
          ideia="O carro segue. A inovação continua em movimento.",
          loc=["E o futuro, agora, está em movimento."],
          tela="ELETROPOSTO CELESC · Inovação que virou caminho · CELESC + Fundação CERTI",
          som="Última frase sobre a trilha; a música resolve no fecho e o som termina em fade.",
-         shots=[S(sc_br101_final(), "2:50", "Drone", 4, "Fecho na Ponte Anita Garibaldi: plano aéreo, o carro atravessa a ponte e se afasta", ref="e1_096"),
-                S(sc_connected(), "2:54", "Plano médio", 4, "Corte para uma estação de recarga"),
-                S(sc_endcard(), "2:56", "Fecho", 0, "Logo CELESC + CERTI, fade out")]),
+         shots=[S(sc_br101_final(), "3:15", "Drone", 4, "Fecho na Ponte Anita Garibaldi: plano aéreo, o carro atravessa a ponte e se afasta", ref="e1_096"),
+                S(sc_connected(), "3:19", "Plano médio", 4, "Corte para uma estação de recarga"),
+                S(sc_endcard(), "3:21", "Fecho", 0, "Logo CELESC + CERTI, fade out")]),
 ]
 
 ENTREVISTAS = [
@@ -657,6 +702,27 @@ dl{margin:0}dd{margin:4px 0 14px;font-size:14px}
 .notes b{color:var(--ink)}
 '''
 
+
+ANIMS = [
+    ("Título + 2015", "7,2 s", "0:11 – 0:18", "eletroposto-abertura", ""),
+    ("Tipos de veículo", "6,2 s", "0:34 – 0:39", "eletroposto-tipos-de-veiculo", "janela do roteiro mais curta que a animação: acelerar ou cortar o fim"),
+    ("Crescimento de veículos (Brasil e SC)", "18 s", "0:39 – 0:47", "eletroposto-crescimento-veiculos", "duas curvas em 18 s; na janela do roteiro, usar só o trecho final de cada uma ou acelerar"),
+    ("Mapa da rede (estradas, pins e legenda)", "15 s", "0:47 – 0:53", "eletroposto-mapa-estacoes-alpha", "aceleração necessária para a janela"),
+    ("Números da rede", "6 s", "0:53 – 0:55", "eletroposto-numeros-da-rede", "entra no fim do bloco 1"),
+    ("Pilares", "7 s", "1:16 – 1:25", "eletroposto-pilares", ""),
+    ("Fluxo da tarifação", "7 s", "1:35 – 1:41", "eletroposto-fluxo-tarifacao", ""),
+    ("Gratuito → tarifa", "8 s", "1:41 – 1:47", "eletroposto-gratuito-tarifa", ""),
+    ("P&D → modelo de negócio → operação", "6 s", "2:08 – 2:12", "eletroposto-pd-negocio-operacao", ""),
+    ("Resultados", "8 s", "2:31 – 2:44", "eletroposto-resultados", "valores [XX] a confirmar com a MoVE"),
+]
+
+def anims_html():
+    linhas = "".join(f"<tr><td><b>{e(n)}</b></td><td>{d}</td><td>{j}</td><td><code>{a}</code></td><td>{e(o)}</td></tr>" for n, d, j, a, o in ANIMS)
+    return ('<div class="block"><h2>Animações <b>de apoio</b></h2>'
+            '<p>Todas com fundo transparente (WebM), em Nunito Sans e no verde da série, e com entrada de baixo para cima em bounce curto. Entram por cima do plano indicado em cada quadro; o posicionamento final fica para a edição, sempre longe dos rostos.</p>'
+            '<table class="hist"><thead><tr><th>Animação</th><th>Duração</th><th>Onde entra</th><th>Arquivo</th><th>Observação</th></tr></thead><tbody>'
+            f'{linhas}</tbody></table></div>')
+
 def page():
     total = SECOES[-1]["t1"]
     n_shots = sum(len(s["shots"]) for s in SECOES)
@@ -667,6 +733,7 @@ def page():
 <style>{CSS}</style></head>
 <body>
 {ilu_defs()}
+{anim_defs()}
 <div class="hero"><div class="wrap">
   <div class="eb">Storyboard · vídeo de encerramento</div>
   <h1>O que começou como pesquisa <b>virou caminho.</b></h1>
@@ -679,6 +746,7 @@ def page():
 <div class="wrap">
 {"".join(card(s) for s in SECOES)}
 
+{anims_html()}
 <div class="block"><h2>Continuidade com <b>as etapas 1 e 2</b></h2>
 <p>Os dois vídeos anteriores já criaram um vocabulário: o Nissan Leaf branco adesivado como protagonista, a Ponte Hercílio Luz, o mapa verde de SC com as estações, números em verde e o fecho com a assinatura de realização. Este terceiro filme continua a série, com tom mais cinematográfico.</p>
 <div class="cont">
@@ -703,6 +771,7 @@ def page():
 <div class="block"><h2>Pontos <b>em aberto</b></h2>
 <ul class="notes">
 <li><b>Logos do fecho:</b> o roteiro fala em CELESC + CERTI; as etapas 1 e 2 assinam também com ANEEL (Programa de P&amp;D) e Governo de SC. Confirmar com os responsáveis na finalização.</li>
+<li><b>Resultados:</b> os valores de recargas, MWh, usuários, receita e novas estações (marcados [XX] no roteiro) vêm da MoVE; a animação já está pronta para recebê-los.</li>
 <li><b>Depoimentos:</b> onde entram na linha do tempo (sugestão acima) e o nome e o cargo de cada entrevistado.</li>
 </ul>
 <h2 style="margin-top:28px">Já <b>decidido</b></h2>
