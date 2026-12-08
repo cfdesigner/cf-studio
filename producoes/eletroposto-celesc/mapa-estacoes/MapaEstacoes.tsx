@@ -10,6 +10,16 @@ import { CONTORNO_SC, ESTACOES } from "./dados";
 const FPS = 30;
 const s = (seg: number) => Math.round(seg * FPS);
 const VERDE = "#50f540";
+// Cores originais do mapa do dono (08/12/2026): azul = carregamento rápido, laranja = semirrápido.
+const AZUL = "#3a8fc4";
+const LARANJA = "#e0952a";
+const AZUL_TXT = "#6bbcf0";
+const LARANJA_TXT = "#f5b95a";
+const RAPIDAS = new Set(["Celesc|Florianópolis", "Posto Ilha Bela|Florianópolis", "Posto Toniá|Alfredo Wagner", "Auto Posto Cabeçudas|Laguna", "Posto Sinuelo Sul|Araquari", "Posto Petrosimon|Maracajá", "Posto Peruzzo|Lages", "Coopercampos|Campos Novos"]);
+const rapida = (e: { nome: string; mun: string }) => RAPIDAS.has(`${e.nome}|${e.mun}`);
+const corDe = (e: { nome: string; mun: string }) => (rapida(e) ? AZUL : LARANJA);
+const corTxt = (e: { nome: string; mun: string }) => (rapida(e) ? AZUL_TXT : LARANJA_TXT);
+
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const saida = Easing.bezier(0, 0, 0.58, 1);
 
@@ -67,6 +77,7 @@ const Pin: React.FC<{ i: number }> = ({ i }) => {
   const tr = t0 + s(T.rotulo);
   const rot = interpolate(f, [tr, tr + 12], [0, 1], { ...clamp, easing: saida });
   const sai = interpolate(f, [s(T.seguraAte), s(T.seguraAte + T.sai)], [1, 0], clamp);
+  const cor = corDe(e);
   const lx = e.x + r.dx;
   const ly = e.y + r.dy;
   return (
@@ -75,19 +86,43 @@ const Pin: React.FC<{ i: number }> = ({ i }) => {
         <line x1={e.x} y1={e.y - 30} x2={r.a === "r" ? lx - 6 : lx + 6} y2={ly + 4} stroke="rgba(255,255,255,0.45)" strokeWidth={1} opacity={rot} />
       )}
       {/* anel de pulso no ponto de queda */}
-      <ellipse cx={e.x} cy={e.y} rx={6 + anel * 26} ry={2.5 + anel * 10} fill="none" stroke={VERDE} strokeWidth={1.6} opacity={(1 - anel) * 0.9 * (f >= t0 + 8 ? 1 : 0)} />
+      <ellipse cx={e.x} cy={e.y} rx={6 + anel * 26} ry={2.5 + anel * 10} fill="none" stroke={cor} strokeWidth={1.6} opacity={(1 - anel) * 0.9 * (f >= t0 + 8 ? 1 : 0)} />
       <g transform={`translate(${e.x} ${e.y - (1 - queda) * 70}) scale(${0.6 + 0.4 * queda})`} opacity={op} style={{ filter: "drop-shadow(0 3px 4px rgba(0,0,0,0.45))" }}>
-        <path d="M0 0 C-5 -11 -17 -22 -17 -32 A17 17 0 1 1 17 -32 C17 -22 5 -11 0 0Z" fill={VERDE} />
-        <polygon points="2.5,-45 -8,-30 -1.5,-30 -3.5,-19 8,-34 1.5,-34" fill="#06231a" />
+        <path d="M0 0 C-5 -11 -17 -22 -17 -32 A17 17 0 1 1 17 -32 C17 -22 5 -11 0 0Z" fill={cor} />
+        <polygon points="2.5,-45 -8,-30 -1.5,-30 -3.5,-19 8,-34 1.5,-34" fill="#ffffff" />
       </g>
       <g opacity={rot} transform={`translate(${(r.a === "r" ? 1 : -1) * (1 - rot) * 8} 0)`}>
         <text x={lx} y={ly - 4} textAnchor={r.a === "r" ? "start" : "end"} style={{ fontFamily: fontFamilies.sans, fontWeight: 700, fontSize: 19, fill: "#fff", paintOrder: "stroke", stroke: "rgba(0,0,0,0.55)", strokeWidth: 3.5, strokeLinejoin: "round" }}>
           {e.nome}
         </text>
-        <text x={lx} y={ly + 15} textAnchor={r.a === "r" ? "start" : "end"} style={{ fontFamily: fontFamilies.sans, fontWeight: 800, fontSize: 13, letterSpacing: "0.12em", fill: VERDE, textTransform: "uppercase", paintOrder: "stroke", stroke: "rgba(0,0,0,0.55)", strokeWidth: 3, strokeLinejoin: "round" }}>
+        <text x={lx} y={ly + 15} textAnchor={r.a === "r" ? "start" : "end"} style={{ fontFamily: fontFamilies.sans, fontWeight: 800, fontSize: 13, letterSpacing: "0.12em", fill: corTxt(e), textTransform: "uppercase", paintOrder: "stroke", stroke: "rgba(0,0,0,0.55)", strokeWidth: 3, strokeLinejoin: "round" }}>
           {e.mun}
         </text>
       </g>
+    </g>
+  );
+};
+
+
+/** Legenda pequena no canto inferior esquerdo: entra junto com os primeiros pins. */
+const Legenda: React.FC = () => {
+  const f = useCurrentFrame();
+  const em = s(T.primeiro + 0.2);
+  const p = interpolate(f, [em, em + 14], [0, 1], { ...clamp, easing: saida });
+  const sai = interpolate(f, [s(T.seguraAte), s(T.seguraAte + T.sai)], [1, 0], clamp);
+  const item = (cor: string, texto: string, y: number) => (
+    <g transform={`translate(0 ${y})`}>
+      <g transform="translate(14 22) scale(0.62)">
+        <path d="M0 0 C-5 -11 -17 -22 -17 -32 A17 17 0 1 1 17 -32 C17 -22 5 -11 0 0Z" fill={cor} />
+        <polygon points="2.5,-45 -8,-30 -1.5,-30 -3.5,-19 8,-34 1.5,-34" fill="#ffffff" />
+      </g>
+      <text x={38} y={16} style={{ fontFamily: fontFamilies.sans, fontWeight: 700, fontSize: 21, fill: "#fff", paintOrder: "stroke", stroke: "rgba(0,0,0,0.55)", strokeWidth: 3.5, strokeLinejoin: "round" }}>{texto}</text>
+    </g>
+  );
+  return (
+    <g transform={`translate(150 ${930 + (1 - p) * 14})`} opacity={p * sai}>
+      {item(AZUL, "Carregamento rápido", 0)}
+      {item(LARANJA, "Carregamento semirrápido", 36)}
     </g>
   );
 };
@@ -105,6 +140,7 @@ export const MapaEstacoes: React.FC = () => {
         {ESTACOES.map((_, i) => (
           <Pin key={i} i={i} />
         ))}
+        <Legenda />
       </svg>
     </AbsoluteFill>
   );
