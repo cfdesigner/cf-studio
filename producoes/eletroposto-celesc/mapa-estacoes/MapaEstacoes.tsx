@@ -28,7 +28,7 @@ const saida = Easing.bezier(0, 0, 0.58, 1);
 export const T = { mapa: 0.2, mapaDur: 1.4, estradas: 1.6, estradasEspalha: 2.4, primeiro: 4.4, passo: 0.32, rotulo: 0.22, seguraAte: 14.2, sai: 0.7 };
 const AMARELO = "#e6f23a"; // linha das estradas (amarelo-limão do exemplo do dono)
 const DIST_MAX = Math.max(...ESTRADAS.map((e) => e.dist));
-export const MAPA_FRAMES = s(T.seguraAte + T.sai + 0.3);
+export const MAPA_ESTACOES_FRAMES = s(T.seguraAte + T.sai + 0.3);
 
 type Rot = { a: "l" | "r"; dx: number; dy: number; lider?: boolean };
 // Posição de cada rótulo em relação à ponta do pin (mesma ordem de ESTACOES: do litoral de Florianópolis para fora).
