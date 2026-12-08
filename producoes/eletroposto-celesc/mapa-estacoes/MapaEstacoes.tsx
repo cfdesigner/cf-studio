@@ -25,9 +25,21 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const saida = Easing.bezier(0, 0, 0.58, 1);
 
 // Estradas se desenham de Florianópolis para fora (1,6 s a 5,4 s); os pins entram quando a rede já está quase toda traçada.
-export const T = { mapa: 0.2, mapaDur: 1.4, estradas: 1.6, estradasEspalha: 2.4, primeiro: 4.4, passo: 0.32, rotulo: 0.22, seguraAte: 14.2, sai: 0.7 };
+export const T = { mapa: 0.2, mapaDur: 1.4, primeiro: 2.2, passo: 0.32, rotulo: 0.22, seguraAte: 12.2, sai: 0.7 };
 const AMARELO = "#e6f23a"; // linha das estradas (amarelo-limão do exemplo do dono)
-const DIST_MAX = Math.max(...ESTRADAS.map((e) => e.dist));
+// Florianópolis (origem das estradas em gerar_estradas.py) e a distância de cada pin até ela, em pixels
+const ORIGEM = { x: 1340.2, y: 546.1 };
+// a ordem dos pins é por distância ao longo do litoral; o máximo acumulado garante uma sequência crescente
+const DIST_PINS = ESTACOES.reduce<number[]>((acc, e, i) => {
+  const d = Math.hypot(e.x - ORIGEM.x, e.y - ORIGEM.y);
+  acc.push(Math.max(d, (acc[i - 1] ?? 0) + 0.01));
+  return acc;
+}, []);
+/** Instante (em quadros) em que o pin mais próximo da distância d entra: a estrada cresce junto com os pins. */
+const tempoNaDist = (d: number) => {
+  const idx = interpolate(d, DIST_PINS, DIST_PINS.map((_, i) => i), clamp);
+  return s(T.primeiro + idx * T.passo);
+};
 export const MAPA_ESTACOES_FRAMES = s(T.seguraAte + T.sai + 0.3);
 
 type Rot = { a: "l" | "r"; dx: number; dy: number; lider?: boolean };
@@ -67,10 +79,10 @@ const Mapa: React.FC = () => {
       <path d={CONTORNO_SC} fill="rgba(80,245,64,0.14)" fillOpacity={fill} stroke="none" />
       <path d={CONTORNO_SC} fill="none" stroke={VERDE} strokeWidth={2.2} strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} style={{ filter: "drop-shadow(0 0 6px rgba(80,245,64,0.55))" }} />
       {ESTRADAS.map((e, i) => {
-        // as estradas ficam mais suaves quando os nomes entram, para não cortar o texto
-        const apaga = interpolate(f, [s(T.primeiro), s(T.primeiro + 1.2)], [0.95, 0.5], clamp);
-        const ini = s(T.estradas + (e.dist / DIST_MAX) * T.estradasEspalha);
-        const dur = s(Math.min(1.4, Math.max(0.5, e.len / 420)));
+        // cada trecho começa quando entra o pin mais próximo do seu início e termina quando entra o pin mais próximo do fim
+        const apaga = 0.7; // suave, para não cortar os nomes
+        const ini = tempoNaDist(e.dist);
+        const dur = Math.max(s(0.5), Math.min(s(2.4), tempoNaDist(e.dist + e.len) - ini));
         const p = interpolate(f, [ini, ini + dur], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
         return (
           <path key={i} d={e.d} fill="none" stroke={AMARELO} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} opacity={p > 0 ? apaga : 0} style={{ filter: "drop-shadow(0 0 4px rgba(230,242,58,0.5))" }} />
