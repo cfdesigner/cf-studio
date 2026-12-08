@@ -67,11 +67,13 @@ const Mapa: React.FC = () => {
       <path d={CONTORNO_SC} fill="rgba(80,245,64,0.14)" fillOpacity={fill} stroke="none" />
       <path d={CONTORNO_SC} fill="none" stroke={VERDE} strokeWidth={2.2} strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} style={{ filter: "drop-shadow(0 0 6px rgba(80,245,64,0.55))" }} />
       {ESTRADAS.map((e, i) => {
+        // as estradas ficam mais suaves quando os nomes entram, para não cortar o texto
+        const apaga = interpolate(f, [s(T.primeiro), s(T.primeiro + 1.2)], [0.95, 0.5], clamp);
         const ini = s(T.estradas + (e.dist / DIST_MAX) * T.estradasEspalha);
         const dur = s(Math.min(1.4, Math.max(0.5, e.len / 420)));
         const p = interpolate(f, [ini, ini + dur], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
         return (
-          <path key={i} d={e.d} fill="none" stroke={AMARELO} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} opacity={p > 0 ? 0.95 : 0} style={{ filter: "drop-shadow(0 0 4px rgba(230,242,58,0.5))" }} />
+          <path key={i} d={e.d} fill="none" stroke={AMARELO} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} opacity={p > 0 ? apaga : 0} style={{ filter: "drop-shadow(0 0 4px rgba(230,242,58,0.5))" }} />
         );
       })}
     </svg>
