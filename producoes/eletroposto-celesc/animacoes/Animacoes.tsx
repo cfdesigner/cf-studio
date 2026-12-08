@@ -2,7 +2,7 @@
 // Linguagem verde da série + Nunito Sans. Cada animação é um bloco do roteiro (texto exatamente como no roteiro).
 // Para colocar por cima do take: reduzir/posicionar na edição numa área livre (nunca na frente do rosto).
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, interpolate, Sequence, spring, useCurrentFrame } from "remotion";
 import "../grafico-frota/fontesLocais";
 import { fontFamilies } from "../../../design-systems/certi/tokens";
 import { Icone, NomeIcone, raio } from "./Icones";
@@ -380,6 +380,114 @@ const TiposVeiculosBounce: React.FC = () => {
   );
 };
 
+// ---------------------------------------------------------------------------------------------
+// 9) Crescimento de veículos elétricos e híbridos: curva do Brasil (ABVE) e de Santa Catarina (ZION/SENATRAN)
+// ---------------------------------------------------------------------------------------------
+type Pt = { x: number; rot: string; v: number; txt?: string; sub?: string };
+const GX0 = 300, GX1 = 1560, GY0 = 800, GYT = 440;
+const Curva: React.FC<{ id: string; topo: string; base: string; pts: Pt[]; fonte: string; nota?: string; fim: number }> = ({ id, topo, base, pts, fonte, nota, fim }) => {
+  const f = useCurrentFrame();
+  const t = f / FPS;
+  const sai = useSai(fim - 0.5, fim);
+  const x0 = pts[0].x, x1 = pts[pts.length - 1].x;
+  const vmax = Math.max(...pts.map((p) => p.v));
+  const X = (a: number) => GX0 + ((a - x0) / (x1 - x0)) * (GX1 - GX0);
+  const Y = (v: number) => GY0 - (v / vmax) * (GY0 - GYT);
+  const tk = pts.map((_, k) => 1.4 + k * 0.95);
+  // posição da frente da linha: parte do ponto anterior e chega ao próximo
+  let fx = X(pts[0].x);
+  for (let k = 1; k < pts.length; k++) {
+    if (t > tk[k]) { fx = X(pts[k].x); continue; }
+    const u = Math.min(1, Math.max(0, (t - tk[k - 1] - 0.12) / (tk[k] - tk[k - 1] - 0.12)));
+    const e = Easing.inOut(Easing.cubic)(u);
+    fx = X(pts[k - 1].x) + (X(pts[k].x) - X(pts[k - 1].x)) * e;
+    break;
+  }
+  const linha = pts.map((p, k) => `${k === 0 ? "M" : "L"}${X(p.x)} ${Y(p.v)}`).join("");
+  const area = `${linha}L${X(x1)} ${GY0}L${X(x0)} ${GY0}Z`;
+  const eixo = interpolate(f, [s(0.6), s(1.4)], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  return (
+    <AbsoluteFill style={{ opacity: sai, transform: `translateY(${(1 - sai) * 18}px)` }}>
+      <div style={{ position: "absolute", left: GX0, top: 150 }}>
+        <Sobe em={0.2} dist={14}>
+          <div style={{ fontFamily: F, fontWeight: 800, fontSize: 26, letterSpacing: "0.16em", color: VERDE, textTransform: "uppercase", textShadow: SOMBRA }}>{topo}</div>
+        </Sobe>
+        <div style={{ overflow: "hidden", paddingTop: 14 }}>
+          <Sobe em={0.5} dist={60}>
+            <div style={{ fontFamily: F, fontWeight: 300, fontSize: 48, color: "#fff", lineHeight: 1.05, textShadow: SOMBRA }}>{base}</div>
+          </Sobe>
+        </div>
+      </div>
+      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+        <defs>
+          <clipPath id={`clip-${id}`}><rect x={0} y={0} width={fx} height={1080} /></clipPath>
+          <linearGradient id={`grad-${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={VERDE} stopOpacity={0.3} /><stop offset="1" stopColor={VERDE} stopOpacity={0} /></linearGradient>
+        </defs>
+        <line x1={GX0 - 20} y1={GY0} x2={GX0 - 20 + (GX1 - GX0 + 40) * eixo} y2={GY0} stroke="rgba(255,255,255,0.4)" strokeWidth={2} />
+        <g clipPath={`url(#clip-${id})`}>
+          <path d={area} fill={`url(#grad-${id})`} />
+          <path d={linha} fill="none" stroke={VERDE} strokeWidth={5} strokeLinejoin="round" strokeLinecap="round" style={{ filter: "drop-shadow(0 0 8px rgba(80,245,64,0.6))" }} />
+        </g>
+        {pts.map((p, k) => {
+          const ultimo = k === pts.length - 1;
+          const m = spring({ frame: f - s(tk[k]), fps: FPS, config: { damping: 12, stiffness: 160, mass: 0.9 } });
+          const op = interpolate(f, [s(tk[k]), s(tk[k] + 0.15)], [0, 1], clamp);
+          const anel = interpolate(f, [s(tk[k] + 0.1), s(tk[k] + 0.9)], [0, 1], clamp);
+          const cx = X(p.x), cy = Y(p.v);
+          const contar = ultimo ? interpolate(f, [s(tk[k]), s(tk[k] + 1.3)], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) : 1;
+          const rotulo = p.txt ?? fmt(p.v);
+          const valor = ultimo && p.txt === undefined ? fmt(p.v * contar) : rotulo;
+          const valorMil = ultimo && p.txt !== undefined ? `${Math.round(parseInt(p.txt, 10) * contar)} mil` : valor;
+          return (
+            <g key={k} opacity={op}>
+              <line x1={cx} y1={cy + 10} x2={cx} y2={GY0} stroke="rgba(255,255,255,0.16)" strokeWidth={1.5} strokeDasharray="4 6" />
+              {ultimo && <circle cx={cx} cy={cy} r={12 + anel * 30} fill="none" stroke={VERDE} strokeWidth={2} opacity={(1 - anel) * 0.8} />}
+              <circle cx={cx} cy={cy} r={(ultimo ? 14 : 9) * Math.max(0, m)} fill={ultimo ? VERDE : "#0b1a14"} stroke={ultimo ? "#fff" : VERDE} strokeWidth={ultimo ? 3 : 3.5} style={{ filter: ultimo ? "drop-shadow(0 0 10px rgba(80,245,64,0.8))" : "none" }} />
+              <text x={cx} y={cy - (ultimo ? 40 : 28) + (1 - m) * 40} textAnchor="middle" style={{ fontFamily: F, fontWeight: ultimo ? 900 : 700, fontSize: ultimo ? 58 : 27, fill: ultimo ? VERDE : "#fff", paintOrder: "stroke", stroke: "rgba(0,0,0,0.55)", strokeWidth: 4, strokeLinejoin: "round", fontVariantNumeric: "tabular-nums" }}>{valorMil}</text>
+              <text x={cx} y={GY0 + 44 + (1 - m) * 30} textAnchor="middle" style={{ fontFamily: F, fontWeight: 300, fontSize: 25, fill: "#fff", paintOrder: "stroke", stroke: "rgba(0,0,0,0.5)", strokeWidth: 3, strokeLinejoin: "round" }}>{p.rot}</text>
+              {p.sub && <text x={cx} y={GY0 + 74 + (1 - m) * 30} textAnchor="middle" style={{ fontFamily: F, fontWeight: 300, fontSize: 19, fill: "rgba(255,255,255,0.8)", paintOrder: "stroke", stroke: "rgba(0,0,0,0.5)", strokeWidth: 3 }}>{p.sub}</text>}
+            </g>
+          );
+        })}
+      </svg>
+      <Sobe em={tk[tk.length - 1] + 0.6} dist={30} style={{ position: "absolute", left: GX0, top: 930 }}>
+        <div style={{ fontFamily: F, fontWeight: 300, fontSize: 20, color: "rgba(255,255,255,0.8)", textShadow: SOMBRA }}>Fonte: {fonte}</div>
+      </Sobe>
+      {nota && (
+        <Sobe em={tk[tk.length - 1] + 0.9} dist={30} style={{ position: "absolute", left: GX0, top: 962 }}>
+          <div style={{ fontFamily: F, fontWeight: 300, fontSize: 20, color: "rgba(255,255,255,0.8)", textShadow: SOMBRA }}>{nota}</div>
+        </Sobe>
+      )}
+    </AbsoluteFill>
+  );
+};
+const CRESC_BRASIL: Pt[] = [
+  { x: 2015, rot: "2015", v: 846 },
+  { x: 2020, rot: "2020", v: 19745 },
+  { x: 2022, rot: "2022", v: 49245 },
+  { x: 2024, rot: "2024", v: 177358 },
+  { x: 2025, rot: "2025", v: 223912 },
+  { x: 2026, rot: "2026", sub: "até outubro", v: 436000, txt: "436" },
+];
+const CRESC_SC: Pt[] = [
+  { x: 2021.95, rot: "dez/2021", v: 355 },
+  { x: 2022.95, rot: "dez/2022", v: 898 },
+  { x: 2023.95, rot: "dez/2023", v: 2725 },
+  { x: 2024.95, rot: "dez/2024", v: 8268 },
+  { x: 2025.95, rot: "dez/2025", v: 15329 },
+  { x: 2026.6, rot: "ago/2026", v: 23787 },
+];
+const CrescimentoVeiculos: React.FC = () => (
+  <AbsoluteFill>
+    <Sequence from={0} durationInFrames={s(8.6)}>
+      <Curva id="br" topo="Brasil" base="Veículos elétricos e híbridos emplacados por ano" pts={CRESC_BRASIL} fonte="ABVE" fim={8.4} />
+    </Sequence>
+    <Sequence from={s(8.8)} durationInFrames={s(9.0)}>
+      <Curva id="sc" topo="Santa Catarina" base="Frota de elétricos e híbridos plug-in" pts={CRESC_SC} fonte="ZION/SENATRAN" nota="Frota eletrificada total, com os demais híbridos: 68.693 (ago/2026)" fim={8.8} />
+    </Sequence>
+  </AbsoluteFill>
+);
+
 export const ANIMACOES: { id: string; comp: React.FC; seg: number; nome: string }[] = [
   { id: "EletropostoAbertura", comp: Abertura, seg: 7.2, nome: "abertura" },
   { id: "EletropostoNumerosRede", comp: NumerosRede, seg: 6.0, nome: "numeros-da-rede" },
@@ -388,6 +496,7 @@ export const ANIMACOES: { id: string; comp: React.FC; seg: number; nome: string 
   { id: "EletropostoFluxoTarifacao", comp: FluxoTarifacao, seg: 7.0, nome: "fluxo-tarifacao" },
   { id: "EletropostoGratuitoTarifa", comp: GratuitoTarifa, seg: 8.0, nome: "gratuito-tarifa" },
   { id: "EletropostoPdNegocio", comp: PdNegocio, seg: 6.0, nome: "pd-negocio-operacao" },
+  { id: "EletropostoCrescimentoVeiculos", comp: CrescimentoVeiculos, seg: 18.0, nome: "crescimento-veiculos" },
   { id: "EletropostoResultados", comp: Resultados, seg: 8.0, nome: "resultados" },
 ];
 export const framesDe = (seg: number) => Math.round(seg * FPS);
