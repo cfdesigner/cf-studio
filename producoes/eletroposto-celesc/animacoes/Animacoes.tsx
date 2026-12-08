@@ -353,30 +353,26 @@ const useMola = (em: number, damping = 9, stiffness = 150, mass = 0.9) => {
 const TiposVeiculosBounce: React.FC = () => {
   const f = useCurrentFrame();
   const dest = useP(3.6, 0.5);
-  const pulso = useMola(3.6, 7, 170);
   const fio = useP(3.9, 0.5);
-  const legenda = useMola(4.1, 10, 160);
+  const legenda = useMola(4.1, 13, 150);
   const sai = interpolate(f, [s(5.4), s(6.0)], [1, 0], clamp);
-  const saiEsc = interpolate(f, [s(5.4), s(6.0)], [1, 0.85], clamp);
+  const saiY = interpolate(f, [s(5.4), s(6.0)], [0, 18], clamp);
   return (
-    <AbsoluteFill style={{ opacity: sai, transform: `scale(${saiEsc})`, transformOrigin: "50% 50%" }}>
+    <AbsoluteFill style={{ opacity: sai, transform: `translateY(${saiY}px)` }}>
       {TIPOS.map((t, i) => {
         const em = 0.3 + i * 0.4;
-        const m = useMola(em); // ícone
-        const l = useMola(em + 0.18, 11, 170); // rótulo, um pouco depois
-        const op = interpolate(f, [s(em), s(em + 0.12)], [0, 1], clamp);
+        const m = useMola(em, 12, 150); // sobe de baixo e assenta com um pequeno bounce
+        const l = useMola(em + 0.15, 13, 150);
+        const op = interpolate(f, [s(em), s(em + 0.2)], [0, 1], clamp);
         const conta = i >= 2;
-        const pulsa = conta ? 1 + 0.14 * (pulso - dest) * 1 : 1; // pulso extra só nos que contam
-        const escala = (0.25 + 0.75 * m) * (conta && f >= s(3.6) ? 1 + 0.12 * Math.sin(Math.min(1, (f - s(3.6)) / s(0.7)) * Math.PI) : 1) * (conta ? 1 : 1);
-        void pulsa;
         const apaga = conta ? 1 : 1 - 0.65 * dest;
         const verde = conta && dest > 0;
         return (
           <div key={t.nome} style={{ position: "absolute", left: COLS[i] - 160, top: 380, width: 320, display: "flex", flexDirection: "column", alignItems: "center", gap: 20, opacity: op * apaga }}>
-            <div style={{ transform: `translateY(${(1 - m) * -70}px) scale(${escala}) rotate(${(1 - m) * (i % 2 ? 10 : -10)}deg)`, filter: verde ? `drop-shadow(0 0 ${14 * dest}px rgba(80,245,64,0.65))` : "none" }}>
+            <div style={{ transform: `translateY(${(1 - m) * 70}px)`, filter: verde ? `drop-shadow(0 0 ${12 * dest}px rgba(80,245,64,0.6))` : "none" }}>
               <Icone nome={t.nome} size={190} cor={verde ? VERDE : "#fff"} />
             </div>
-            <div style={{ transform: `translateY(${(1 - l) * 34}px) scale(${0.7 + 0.3 * l})`, opacity: Math.min(1, l * 1.5) }}>
+            <div style={{ transform: `translateY(${(1 - l) * 46}px)`, opacity: Math.min(1, l * 1.6) }}>
               <Rotulo peso={700} tam={30} cor={verde && dest > 0.5 ? VERDE : "#fff"}>{t.rotulo}</Rotulo>
             </div>
           </div>
@@ -384,7 +380,7 @@ const TiposVeiculosBounce: React.FC = () => {
       })}
       <div style={{ position: "absolute", left: COLS[2] - 160, width: COLS[3] - COLS[2] + 320, top: 690, display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
         <div style={{ height: 2, width: `${fio * 100}%`, background: VERDE, boxShadow: "0 0 8px rgba(80,245,64,0.6)" }} />
-        <div style={{ opacity: Math.min(1, legenda * 1.4), transform: `translateY(${(1 - legenda) * 22}px) scale(${0.8 + 0.2 * legenda})` }}>
+        <div style={{ opacity: Math.min(1, legenda * 1.5), transform: `translateY(${(1 - legenda) * 32}px)` }}>
           <Rotulo peso={300} tam={26}>Frota de elétricos e híbridos plug-in</Rotulo>
         </div>
       </div>
