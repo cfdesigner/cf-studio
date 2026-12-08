@@ -25,12 +25,19 @@ const useSai = (de: number, ate: number) => {
   const f = useCurrentFrame();
   return interpolate(f, [s(de), s(ate)], [1, 0], clamp);
 };
+/** Entrada de baixo para cima com mola (bounce curto): devolve deslocamento e opacidade. */
+const useEntra = (em: number, dist = 60, damping = 12) => {
+  const f = useCurrentFrame();
+  const m = spring({ frame: f - s(em), fps: FPS, config: { damping, stiffness: 150, mass: 0.9 } });
+  const op = interpolate(f, [s(em), s(em + 0.2)], [0, 1], clamp);
+  return { y: (1 - m) * dist, op };
+};
 const fmt = (n: number) => Math.round(n).toLocaleString("pt-BR");
 
 /** Entra de baixo com fade. */
-const Sobe: React.FC<{ em: number; dur?: number; dist?: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ em, dur = 0.5, dist = 26, children, style }) => {
-  const p = useP(em, dur);
-  return <div style={{ ...style, opacity: p, transform: `translateY(${(1 - p) * dist}px)` }}>{children}</div>;
+const Sobe: React.FC<{ em: number; dur?: number; dist?: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ em, dist = 26, children, style }) => {
+  const e = useEntra(em, Math.max(dist, 44));
+  return <div style={{ ...style, opacity: e.op, transform: `translateY(${e.y}px)` }}>{children}</div>;
 };
 
 const Rotulo: React.FC<{ children: React.ReactNode; peso?: number; tam?: number; cor?: string; caixaAlta?: boolean; espaco?: string }> = ({ children, peso = 700, tam = 28, cor = "#fff", caixaAlta = false, espaco = "0.02em" }) => (
@@ -40,7 +47,7 @@ const Rotulo: React.FC<{ children: React.ReactNode; peso?: number; tam?: number;
 const COLS = [360, 760, 1160, 1560]; // quatro colunas centradas
 
 // ---------------------------------------------------------------------------------------------
-// 1) Tipos de veículo: os quatro ícones e, no fim, os que entram na frota contada em SC
+// 1) Tipos de veículo: os quatro ícones e, no fim, os que entram na frota contada em SC (definição dos tipos; a animação está mais abaixo)
 // ---------------------------------------------------------------------------------------------
 const TIPOS: { nome: NomeIcone; rotulo: string }[] = [
   { nome: "combustao", rotulo: "Combustão interna" },
@@ -48,34 +55,6 @@ const TIPOS: { nome: NomeIcone; rotulo: string }[] = [
   { nome: "plugin", rotulo: "Plug-in híbrido" },
   { nome: "eletrico", rotulo: "Elétrico puro" },
 ];
-const TiposVeiculos: React.FC = () => {
-  const dest = useP(3.6, 0.6);
-  const sai = useSai(5.4, 6.0);
-  const fio = useP(3.8, 0.6);
-  return (
-    <AbsoluteFill style={{ opacity: sai }}>
-      {TIPOS.map((t, i) => {
-        const p = useP(0.3 + i * 0.45, 0.55);
-        const conta = i >= 2;
-        const op = conta ? 1 : 1 - 0.65 * dest;
-        return (
-          <div key={t.nome} style={{ position: "absolute", left: COLS[i] - 160, top: 380, width: 320, opacity: p * op, transform: `translateY(${(1 - p) * 24}px)`, display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
-            <div style={{ filter: conta && dest > 0 ? `drop-shadow(0 0 ${12 * dest}px rgba(80,245,64,0.6))` : "none" }}>
-              <Icone nome={t.nome} size={190} cor={conta && dest > 0 ? VERDE : "#fff"} />
-            </div>
-            <Rotulo peso={700} tam={30} cor={conta && dest > 0.5 ? VERDE : "#fff"}>{t.rotulo}</Rotulo>
-          </div>
-        );
-      })}
-      {/* chave sob os dois que entram na frota de SC */}
-      <div style={{ position: "absolute", left: COLS[2] - 160, width: COLS[3] - COLS[2] + 320, top: 690, display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
-        <div style={{ height: 2, width: `${fio * 100}%`, background: VERDE, boxShadow: "0 0 8px rgba(80,245,64,0.6)" }} />
-        <div style={{ opacity: dest }}><Rotulo peso={300} tam={26}>Frota de elétricos e híbridos plug-in</Rotulo></div>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
 // ---------------------------------------------------------------------------------------------
 // 2) Pilares: conectividade, flexibilidade, localização e confiabilidade
 // ---------------------------------------------------------------------------------------------
@@ -89,12 +68,12 @@ const Pilares: React.FC = () => {
   const sai = useSai(6.2, 6.8);
   const linha = useP(0.2, 3.2, Easing.inOut(Easing.cubic));
   return (
-    <AbsoluteFill style={{ opacity: sai }}>
+    <AbsoluteFill style={{ opacity: sai, transform: `translateY(${(1 - sai) * 18}px)` }}>
       <div style={{ position: "absolute", left: COLS[0] - 160, top: 650, width: COLS[3] - COLS[0] + 320, height: 2, background: "rgba(255,255,255,0.35)", transformOrigin: "left", transform: `scaleX(${linha})` }} />
       {PILARES.map((t, i) => {
-        const p = useP(0.6 + i * 0.9, 0.6);
+        const e = useEntra(0.6 + i * 0.9, 70);
         return (
-          <div key={t.nome} style={{ position: "absolute", left: COLS[i] - 160, top: 380, width: 320, opacity: p, transform: `translateY(${(1 - p) * 30}px)`, display: "flex", flexDirection: "column", alignItems: "center", gap: 26 }}>
+          <div key={t.nome} style={{ position: "absolute", left: COLS[i] - 160, top: 380, width: 320, opacity: e.op, transform: `translateY(${e.y}px)`, display: "flex", flexDirection: "column", alignItems: "center", gap: 26 }}>
             <Icone nome={t.nome} size={170} acento={VERDE} />
             <Rotulo peso={800} tam={26} caixaAlta espaco="0.14em">{t.rotulo}</Rotulo>
           </div>
@@ -129,7 +108,7 @@ const FluxoTarifacao: React.FC = () => {
   const f = useCurrentFrame();
   const sai = useSai(6.2, 6.8);
   return (
-    <AbsoluteFill style={{ opacity: sai }}>
+    <AbsoluteFill style={{ opacity: sai, transform: `translateY(${(1 - sai) * 18}px)` }}>
       <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
         {FLUXO.slice(0, 3).map((_, i) => {
           const ini = 0.9 + i * 1.3;
@@ -146,10 +125,10 @@ const FluxoTarifacao: React.FC = () => {
         })}
       </svg>
       {FLUXO.map((nome, i) => {
-        const aparece = useP(0.3 + (i === 0 ? 0 : 0.9 + (i - 1) * 1.3 + 0.8), 0.5);
+        const e = useEntra(0.3 + (i === 0 ? 0 : 0.9 + (i - 1) * 1.3 + 0.8), 60);
         const acende = useP(i === 0 ? 0.4 : 0.9 + (i - 1) * 1.3 + 1.0, 0.4);
         return (
-          <div key={nome} style={{ position: "absolute", left: COLS[i] - 150, top: 520 - 74, width: 300, display: "flex", flexDirection: "column", alignItems: "center", gap: 30, opacity: aparece, transform: `scale(${0.85 + 0.15 * aparece})` }}>
+          <div key={nome} style={{ position: "absolute", left: COLS[i] - 150, top: 520 - 74, width: 300, display: "flex", flexDirection: "column", alignItems: "center", gap: 30, opacity: e.op, transform: `translateY(${e.y}px)` }}>
             <div style={{ width: 148, height: 148, borderRadius: 74, border: `2.5px solid ${acende > 0.5 ? VERDE : "rgba(255,255,255,0.6)"}`, background: `rgba(80,245,64,${0.12 * acende})`, boxShadow: `0 0 ${24 * acende}px rgba(80,245,64,${0.45 * acende})`, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <Glifo tipo={i} cor={acende > 0.5 ? VERDE : "#fff"} />
             </div>
@@ -170,12 +149,13 @@ const GratuitoTarifa: React.FC = () => {
   const eixo = useP(0.2, 0.8);
   const gratis = useP(0.9, 3.0, Easing.inOut(Easing.cubic));
   const marco = useP(4.1, 0.5);
+  const eMarco = useEntra(4.1, 50);
   const tarifa = useP(4.6, 1.0, Easing.inOut(Easing.cubic));
   const sai = useSai(7.2, 7.8);
   const xMarco = xAno(2024.67);
   const Y = 560;
   return (
-    <AbsoluteFill style={{ opacity: sai }}>
+    <AbsoluteFill style={{ opacity: sai, transform: `translateY(${(1 - sai) * 18}px)` }}>
       <div style={{ position: "absolute", left: X0, top: Y + 8, width: (X1 - X0) * eixo, height: 2, background: "rgba(255,255,255,0.35)" }} />
       {[2015, 2020, 2024, 2026].map((a) => (
         <div key={a} style={{ position: "absolute", left: xAno(a === 2024 ? 2024.0 : a) - 50, top: Y + 30, width: 100, opacity: eixo }}>
@@ -192,7 +172,7 @@ const GratuitoTarifa: React.FC = () => {
       </Sobe>
       {/* marco */}
       <div style={{ position: "absolute", left: xMarco - 1, top: Y - 150, width: 2, height: 190 * marco, background: VERDE, boxShadow: "0 0 8px rgba(80,245,64,0.7)" }} />
-      <div style={{ position: "absolute", left: xMarco - 200, top: Y - 215, width: 400, opacity: marco, transform: `translateY(${(1 - marco) * 14}px)` }}>
+      <div style={{ position: "absolute", left: xMarco - 200, top: Y - 215, width: 400, opacity: eMarco.op, transform: `translateY(${eMarco.y}px)` }}>
         <div style={{ whiteSpace: "nowrap" }}><Rotulo peso={800} tam={30} cor={VERDE}>setembro de 2024</Rotulo></div>
         <div style={{ height: 6 }} />
         <Rotulo peso={300} tam={24}>início da cobrança</Rotulo>
@@ -213,14 +193,14 @@ const PdNegocio: React.FC = () => {
   const sai = useSai(5.2, 5.8);
   const itens = ["P&D", "Modelo de negócio", "Operação"];
   return (
-    <AbsoluteFill style={{ opacity: sai, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 40 }}>
+    <AbsoluteFill style={{ opacity: sai, transform: `translateY(${(1 - sai) * 18}px)`, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 40 }}>
       {itens.map((t, i) => {
-        const p = useP(0.3 + i * 1.3, 0.6);
+        const e = useEntra(0.3 + i * 1.3, 60);
         const ativo = useP(0.3 + i * 1.3 + 0.2, 0.5);
         const seta = useP(0.3 + i * 1.3 + 0.9, 0.5);
         return (
           <React.Fragment key={t}>
-            <div style={{ opacity: p, transform: `translateY(${(1 - p) * 26}px)`, fontFamily: F, fontSize: 70, fontWeight: i === 2 ? 900 : 300, color: i === 2 && ativo > 0.5 ? VERDE : "#fff", textShadow: SOMBRA, letterSpacing: "0.01em", whiteSpace: "nowrap" }}>{t}</div>
+            <div style={{ opacity: e.op, transform: `translateY(${e.y}px)`, fontFamily: F, fontSize: 70, fontWeight: i === 2 ? 900 : 300, color: i === 2 && ativo > 0.5 ? VERDE : "#fff", textShadow: SOMBRA, letterSpacing: "0.01em", whiteSpace: "nowrap" }}>{t}</div>
             {i < 2 && (
               <svg width={150} height={40} viewBox="0 0 150 40" style={{ overflow: "visible" }}>
                 <line x1={0} y1={20} x2={140 * seta} y2={20} stroke={VERDE} strokeWidth={3.5} strokeLinecap="round" style={{ filter: "drop-shadow(0 0 6px rgba(80,245,64,0.7))" }} />
@@ -246,11 +226,11 @@ const NumerosRede: React.FC = () => {
   const col = [{ v: 39, r: "estações", pre: "" }, { v: 30, r: "municípios", pre: "" }, { v: 1500, r: "km de território conectado", pre: "mais de" }];
   const xs = [380, 960, 1540];
   return (
-    <AbsoluteFill style={{ opacity: sai }}>
+    <AbsoluteFill style={{ opacity: sai, transform: `translateY(${(1 - sai) * 18}px)` }}>
       {col.map((c, i) => {
-        const p = useP(0.3 + i * 0.5, 0.5);
+        const e = useEntra(0.3 + i * 0.5, 70);
         return (
-          <div key={c.r} style={{ position: "absolute", left: xs[i] - 260, top: 380, width: 520, display: "flex", flexDirection: "column", alignItems: "center", opacity: p, transform: `translateY(${(1 - p) * 26}px)` }}>
+          <div key={c.r} style={{ position: "absolute", left: xs[i] - 260, top: 380, width: 520, display: "flex", flexDirection: "column", alignItems: "center", opacity: e.op, transform: `translateY(${e.y}px)` }}>
             <div style={{ height: 34 }}>{c.pre && <Rotulo peso={300} tam={28} caixaAlta espaco="0.08em">{c.pre}</Rotulo>}</div>
             <div style={{ fontFamily: F, fontWeight: 900, fontSize: 190, lineHeight: 0.95, color: VERDE, textShadow: `${SOMBRA}, 0 0 28px rgba(80,245,64,0.35)`, fontVariantNumeric: "tabular-nums" }}>
               <Contador alvo={c.v} em={0.5 + i * 0.5} />
@@ -282,12 +262,13 @@ const Resultados: React.FC<{ recargas?: ValorXX; mwh?: ValorXX; usuarios?: Valor
   const xs = [380, 960, 1540];
   const linha = useP(3.4, 0.6);
   const seta = useP(4.0, 0.6);
+  const eRec = useEntra(3.4, 50);
   return (
-    <AbsoluteFill style={{ opacity: sai }}>
+    <AbsoluteFill style={{ opacity: sai, transform: `translateY(${(1 - sai) * 18}px)` }}>
       {itens.map((c, i) => {
-        const p = useP(0.3 + i * 0.6, 0.5);
+        const e = useEntra(0.3 + i * 0.6, 70);
         return (
-          <div key={c.r} style={{ position: "absolute", left: xs[i] - 260, top: 300, width: 520, display: "flex", flexDirection: "column", alignItems: "center", opacity: p, transform: `translateY(${(1 - p) * 26}px)` }}>
+          <div key={c.r} style={{ position: "absolute", left: xs[i] - 260, top: 300, width: 520, display: "flex", flexDirection: "column", alignItems: "center", opacity: e.op, transform: `translateY(${e.y}px)` }}>
             <div style={{ fontFamily: F, fontWeight: 900, fontSize: 150, lineHeight: 0.95, color: VERDE, textShadow: `${SOMBRA}, 0 0 28px rgba(80,245,64,0.35)`, fontVariantNumeric: "tabular-nums" }}>
               <ValorGrande v={c.v} em={0.6 + i * 0.6} />
             </div>
@@ -297,7 +278,7 @@ const Resultados: React.FC<{ recargas?: ValorXX; mwh?: ValorXX; usuarios?: Valor
         );
       })}
       <div style={{ position: "absolute", left: 460, top: 640, width: 1000, height: 2, background: "rgba(255,255,255,0.35)", transformOrigin: "center", transform: `scaleX(${linha})` }} />
-      <div style={{ position: "absolute", left: 300, top: 690, width: 1320, display: "flex", alignItems: "center", justifyContent: "center", gap: 44, opacity: linha }}>
+      <div style={{ position: "absolute", left: 300, top: 690, width: 1320, display: "flex", alignItems: "center", justifyContent: "center", gap: 44, opacity: Math.min(linha, eRec.op), transform: `translateY(${eRec.y}px)` }}>
         <div style={{ fontFamily: F, fontWeight: 900, fontSize: 84, color: VERDE, textShadow: SOMBRA, whiteSpace: "nowrap" }}>
           <ValorGrande v={receita} em={3.6} prefixo="R$ " />
         </div>
@@ -321,12 +302,12 @@ const Resultados: React.FC<{ recargas?: ValorXX; mwh?: ValorXX; usuarios?: Valor
 const Abertura: React.FC = () => {
   const sai = useSai(6.4, 7.0);
   return (
-    <AbsoluteFill style={{ opacity: sai }}>
+    <AbsoluteFill style={{ opacity: sai, transform: `translateY(${(1 - sai) * 18}px)` }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 360, display: "flex", flexDirection: "column", alignItems: "center" }}>
         <Sobe em={0.4} dist={14}>
           <div style={{ fontFamily: F, fontWeight: 300, fontSize: 76, color: "#fff", textShadow: SOMBRA, lineHeight: 1.05 }}>O que começou como pesquisa</div>
         </Sobe>
-        <div style={{ overflow: "hidden", paddingTop: 4 }}>
+        <div style={{ overflow: "hidden", paddingTop: 14 }}>
           <Sobe em={1.1} dist={90} dur={0.7}>
             <div style={{ fontFamily: F, fontWeight: 900, fontSize: 150, color: VERDE, textShadow: `${SOMBRA}, 0 0 30px rgba(80,245,64,0.35)`, lineHeight: 0.95 }}>virou caminho</div>
           </Sobe>
@@ -390,9 +371,8 @@ const TiposVeiculosBounce: React.FC = () => {
 
 export const ANIMACOES: { id: string; comp: React.FC; seg: number; nome: string }[] = [
   { id: "EletropostoAbertura", comp: Abertura, seg: 7.2, nome: "abertura" },
-  { id: "EletropostoTiposVeiculos", comp: TiposVeiculos, seg: 6.2, nome: "tipos-de-veiculo" },
   { id: "EletropostoNumerosRede", comp: NumerosRede, seg: 6.0, nome: "numeros-da-rede" },
-  { id: "EletropostoTiposVeiculosBounce", comp: TiposVeiculosBounce, seg: 6.2, nome: "tipos-de-veiculo-bounce" },
+  { id: "EletropostoTiposVeiculos", comp: TiposVeiculosBounce, seg: 6.2, nome: "tipos-de-veiculo" },
   { id: "EletropostoPilares", comp: Pilares, seg: 7.0, nome: "pilares" },
   { id: "EletropostoFluxoTarifacao", comp: FluxoTarifacao, seg: 7.0, nome: "fluxo-tarifacao" },
   { id: "EletropostoGratuitoTarifa", comp: GratuitoTarifa, seg: 8.0, nome: "gratuito-tarifa" },
