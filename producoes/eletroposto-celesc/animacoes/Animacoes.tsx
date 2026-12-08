@@ -301,9 +301,10 @@ const Resultados: React.FC<{ recargas?: ValorXX; mwh?: ValorXX; usuarios?: Valor
 // ---------------------------------------------------------------------------------------------
 const Abertura: React.FC = () => {
   const sai = useSai(6.4, 7.0);
+  const saiTitulo = useSai(3.5, 4.0); // o título some quando o 2015 entra
   return (
     <AbsoluteFill style={{ opacity: sai, transform: `translateY(${(1 - sai) * 18}px)` }}>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 360, display: "flex", flexDirection: "column", alignItems: "center" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 360, display: "flex", flexDirection: "column", alignItems: "center", opacity: saiTitulo, transform: `translateY(${(1 - saiTitulo) * 18}px)` }}>
         <Sobe em={0.4} dist={14}>
           <div style={{ fontFamily: F, fontWeight: 300, fontSize: 76, color: "#fff", textShadow: SOMBRA, lineHeight: 1.05 }}>O que começou como pesquisa</div>
         </Sobe>
