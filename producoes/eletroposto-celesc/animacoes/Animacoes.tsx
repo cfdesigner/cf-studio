@@ -2,7 +2,7 @@
 // Linguagem verde da série + Nunito Sans. Cada animação é um bloco do roteiro (texto exatamente como no roteiro).
 // Para colocar por cima do take: reduzir/posicionar na edição numa área livre (nunca na frente do rosto).
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame } from "remotion";
 import "../grafico-frota/fontesLocais";
 import { fontFamilies } from "../../../design-systems/certi/tokens";
 import { Icone, NomeIcone, raio } from "./Icones";
@@ -341,10 +341,62 @@ const Abertura: React.FC = () => {
   );
 };
 
+
+// ---------------------------------------------------------------------------------------------
+// Versão com mais motion: entradas em mola (bounce), pulso no destaque
+// ---------------------------------------------------------------------------------------------
+/** Mola 0→1 (passa de 1 e assenta) começando em `em` (s). */
+const useMola = (em: number, damping = 9, stiffness = 150, mass = 0.9) => {
+  const f = useCurrentFrame();
+  return spring({ frame: f - s(em), fps: FPS, config: { damping, stiffness, mass } });
+};
+const TiposVeiculosBounce: React.FC = () => {
+  const f = useCurrentFrame();
+  const dest = useP(3.6, 0.5);
+  const pulso = useMola(3.6, 7, 170);
+  const fio = useP(3.9, 0.5);
+  const legenda = useMola(4.1, 10, 160);
+  const sai = interpolate(f, [s(5.4), s(6.0)], [1, 0], clamp);
+  const saiEsc = interpolate(f, [s(5.4), s(6.0)], [1, 0.85], clamp);
+  return (
+    <AbsoluteFill style={{ opacity: sai, transform: `scale(${saiEsc})`, transformOrigin: "50% 50%" }}>
+      {TIPOS.map((t, i) => {
+        const em = 0.3 + i * 0.4;
+        const m = useMola(em); // ícone
+        const l = useMola(em + 0.18, 11, 170); // rótulo, um pouco depois
+        const op = interpolate(f, [s(em), s(em + 0.12)], [0, 1], clamp);
+        const conta = i >= 2;
+        const pulsa = conta ? 1 + 0.14 * (pulso - dest) * 1 : 1; // pulso extra só nos que contam
+        const escala = (0.25 + 0.75 * m) * (conta && f >= s(3.6) ? 1 + 0.12 * Math.sin(Math.min(1, (f - s(3.6)) / s(0.7)) * Math.PI) : 1) * (conta ? 1 : 1);
+        void pulsa;
+        const apaga = conta ? 1 : 1 - 0.65 * dest;
+        const verde = conta && dest > 0;
+        return (
+          <div key={t.nome} style={{ position: "absolute", left: COLS[i] - 160, top: 380, width: 320, display: "flex", flexDirection: "column", alignItems: "center", gap: 20, opacity: op * apaga }}>
+            <div style={{ transform: `translateY(${(1 - m) * -70}px) scale(${escala}) rotate(${(1 - m) * (i % 2 ? 10 : -10)}deg)`, filter: verde ? `drop-shadow(0 0 ${14 * dest}px rgba(80,245,64,0.65))` : "none" }}>
+              <Icone nome={t.nome} size={190} cor={verde ? VERDE : "#fff"} />
+            </div>
+            <div style={{ transform: `translateY(${(1 - l) * 34}px) scale(${0.7 + 0.3 * l})`, opacity: Math.min(1, l * 1.5) }}>
+              <Rotulo peso={700} tam={30} cor={verde && dest > 0.5 ? VERDE : "#fff"}>{t.rotulo}</Rotulo>
+            </div>
+          </div>
+        );
+      })}
+      <div style={{ position: "absolute", left: COLS[2] - 160, width: COLS[3] - COLS[2] + 320, top: 690, display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
+        <div style={{ height: 2, width: `${fio * 100}%`, background: VERDE, boxShadow: "0 0 8px rgba(80,245,64,0.6)" }} />
+        <div style={{ opacity: Math.min(1, legenda * 1.4), transform: `translateY(${(1 - legenda) * 22}px) scale(${0.8 + 0.2 * legenda})` }}>
+          <Rotulo peso={300} tam={26}>Frota de elétricos e híbridos plug-in</Rotulo>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const ANIMACOES: { id: string; comp: React.FC; seg: number; nome: string }[] = [
   { id: "EletropostoAbertura", comp: Abertura, seg: 7.2, nome: "abertura" },
   { id: "EletropostoTiposVeiculos", comp: TiposVeiculos, seg: 6.2, nome: "tipos-de-veiculo" },
   { id: "EletropostoNumerosRede", comp: NumerosRede, seg: 6.0, nome: "numeros-da-rede" },
+  { id: "EletropostoTiposVeiculosBounce", comp: TiposVeiculosBounce, seg: 6.2, nome: "tipos-de-veiculo-bounce" },
   { id: "EletropostoPilares", comp: Pilares, seg: 7.0, nome: "pilares" },
   { id: "EletropostoFluxoTarifacao", comp: FluxoTarifacao, seg: 7.0, nome: "fluxo-tarifacao" },
   { id: "EletropostoGratuitoTarifa", comp: GratuitoTarifa, seg: 8.0, nome: "gratuito-tarifa" },
