@@ -3,7 +3,7 @@
 // "Em 2015, o Brasil emplacou menos de mil veículos elétricos e híbridos. Em 2026, foram mais de 430 mil
 //  só até outubro. Em Santa Catarina, os cerca de 200 elétricos do início do projeto viraram uma frota de
 //  mais de 23 mil, somando os híbridos plug-in."
-// Canto inferior direito livre para a janela de Libras (x > 1440, y > 540).
+// Linguagem verde da série (etapas 1 e 2) com Nunito Sans: decisão do dono em 08/12/2026. Sem janela de Libras nesta etapa.
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import "./fontesLocais"; // Nunito Sans do CERTI, de arquivos locais
@@ -35,6 +35,9 @@ export const T = {
 };
 export const GRAFICO_FROTA_FRAMES = s(T.fim);
 
+/** Verde dos números e destaques da série, medido nos vídeos das etapas 1 e 2. */
+const VERDE = "#50f540";
+
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const saida = Easing.bezier(0, 0, 0.58, 1); // ease-out do CERTI (preenchimento medido no site)
 const fmt = (n: number) => Math.round(n).toLocaleString("pt-BR");
@@ -50,7 +53,7 @@ const Sobe: React.FC<{ em: number; children: React.ReactNode; style?: React.CSSP
 const Titulo: React.FC<{ topo: string; base: string; emTopo: number; emBase: number }> = ({ topo, base, emTopo, emBase }) => (
   <div style={{ position: "absolute", left: 200, top: 150 }}>
     <Sobe em={emTopo} dist={14}>
-      <div style={{ fontFamily: fontFamilies.sans, fontWeight: 800, fontSize: 26, letterSpacing: "0.16em", color: colors.sky, textTransform: "uppercase" }}>{topo}</div>
+      <div style={{ fontFamily: fontFamilies.sans, fontWeight: 800, fontSize: 26, letterSpacing: "0.16em", color: VERDE, textTransform: "uppercase" }}>{topo}</div>
     </Sobe>
     <div style={{ overflow: "hidden", paddingTop: 2 }}>
       <Sobe em={emBase} dist={60}>
@@ -68,7 +71,7 @@ const Vezes: React.FC<{ em: number; valor: string; left: number; top: number }> 
     <div style={{ position: "absolute", left, top, fontFamily: fontFamilies.sans, color: colors.white }}>
       <Sobe em={em} dist={20}>
         <div style={{ fontWeight: 300, fontSize: 28, letterSpacing: "0.04em", textTransform: "uppercase", lineHeight: 0.9 }}>mais de</div>
-        <div style={{ fontWeight: 900, fontSize: 96, lineHeight: 0.84 }}>{valor}</div>
+        <div style={{ fontWeight: 900, fontSize: 96, lineHeight: 0.84, color: VERDE }}>{valor}</div>
         <div style={{ fontWeight: 700, fontSize: 26, letterSpacing: "0.06em", textTransform: "uppercase", lineHeight: 0.9, marginTop: 4 }}>vezes</div>
       </Sobe>
       <div style={{ height: 2, width: 140 * fio, background: colors.white, marginTop: 14 }} />
@@ -107,21 +110,21 @@ const Brasil: React.FC = () => {
       </Sobe>
       <div style={{ position: "absolute", left: BARRA_X, top: 440, width: BARRA_MAX, height: BARRA_H, background: "rgba(255,255,255,0.06)", borderRadius: 4, opacity: trilho1 }} />
       <div style={{ position: "absolute", left: BARRA_X, top: 440, width: w2015, height: BARRA_H, background: colors.white, borderRadius: 2 }} />
-      <div style={{ position: "absolute", left: BARRA_X - 14, top: 440 - 14, width: 32, height: BARRA_H + 28, borderRadius: 16, border: `2px solid ${colors.sky}`, opacity: marca * (0.35 + 0.65 * pulso) }} />
+      <div style={{ position: "absolute", left: BARRA_X - 14, top: 440 - 14, width: 32, height: BARRA_H + 28, borderRadius: 16, border: `2px solid ${VERDE}`, opacity: marca * (0.35 + 0.65 * pulso) }} />
 
       {/* 2026 */}
       <Sobe em={T.linha2026} style={{ position: "absolute", left: BARRA_X, top: 528, display: "flex", alignItems: "flex-start", gap: 24 }}>
         <div style={{ ...ano, lineHeight: 1, marginTop: 14 }}>2026</div>
         <div style={{ fontFamily: fontFamilies.sans, color: colors.white, fontVariantNumeric: "tabular-nums" }}>
-          <div style={{ fontWeight: 900, fontSize: 60, lineHeight: 0.86 }}>
-            <span style={{ color: colors.sky }}>+</span>
+          <div style={{ fontWeight: 900, fontSize: 60, lineHeight: 0.86, color: VERDE }}>
+            <span>+</span>
             {fmt(v2026)}
           </div>
           <div style={{ fontWeight: 300, fontSize: 24, letterSpacing: "0.04em", textTransform: "uppercase", lineHeight: 0.9, marginTop: 4 }}>até outubro</div>
         </div>
       </Sobe>
       <div style={{ position: "absolute", left: BARRA_X, top: 640, width: BARRA_MAX, height: BARRA_H, background: "rgba(255,255,255,0.06)", borderRadius: 4, opacity: trilho2 }} />
-      <div style={{ position: "absolute", left: BARRA_X, top: 640, width: BARRA_MAX * p2026, height: BARRA_H, background: colors.sky, borderRadius: 4 }} />
+      <div style={{ position: "absolute", left: BARRA_X, top: 640, width: BARRA_MAX * p2026, height: BARRA_H, background: VERDE, borderRadius: 4 }} />
 
       <Vezes em={T.vezes1} valor="430" left={1400} top={180} />
     </AbsoluteFill>
@@ -165,7 +168,7 @@ const SantaCatarina: React.FC = () => {
             width: PONTO,
             height: PONTO,
             borderRadius: PONTO / 2,
-            background: aceso > 0 ? colors.sky : "rgba(255,255,255,0.12)",
+            background: aceso > 0 ? VERDE : "rgba(255,255,255,0.12)",
             opacity: aceso > 0 ? 0.35 + 0.65 * aceso : grade,
             transform: `scale(${aceso > 0 ? 0.7 + 0.3 * aceso : grade})`,
           }}
@@ -178,14 +181,14 @@ const SantaCatarina: React.FC = () => {
       <Titulo topo="Santa Catarina" base="elétricos e híbridos plug-in" emTopo={T.t2Topo} emBase={T.t2Base} />
       {pontos}
       <Sobe em={T.pontos + 0.3} style={{ position: "absolute", left: GX, top: GY + ROWS * PASSO + 18, fontFamily: fontFamilies.sans, fontSize: 22, fontWeight: 600, color: "rgba(255,255,255,0.7)", letterSpacing: "0.04em", display: "flex", alignItems: "center", gap: 12 }}>
-        <span style={{ width: 16, height: 16, borderRadius: 8, background: colors.sky, display: "inline-block" }} /> cada ponto = 100 veículos
+        <span style={{ width: 16, height: 16, borderRadius: 8, background: VERDE, display: "inline-block" }} /> cada ponto = 100 veículos
       </Sobe>
 
       <Sobe em={T.inicio} style={{ position: "absolute", left: 1150, top: 360, fontFamily: fontFamilies.sans, color: colors.white, fontVariantNumeric: "tabular-nums" }}>
         <div style={{ fontWeight: 800, fontSize: 30, letterSpacing: "0.06em", lineHeight: 1, marginBottom: 14, opacity: apoio }}>{ano}</div>
         <div style={{ fontWeight: 300, fontSize: 26, letterSpacing: "0.04em", textTransform: "uppercase", lineHeight: 0.9, opacity: apoio }}>{fim ? "\u00a0" : "cerca de"}</div>
-        <div style={{ fontWeight: 900, fontSize: 96, lineHeight: 0.84 }}>
-          {fim ? <span style={{ color: colors.sky }}>+</span> : null}
+        <div style={{ fontWeight: 900, fontSize: 96, lineHeight: 0.84, color: fim ? VERDE : colors.white }}>
+          {fim ? <span>+</span> : null}
           {fmt(valor)}
         </div>
         <div style={{ fontWeight: 700, fontSize: 24, letterSpacing: "0.06em", textTransform: "uppercase", lineHeight: 0.9, marginTop: 4, opacity: apoio }}>{fim ? "frota atual" : "início do projeto"}</div>

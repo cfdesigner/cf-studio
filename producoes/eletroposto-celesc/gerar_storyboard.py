@@ -10,6 +10,8 @@ LOGO_CERTI = base64.b64encode(
 ).decode()
 
 W, H = 320, 180  # 16:9
+VERDE = "#50f540"  # verde dos textos da série (medido nos vídeos das etapas 1 e 2)
+VERDE_MAPA = "#38a040"
 
 # ---------------------------------------------------------------- primitivas
 def sky(kind="day"):
@@ -227,12 +229,12 @@ def sc_map(final=False):
     poly = " ".join(f"{x},{y}" for x, y in pts)
     dots = [(238, 60), (244, 80), (246, 98), (236, 118), (222, 134), (210, 104), (180, 96), (150, 90), (120, 88), (90, 84), (60, 86)]
     n = len(dots) if final else 4
-    out = f'<rect width="{W}" height="{H}" fill="#024a77"/><polygon points="{poly}" fill="#00578d" stroke="#00adee" stroke-width="1"/>'
-    out += '<ellipse cx="266" cy="92" rx="3" ry="9" fill="#00578d" stroke="#00adee" stroke-width=".8"/>'
-    out += '<path d="M238 60 L244 80 L246 98 L236 118 L222 134" stroke="#8bc53f" stroke-width="1.6" fill="none"/>'
-    out += '<path d="M246 98 L210 104 L180 96 L150 90 L120 88 L90 84 L60 86" stroke="#8bc53f" stroke-width="1.6" fill="none" stroke-dasharray="3 2"/>'
+    out = f'<rect width="{W}" height="{H}" fill="#0d2a1a"/><polygon points="{poly}" fill="{VERDE_MAPA}" stroke="{VERDE}" stroke-width="1"/>'
+    out += '<ellipse cx="266" cy="92" rx="3" ry="9" fill="#38a040" stroke="#50f540" stroke-width=".8"/>'
+    out += '<path d="M238 60 L244 80 L246 98 L236 118 L222 134" stroke="#d8ffd0" stroke-width="1.6" fill="none"/>'
+    out += '<path d="M246 98 L210 104 L180 96 L150 90 L120 88 L90 84 L60 86" stroke="#d8ffd0" stroke-width="1.6" fill="none" stroke-dasharray="3 2"/>'
     for x, y in dots[:n]:
-        out += f'<circle cx="{x}" cy="{y}" r="2.6" fill="#fff"/><circle cx="{x}" cy="{y}" r="5" fill="none" stroke="#00adee" stroke-width=".6"/>'
+        out += f'<circle cx="{x}" cy="{y}" r="2.6" fill="#fff"/><circle cx="{x}" cy="{y}" r="5" fill="none" stroke="#50f540" stroke-width=".6"/>'
     return out
 
 def sc_flow():
@@ -325,29 +327,29 @@ def sc_lab():
 
 # ---------------------------------------------------------------- sobreposições (estilo CERTI)
 def ov_number(pre, num, label, x=26, y=70):
-    return (f'<g font-family="Nunito Sans, Nunito, sans-serif" fill="#fff" style="filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))">'
+    return (f'<g font-family="Nunito Sans, Nunito, sans-serif" fill="{VERDE}" style="filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))">'
             f'<text x="{x}" y="{y-26}" font-size="7" font-weight="300" letter-spacing="1.5">{pre}</text>'
             f'<text x="{x}" y="{y}" font-size="30" font-weight="900">{num}</text>'
             f'<text x="{x}" y="{y+12}" font-size="7.5" font-weight="800" letter-spacing="1.2">{label}</text>'
-            f'<line x1="{x}" y1="{y+17}" x2="{x+40}" y2="{y+17}" stroke="#fff" stroke-width=".6"/></g>')
+            f'<line x1="{x}" y1="{y+17}" x2="{x+40}" y2="{y+17}" stroke="{VERDE}" stroke-width=".6"/></g>')
 
 def ov_phrase(light, heavy, x=26, y=74, size=22):
-    return (f'<g font-family="Nunito Sans, Nunito, sans-serif" fill="#fff" style="filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))">'
+    return (f'<g font-family="Nunito Sans, Nunito, sans-serif" fill="{VERDE}" style="filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))">'
             f'<text x="{x}" y="{y-size+2}" font-size="8" font-weight="300" letter-spacing="1.4">{light}</text>'
             f'<text x="{x}" y="{y}" font-size="{size}" font-weight="900">{heavy}</text>'
-            f'<line x1="{x}" y1="{y+6}" x2="{x+50}" y2="{y+6}" stroke="#fff" stroke-width=".6"/></g>')
+            f'<line x1="{x}" y1="{y+6}" x2="{x+50}" y2="{y+6}" stroke="{VERDE}" stroke-width=".6"/></g>')
 
-def ov_small(t, x=26, y=40, c="#fff", anchor="start"):
+def ov_small(t, x=26, y=40, c=VERDE, anchor="start"):
     return f'<text x="{x}" y="{y}" font-family="Nunito Sans, Nunito, sans-serif" font-size="8" font-weight="800" letter-spacing="1.3" fill="{c}" text-anchor="{anchor}" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))">{t}</text>'
 
-def ov_lines(lines, x=26, y=50, size=9, c="#fff", w="800"):
+def ov_lines(lines, x=26, y=50, size=9, c=VERDE, w="800"):
     return "".join(f'<text x="{x}" y="{y+i*(size+4)}" font-family="Nunito Sans, Nunito, sans-serif" font-size="{size}" font-weight="{w}" letter-spacing="1" fill="{c}" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))">{l}</text>' for i, l in enumerate(lines))
 
 LIBRAS = ('<g class="libras"><rect x="238" y="86" width="78" height="90" fill="#002860" fill-opacity=".28" stroke="#fff" stroke-width=".8" stroke-dasharray="3 2"/>'
           '<circle cx="277" cy="114" r="8" fill="#fff" fill-opacity=".55"/><path d="M262 150 Q264 126 277 124 Q290 126 292 150Z" fill="#fff" fill-opacity=".55"/>'
           '<text x="277" y="170" font-size="6" text-anchor="middle" fill="#fff" font-family="Nunito Sans, Nunito, sans-serif" font-weight="800" letter-spacing="1.5">LIBRAS</text></g>')
 
-def frame(scene, overlay="", libras=True):
+def frame(scene, overlay="", libras=False):  # sem janela de Libras nesta etapa (dono, 08/12/2026)
     return (f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img">{ARW}{scene}{overlay}'
             f'{LIBRAS if libras else ""}</svg>')
 
@@ -384,10 +386,10 @@ IA = {"0:02": "01", "0:05": "02", "0:07": "03", "0:09": "04", "0:11": "05", "0:1
       "0:55": "13", "1:00": "11", "1:03": "02", "1:06": "14", "1:09": "15", "1:12": "08", "1:16": "04", "1:21": "05",
       "1:25": "02", "1:29": "12", "1:33": "16", "1:50": "09",
       "1:55": "06", "2:00": "18", "2:04": "17", "2:08": "18", "2:12": "19", "2:17": "20", "2:21": "11",
-      "2:25": "04", "2:29": "05", "2:33": "21", "2:37": "22", "2:50": "23", "2:54": "12"}
+      "2:25": "04", "2:29": "05", "2:33": "21", "2:37": "22", "2:50": "19", "2:54": "12"}
 GRADE = {"1:45": ["11", "17", "12", "18"], "2:41": ["03", "05", "06", "19"], "2:46": ["12", "18", "11", "17"]}
 
-def S(scene, tc, plano, diaria, desc, ov="", libras=True, ref=None):
+def S(scene, tc, plano, diaria, desc, ov="", libras=False, ref=None):
     fonte = "svg"
     if tc in IA:
         scene, fonte = ilu(IA[tc]), "ia"
@@ -420,16 +422,16 @@ SECOES = [
               "Vieram os primeiros eletropostos. Depois, a expansão do Corredor Elétrico Catarinense.",
               "E a pesquisa ganhou escala.",
               "Hoje, a rede já conta com dezenas de estações espalhadas por Santa Catarina, conectando diferentes regiões do Estado e tornando possível percorrer grandes distâncias com a segurança de encontrar energia pelo caminho."],
-         tela="36 estações · 31 municípios · mais de 1.500 km de território conectado (números a confirmar no fechamento)",
+         tela="39 estações · 30 municípios · mais de 1.500 km de território conectado",
          som="A trilha ganha corpo. Ambiente de rodovia por baixo. Um som leve de “conexão” no close do carregador.",
          shots=[S(sc_highway_drone(), "0:20", "Drone", 4, "Carro percorrendo rodovia (BR-101), plano aéreo", ref="e2_160"),
                 S(sc_lab(), "0:25", "Plano médio", 1, "Equipe técnica / CERTI: a dimensão de P&D", ref="e2_052"),
-                S(sc_archive(), "0:29", "Arquivo", 0, "Imagens de arquivo das primeiras estações (contraste com a rede atual). Os vídeos das etapas 1 e 2 já servem de arquivo", ref="e1_080"),
+                S(sc_archive(), "0:29", "Arquivo", 0, "Imagens de arquivo das primeiras estações (contraste com a rede atual). Material já com a produção, entra na edição", ref="e1_080"),
                 S(sc_arrive_station(), "0:33", "Grande angular", 1, "Chegada a uma estação", ref="e2_064"),
                 S(sc_connected(), "0:37", "Close", 1, "Close no carregador, carro conectado", ref="e2_092"),
                 S(sc_map(False), "0:41", "Animação", 0, "Mapa de SC: a rede se expande ponto a ponto (mesmo mapa das etapas anteriores, atualizado)", ref="e2_164"),
                 S(sc_map(True), "0:47", "Animação", 0, "Rede completa e números",
-                  ov_number("", "36", "ESTAÇÕES", 20, 62) + ov_number("", "31", "MUNICÍPIOS", 20, 112) + ov_small("+1.500 KM CONECTADOS", 20, 150))]),
+                  ov_number("", "39", "ESTAÇÕES", 20, 62) + ov_number("", "30", "MUNICÍPIOS", 20, 112) + ov_small("+1.500 KM CONECTADOS", 20, 150))]),
     dict(id="experiencia", no="02", titulo="Não é só um eletroposto", t0=55, t1=85, cor="#8bc53f",
          ideia="Da ponte à serra: a experiência de quem está do outro lado do carregador.",
          loc=["Mas construir uma rede de recarga não significa apenas instalar equipamentos.",
@@ -471,7 +473,7 @@ SECOES = [
          som="A trilha volta a crescer no “saindo do laboratório e entrando no mercado”. Ambiente urbano leve em Joinville.",
          shots=[S(sc_joinville(), "1:55", "Drone", 3, "Joinville: carro pela Rua das Palmeiras"),
                 S(sc_city_station(), "2:00", "Grande angular", 3, "Chegada ao eletroposto, comércio e circulação de pessoas", ref="e1_072"),
-                S(sc_ultra(), "2:04", "Close", 3, "Detalhes da infraestrutura: estação de maior capacidade (ultrarrápida)"),
+                S(sc_ultra(), "2:04", "Já filmado", 3, "Detalhes da infraestrutura: estação ultrarrápida de Joinville (já instalada e filmada)"),
                 S(sc_city_station(), "2:08", "Plano médio", 3, "Estação em operação",
                   ov_lines(["P&amp;D  →  MODELO DE NEGÓCIO  →  OPERAÇÃO"], 20, 34, 9)),
                 S(sc_anita_drone(), "2:12", "Drone", 4, "Transição para Laguna: carro atravessa a Ponte Anita Garibaldi"),
@@ -497,7 +499,7 @@ SECOES = [
          loc=["E o futuro, agora, está em movimento."],
          tela="ELETROPOSTO CELESC · Inovação que virou caminho · CELESC + Fundação CERTI",
          som="Última frase sobre a trilha; a música resolve no fecho e o som termina em fade.",
-         shots=[S(sc_br101_final(), "2:50", "Drone", 4, "Plano aéreo do carro seguindo pela estrada (BR-101, rumo ao litoral). O veículo se afasta", ref="e1_096"),
+         shots=[S(sc_br101_final(), "2:50", "Drone", 4, "Fecho na Ponte Anita Garibaldi: plano aéreo, o carro atravessa a ponte e se afasta", ref="e1_096"),
                 S(sc_connected(), "2:54", "Plano médio", 4, "Corte para uma estação de recarga"),
                 S(sc_endcard(), "2:56", "Fecho", 0, "Logo CELESC + CERTI, fade out")]),
 ]
@@ -519,9 +521,9 @@ DIARIAS = {
     2: ("Urubici", "Estrada, autonomia, turismo, interiorização",
         ["Acesso à cidade", "Serra do Corvo Branco (ou trecho marcante)", "Paisagens serranas", "Centro de Urubici", "Eletroposto", "Estrada sinuosa: muito drone e acompanhamento"]),
     3: ("Joinville", "Escala, cidade, conexão com o mercado",
-        ["Rua das Palmeiras", "Região central", "Pórticos e arquitetura da cidade", "Estação de recarga (ultrarrápida, se já instalada)", "Acessos rodoviários"]),
+        ["Rua das Palmeiras", "Região central", "Pórticos e arquitetura da cidade", "Estação de recarga", "Acessos rodoviários"]),
     4: ("Laguna", "Conclusão, litoral, conexão territorial",
-        ["Ponte Anita Garibaldi (plano final forte)", "Centro histórico", "Região da lagoa", "Acesso à cidade", "Eletroposto", "BR-101, carro rumo ao litoral"]),
+        ["Ponte Anita Garibaldi (plano final do filme)", "Centro histórico", "Região da lagoa", "Acesso à cidade", "Eletroposto", "BR-101, carro rumo ao litoral"]),
 }
 
 # ---------------------------------------------------------------- html
@@ -669,10 +671,10 @@ def page():
   <div class="eb">Storyboard · vídeo de encerramento</div>
   <h1>O que começou como pesquisa <b>virou caminho.</b></h1>
   <p>Eletroposto CELESC: de P&amp;D a serviço implantado. O carro elétrico é o fio condutor e percorre Santa Catarina enquanto a locução conta a evolução do projeto: P&amp;D → infraestrutura → experiência do usuário → tarifação → modelo de negócio → futuro.</p>
-  <div class="chips"><span class="chip">16:9 · 1920×1080</span><span class="chip">{fmt(total)} · institucional</span><span class="chip">Voz em off</span><span class="chip">{n_shots} quadros</span><span class="chip">4 diárias</span><span class="chip">Janela de Libras</span><span class="chip">CELESC + Fundação CERTI</span></div>
+  <div class="chips"><span class="chip">16:9 · 1920×1080</span><span class="chip">{fmt(total)} · institucional</span><span class="chip">Voz em off</span><span class="chip">{n_shots} quadros</span><span class="chip">4 diárias</span><span class="chip">CELESC + Fundação CERTI</span></div>
 </div></div>
 <div class="bar"><div class="wrap" style="padding-bottom:0">{timeline()}
-  <div class="tog"><label><input type="checkbox" id="lb" checked> Mostrar janela de Libras nos quadros</label><span>Ilustrações geradas no Seedream 5.5 (lápis com toque de cor). A miniatura abaixo de cada quadro é a referência de plano tirada dos vídeos das etapas 1 e 2. Mapa, fluxograma e fecho são gráficos de pós-produção.</span></div>
+  <div class="tog"><span>Ilustrações geradas no Seedream 5.5 (lápis com toque de cor). A miniatura abaixo de cada quadro é a referência de plano tirada dos vídeos das etapas 1 e 2. Mapa, fluxograma e fecho são gráficos de pós-produção.</span></div>
 </div></div>
 <div class="wrap">
 {"".join(card(s) for s in SECOES)}
@@ -685,33 +687,36 @@ def page():
 <figure><div class="fr">{frame(img("e1_128"), libras=False)}</div><figcaption>Etapa 1: realização CERTI, ANEEL, CELESC, Governo de SC</figcaption></figure>
 </div>
 <table class="hist"><thead><tr><th>Indicador</th><th>Etapa 1</th><th>Etapa 2</th><th>Etapa 3 (este vídeo)</th></tr></thead><tbody>
-<tr><td>Estações</td><td>32 eletropostos (8 rápidas + 24 semirrápidas)</td><td>33 estações (8 rápidas + 25 semirrápidas); 30 integradas ao app</td><td>36 (briefing novo) ou 48 (roteiro): confirmar</td></tr>
-<tr><td>Municípios</td><td>–</td><td>25</td><td>31 ou 38: confirmar</td></tr>
-<tr><td>Território</td><td>+1.500 km de rotas eletrificadas, conexão com o CONESUL</td><td>1.500 km de extensão, ±75% do estado</td><td>+1.500 km</td></tr>
+<tr><td>Estações</td><td>32 eletropostos (8 rápidas + 24 semirrápidas)</td><td>33 estações (8 rápidas + 25 semirrápidas); 30 integradas ao app</td><td>39</td></tr>
+<tr><td>Municípios</td><td>–</td><td>25</td><td>30</td></tr>
+<tr><td>Território</td><td>+1.500 km de rotas eletrificadas, conexão com o CONESUL</td><td>1.500 km de extensão, ±75% do estado</td><td>mais de 1.500 km de território conectado</td></tr>
 <tr><td>Outros</td><td>Armazenamento de energia</td><td>165 MWh; 900.000 km rodados; tecnologia V2G</td><td>Tarifação (set/2024), modelo de negócio, parceiros</td></tr>
 </tbody></table></div>
 <div class="block"><h2>Depoimentos <b>CELESC e CERTI</b></h2>
-<p>Gravados na Diária 1, nas sedes, com o carro e uma paisagem ao fundo (externa). O roteiro ainda não define onde entram. Sugestão para aprovar: trechos curtos de 5 a 8 s, por exemplo a CERTI depois da abertura (o desafio inicial) e a CELESC no modelo de negócio (o legado). Isso exige encurtar a locução ou passar de 3:00.</p>
+<p>Gravados na Diária 1, nas sedes, com o carro e uma paisagem ao fundo (externa). Uma pessoa da CERTI e uma da CELESC; nome e cargo aparecem no começo de cada entrevista. O roteiro ainda não define onde entram. Sugestão para aprovar: trechos curtos de 5 a 8 s, por exemplo a CERTI depois da abertura (o desafio inicial) e a CELESC no modelo de negócio (o legado). Isso exige encurtar a locução ou passar de 3:00.</p>
 {entrevistas()}</div>
 
 <div class="block"><h2>Plano de <b>captação por diária</b></h2>
 <p>Uma cidade por dia. Todo ponto em 4 enquadramentos: grande angular, plano médio, close-up e drone. Abaixo, os planos que o storyboard já usa de cada diária.</p>
 <div class="days">{diarias()}</div></div>
 
-<div class="block"><h2>Pontos a <b>confirmar</b></h2>
+<div class="block"><h2>Pontos <b>em aberto</b></h2>
 <ul class="notes">
-<li><b>Números da rede:</b> o briefing novo informa 36 estações em 31 municípios; o roteiro anterior dizia 48 em 38. O storyboard usa 36 / 31 e +1.500 km. Confirmar o dado oficial no fechamento.</li>
-<li><b>Janela de Libras:</b> canto inferior direito, mais ou menos 1/4 da largura e metade da altura. Por isso os textos e números ficam à esquerda. Confirmar com o intérprete o tamanho e se haverá recorte ou fundo.</li>
-<li><b>Imagens de arquivo:</b> os vídeos das etapas 1 e 2 já cobrem boa parte. Se houver material bruto ou fotos de 2015, pedir à CELESC e à CERTI.</li>
-<li><b>Logos do fecho:</b> o roteiro fala só em CELESC + CERTI, mas as etapas 1 e 2 assinam também com ANEEL (Programa de P&amp;D) e Governo de SC, e a etapa 1 tem a tela de parceiros. Confirmar a assinatura e enviar o logo oficial da CELESC.</li>
-<li><b>Identidade dos textos na tela:</b> as etapas anteriores usam números em verde e o mapa verde. O storyboard mostra os textos no estilo CERTI (branco, Nunito Sans). Manter a linguagem verde da série ou seguir o CERTI?</li>
-<li><b>Carro:</b> confirmar se o mesmo Nissan Leaf adesivado “Eletroposto CELESC” está disponível para as 4 diárias.</li>
-<li><b>Estação ultrarrápida em Joinville:</b> confirmar se já está instalada antes da diária. O valor “150 kW” no quadro é só ilustração.</li>
-<li><b>Plano final:</b> o roteiro fecha com o carro numa estrada (BR-101). Alternativa forte: fechar sobre a Ponte Anita Garibaldi, que representa conexão, como sugere o plano de captação. Vale gravar os dois na Diária 4.</li>
-<li><b>Nomes nos depoimentos:</b> só se vocês quiserem lettering com nome e cargo; nesse caso, enviar nome e cargo de cada entrevistado.</li>
+<li><b>Logos do fecho:</b> o roteiro fala em CELESC + CERTI; as etapas 1 e 2 assinam também com ANEEL (Programa de P&amp;D) e Governo de SC. Confirmar com os responsáveis na finalização.</li>
+<li><b>Depoimentos:</b> onde entram na linha do tempo (sugestão acima) e o nome e o cargo de cada entrevistado.</li>
+</ul>
+<h2 style="margin-top:28px">Já <b>decidido</b></h2>
+<ul class="notes" style="border-left-color:var(--green)">
+<li><b>Rede:</b> 39 estações, 30 municípios, mais de 1.500 km de território conectado.</li>
+<li><b>Libras:</b> nesta etapa o vídeo não terá janela de Libras.</li>
+<li><b>Textos na tela:</b> linguagem verde da série, em Nunito Sans.</li>
+<li><b>Carro:</b> o mesmo Nissan Leaf adesivado “Eletroposto CELESC” nas 4 diárias.</li>
+<li><b>Joinville:</b> estação ultrarrápida já instalada e filmada.</li>
+<li><b>Imagens de arquivo:</b> já com a produção; entram na edição.</li>
+<li><b>Plano final:</b> Ponte Anita Garibaldi.</li>
+<li><b>Depoimentos:</b> nome e cargo no começo de cada entrevista (uma pessoa da CERTI e uma da CELESC).</li>
 </ul></div>
 </div>
-<script>document.getElementById('lb').addEventListener('change',e=>document.body.classList.toggle('nolibras',!e.target.checked));</script>
 </body></html>'''
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ import gerar_storyboard as sb
 
 e = html.escape
 DIARIA_OVERRIDE = {}
-PULAR = {"1:50"}  # repete o drone da BR-101 (só muda o texto da edição)
+PULAR = {"1:50", "2:04"}  # 2:04: estação ultrarrápida de Joinville já filmada  # repete o drone da BR-101 (só muda o texto da edição)
 
 INTENCAO = {
     1: "Início, tecnologia e conexão com a cidade. A ponte é o cartão-postal; a estação e o celular mostram a experiência de quem usa.",
@@ -19,7 +19,7 @@ EXTRA = {
     1: ["Sedes da CERTI e da CELESC: fachadas e ambientes de trabalho (dimensão de pesquisa)", "Entrevistas na CELESC e na CERTI (ver abaixo)"],
     2: ["Acompanhamento do carro em estrada sinuosa, em vários trechos"],
     3: ["Pórticos e arquitetura característica da cidade", "Acessos rodoviários"],
-    4: ["Acesso à cidade", "Plano final alternativo: carro atravessando a Ponte Anita Garibaldi e se afastando"],
+    4: ["Acesso à cidade", "Plano final do filme: drone sobre a Ponte Anita Garibaldi, o carro atravessa e se afasta (prioridade da diária)"],
 }
 
 def coletar():
@@ -113,7 +113,7 @@ def page():
     entrevistas = ""
     for org, c, qs in sb.ENTREVISTAS:
         entrevistas += (f'<article class="iv"><div class="fr">{sb.frame(sb.sc_facade(org, c))}</div><div class="fr">{sb.frame(sb.ilu("24"))}</div>'
-                        f'<div><h3>{org}</h3><p style="margin:4px 0 6px;font-size:14px;color:var(--muted)">Fachada e ambientes da sede + entrevista em externa, com o carro e uma paisagem ao fundo. Perguntas de referência:</p><ol>{"".join(f"<li>{e(q)}</li>" for q in qs)}</ol></div></article>')
+                        f'<div><h3>{org}</h3><p style="margin:4px 0 6px;font-size:14px;color:var(--muted)">Fachada e ambientes da sede + entrevista em externa, com o carro e uma paisagem ao fundo. Anotar nome completo e cargo do entrevistado (entram na edição). Perguntas de referência:</p><ol>{"".join(f"<li>{e(q)}</li>" for q in qs)}</ol></div></article>')
     nav = "".join(f'<a href="#d{d}" style="flex:1;--c:{cores[d]}"><b>Diária {d}</b><span>{sb.DIARIAS[d][0]}</span></a>' for d in por_dia)
     return f'''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -129,7 +129,6 @@ def page():
   <div class="chips"><span class="chip">16:9 · 1920×1080</span><span class="chip">4 diárias · 1 cidade por dia</span><span class="chip">{total} planos</span><span class="chip">Entrevistas na Diária 1</span></div>
 </div></div>
 <div class="bar"><div class="wrap" style="padding-bottom:0"><div class="tl">{nav}</div>
-  <div class="tog"><label><input type="checkbox" id="lb" checked> Mostrar área reservada da janela de Libras</label></div>
 </div></div>
 <div class="wrap">
 
@@ -138,7 +137,6 @@ def page():
 <div class="g"><h3>4 enquadramentos</h3><p>Cada locação em grande angular, plano médio, close-up e drone, para dar opções na edição.</p></div>
 <div class="g"><h3>O carro é o fio condutor</h3><p>Carro elétrico branco adesivado do projeto. Acompanhar o carro chegando, passando e saindo de cada lugar, e os detalhes (partida, painel, conector).</p></div>
 <div class="g"><h3>Drone e acompanhamento</h3><p>Investir em planos aéreos e de acompanhamento do veículo, principalmente em Urubici e nas pontes.</p></div>
-<div class="g"><h3>Janela de Libras</h3><p>O filme terá intérprete de Libras no canto inferior direito. Evitar ação ou detalhe importante nessa área (marcada nos quadros).</p></div>
 <div class="g"><h3>Espaço para texto</h3><p>Alguns planos recebem texto na edição, sempre à esquerda. Deixar respiro no lado esquerdo dos planos de estrada e paisagem.</p></div>
 <div class="g"><h3>Luz e tom</h3><p>Preferir golden hour e manhãs com névoa na serra. Tom emocional e cinematográfico, sem perder os detalhes técnicos das estações.</p></div>
 </div>
@@ -153,7 +151,6 @@ def page():
 <p>Depoimentos curtos de profissionais da CELESC e da CERTI que participaram do projeto. Gravar nas sedes e em externa, com o carro e uma paisagem bonita ao fundo.</p>
 {entrevistas}</div>
 </div>
-<script>document.getElementById('lb').addEventListener('change',e=>document.body.classList.toggle('nolibras',!e.target.checked));</script>
 </body></html>'''
 
 if __name__ == "__main__":
