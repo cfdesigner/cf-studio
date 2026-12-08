@@ -716,6 +716,40 @@ ANIMS = [
     ("Resultados", "8 s", "2:31 – 2:44", "eletroposto-resultados", "valores [XX] a confirmar com a MoVE"),
 ]
 
+MUSICA_BASE = "Trilha instrumental para vídeo institucional de tecnologia e energia limpa. Sem vocal, sem letra. Piano, sintetizador suave, cordas e percussão discreta. Tom otimista e confiável, nunca épico demais, nunca corporativo genérico. 96 BPM, tom de Ré maior."
+MUSICA = [
+    ("Parte 1 · Abertura e rede", 0, 55, "#00adee", "curiosidade, depois movimento",
+     "Quase silêncio e cresce devagar: piano solo nos primeiros 15 s, pulso de sintetizador na estrada (0:20), cordas no mapa (~0:47).",
+     "Começa só com notas esparsas de piano e um pad suave, intimista. Aos 15 segundos entra um pulso discreto de sintetizador e baixo. Cresce de forma constante até um ponto médio-alto, com cordas curtas e percussão leve, sem clímax."),
+    ("Parte 2 · Experiência e tarifa", 55, 115, "#f08522", "acolhimento, depois precisão",
+     "Respira nos detalhes do celular, abre na subida da serra (1:16) e vira pulso técnico na tarifa (1:25 em diante).",
+     "Primeiro trecho leve e arejado, piano e guitarra limpa com pouco reverb. Perto de 20 segundos, sobe a energia numa subida gradual. No final, pulso rítmico mais marcado, sintetizador arpejado e percussão eletrônica discreta, sensação de sistema funcionando."),
+    ("Parte 3 · Negócio e resultados", 115, 170, "#e0197d", "virada e confiança",
+     "Cresce em 2:00; entra uma camada nova a cada número de Resultados (2:31, 2:38); respiro curto perto de 2:44.",
+     "Continua o pulso técnico e vai ganhando camadas a cada 8 segundos: cordas, baixo, percussão. Perto do fim, para quase tudo por 2 segundos (só um pad), e volta com força média."),
+    ("Parte 4 · Futuro e fecho", 170, 205, "#8bc53f", "inspiração e resolução",
+     "Ponto alto nos cortes das 4 cidades (2:50 a 3:06); silêncio curto antes de “É criar as condições...”; resolve no fecho com fade de 4 a 5 s.",
+     "Começa já em energia alta, cordas e percussão marcadas, sensação de conquista sem exagero. Aos 20 segundos, uma pausa de 1 segundo. Retoma mais suave e termina num acorde sustentado de piano e cordas, com fade out longo."),
+]
+MUSICA_PONTOS = [(0, "silêncio + estrada"), (20, "pulso entra"), (76, "abre na serra"), (85, "pulso técnico"), (151, "camada por número"), (164, "respiro"), (170, "ponto alto"), (192, "pausa curta"), (205, "fade")]
+
+def tc(t):
+    return f"{int(t)//60}:{int(t)%60:02d}"
+
+def musica_html():
+    total = SECOES[-1]["t1"]
+    barra = "".join(f'<div style="position:absolute;left:{a/total*100:.2f}%;width:{(b-a)/total*100:.2f}%;top:0;bottom:0;background:{c};color:#fff;font:700 12px/1.2 inherit;padding:8px 10px;box-sizing:border-box;border-right:2px solid #fff;overflow:hidden">{e(n.split(" · ")[0])}<br><span style="font-weight:400;opacity:.9">{tc(a)} – {tc(b)}</span></div>' for n, a, b, c, *_ in MUSICA)
+    def marca(i, t, r):
+        x = "0" if t <= 0 else "-100%" if t >= total else "-50%"
+        topo = 62 if i % 2 == 0 else 100
+        return f'<div style="position:absolute;left:{t/total*100:.2f}%;top:{topo}px;transform:translateX({x});font-size:10px;color:#555;white-space:nowrap">▲ {tc(t)}<br>{e(r)}</div>'
+    marcas = "".join(marca(i, t, r) for i, (t, r) in enumerate(MUSICA_PONTOS))
+    cards = "".join(f'<div style="border-left:4px solid {c};padding:8px 14px;margin:14px 0;background:#fafafa"><b>{e(n)}</b> <span style="color:#666">({tc(a)} – {tc(b)}, {b-a} s) · emoção: {e(em)}</span><p style="margin:6px 0"><b>Dinâmica:</b> {e(din)}</p><p style="margin:6px 0"><b>Prompt:</b> <i>{e(pr)}</i></p></div>' for n, a, b, c, em, din, pr in MUSICA)
+    return ('<div class="block"><h2>Trilha <b>sonora</b> (ElevenLabs Music)</h2>'
+            '<p>Quatro partes que emendam no mesmo andamento (96 BPM). Peça cada parte com 5 a 10 s a mais, gere 2 a 3 versões e escolha a que respeita os respiros. A trilha fica 12 a 15 dB abaixo da locução.</p>'
+            f'<div style="position:relative;height:150px;margin:14px 0 8px"><div style="position:relative;height:56px;background:#eee;border-radius:6px;overflow:hidden">{barra}</div>{marcas}</div>'
+            f'<p style="margin-top:6px"><b>Base (cole no começo de cada prompt):</b> <i>{e(MUSICA_BASE)}</i></p>{cards}</div>')
+
 def anims_html():
     linhas = "".join(f"<tr><td><b>{e(n)}</b></td><td>{d}</td><td>{j}</td><td><code>{a}</code></td><td>{e(o)}</td></tr>" for n, d, j, a, o in ANIMS)
     return ('<div class="block"><h2>Animações <b>de apoio</b></h2>'
@@ -747,6 +781,7 @@ def page():
 {"".join(card(s) for s in SECOES)}
 
 {anims_html()}
+{musica_html()}
 <div class="block"><h2>Continuidade com <b>as etapas 1 e 2</b></h2>
 <p>Os dois vídeos anteriores já criaram um vocabulário: o Nissan Leaf branco adesivado como protagonista, a Ponte Hercílio Luz, o mapa verde de SC com as estações, números em verde e o fecho com a assinatura de realização. Este terceiro filme continua a série, com tom mais cinematográfico.</p>
 <div class="cont">
