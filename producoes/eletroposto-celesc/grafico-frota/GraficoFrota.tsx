@@ -205,3 +205,11 @@ export const GraficoFrota: React.FC = () => (
     <SantaCatarina />
   </AbsoluteFill>
 );
+
+// Versão para colocar por cima de um take: sem fundo (transparente).
+export const GraficoFrotaAlpha: React.FC = () => (
+  <AbsoluteFill>
+    <Brasil />
+    <SantaCatarina />
+  </AbsoluteFill>
+);
