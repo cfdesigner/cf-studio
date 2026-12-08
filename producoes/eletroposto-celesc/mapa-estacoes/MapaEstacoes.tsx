@@ -6,6 +6,7 @@ import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import "../grafico-frota/fontesLocais";
 import { fontFamilies } from "../../../design-systems/certi/tokens";
 import { CONTORNO_SC, ESTACOES } from "./dados";
+import { ESTRADAS } from "./estradas";
 
 const FPS = 30;
 const s = (seg: number) => Math.round(seg * FPS);
@@ -23,7 +24,10 @@ const corTxt = (e: { nome: string; mun: string }) => (rapida(e) ? AZUL_TXT : LAR
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const saida = Easing.bezier(0, 0, 0.58, 1);
 
-export const T = { mapa: 0.2, mapaDur: 1.6, primeiro: 1.4, passo: 0.36, rotulo: 0.22, seguraAte: 13.0, sai: 0.7 };
+// Estradas se desenham de Florianópolis para fora (1,6 s a 5,4 s); os pins entram quando a rede já está quase toda traçada.
+export const T = { mapa: 0.2, mapaDur: 1.4, estradas: 1.6, estradasEspalha: 2.4, primeiro: 4.4, passo: 0.32, rotulo: 0.22, seguraAte: 14.2, sai: 0.7 };
+const AMARELO = "#e6f23a"; // linha das estradas (amarelo-limão do exemplo do dono)
+const DIST_MAX = Math.max(...ESTRADAS.map((e) => e.dist));
 export const MAPA_FRAMES = s(T.seguraAte + T.sai + 0.3);
 
 type Rot = { a: "l" | "r"; dx: number; dy: number; lider?: boolean };
@@ -62,6 +66,14 @@ const Mapa: React.FC = () => {
     <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
       <path d={CONTORNO_SC} fill="rgba(80,245,64,0.14)" fillOpacity={fill} stroke="none" />
       <path d={CONTORNO_SC} fill="none" stroke={VERDE} strokeWidth={2.2} strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} style={{ filter: "drop-shadow(0 0 6px rgba(80,245,64,0.55))" }} />
+      {ESTRADAS.map((e, i) => {
+        const ini = s(T.estradas + (e.dist / DIST_MAX) * T.estradasEspalha);
+        const dur = s(Math.min(1.4, Math.max(0.5, e.len / 420)));
+        const p = interpolate(f, [ini, ini + dur], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
+        return (
+          <path key={i} d={e.d} fill="none" stroke={AMARELO} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} opacity={p > 0 ? 0.95 : 0} style={{ filter: "drop-shadow(0 0 4px rgba(230,242,58,0.5))" }} />
+        );
+      })}
     </svg>
   );
 };
