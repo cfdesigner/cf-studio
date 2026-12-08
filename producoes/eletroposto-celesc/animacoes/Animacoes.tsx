@@ -66,7 +66,17 @@ const PILARES: { nome: NomeIcone; rotulo: string }[] = [
 ];
 const Pilares: React.FC = () => {
   const sai = useSai(6.2, 6.8);
-  const linha = useP(0.2, 3.2, Easing.inOut(Easing.cubic));
+  // a linha avança junto com os ícones: chega a cada coluna quando o ícone dela entra
+  const f = useCurrentFrame();
+  const W = COLS[3] - COLS[0] + 320;
+  const alvo = COLS.map((c) => (c + 160 - (COLS[0] - 160)) / W);
+  const t = [0, 1, 2, 3].map((i) => 0.6 + i * 0.9);
+  const linha = interpolate(
+    f,
+    [t[0], t[0] + 0.7, t[1], t[1] + 0.7, t[2], t[2] + 0.7, t[3], t[3] + 0.7].map(s),
+    [0, alvo[0], alvo[0], alvo[1], alvo[1], alvo[2], alvo[2], alvo[3]],
+    { ...clamp, easing: Easing.inOut(Easing.cubic) },
+  );
   return (
     <AbsoluteFill style={{ opacity: sai, transform: `translateY(${(1 - sai) * 18}px)` }}>
       <div style={{ position: "absolute", left: COLS[0] - 160, top: 650, width: COLS[3] - COLS[0] + 320, height: 2, background: "rgba(255,255,255,0.35)", transformOrigin: "left", transform: `scaleX(${linha})` }} />
