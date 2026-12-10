@@ -208,7 +208,8 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 ### Curta "Grumvald e o Último Botão" (~80 s, vertical, Grok)
 
 - [x] **[Claude + dono]** História, storyboard visual (10 quadros em lápis com aquarela, ~735 créditos do Magnific, autorizados) e continuidade (geografia, sem rabo, um escudo, machado, botão a 40% da altura) **APROVADOS pelo dono em 10/12/2026**. Pasta `producoes/grumvald-ultimo-botao/` (`storyboard.html`, `PROMPTS-GROK.md`, `guia-grok.html`)
-- [ ] **[dono]** No Grok: gerar as referências B (folha de personagem) e C (cenário), as 10 imagens e os 10 clipes (guia em `guia-grok.html`); se a voz mudar entre clipes, gravar a narração à parte
+- [x] **[Claude]** Referências B e C e as 10 imagens realistas geradas no Magnific (Seedream 5.5, 9:16, 2k; ~880 créditos, autorizados pelo dono em 10/12/2026). Originais em PNG 1440×2560 em `out/grumvald-imagens/` (fora do git)
+- [ ] **[dono]** No Grok: animar cada imagem com o prompt de vídeo da mesma cena (`guia-grok.html`, prompts V1 a V10); se a voz mudar entre clipes, gravar a narração à parte
 - [ ] **[dono]** Mandar os 10 MP4s para eu montar (cortes, narração, legenda, som baixo, fecho)
 
 ### Limpezas pequenas
