@@ -205,6 +205,12 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 - [x] **[Claude]** Etapa 2: as outras 9 cenas + 2 quadros da transformação (11 imagens, 375 créditos), já aplicadas no storyboard publicado
 - [ ] **[dono]** Aprovar os desenhos e dizer o que trocar (posso gerar de novo só as cenas que você não curtir)
 
+### Curta "Grumvald e o Último Botão" (~80 s, vertical, Grok)
+
+- [x] **[Claude + dono]** História, storyboard visual (10 quadros em lápis com aquarela, ~735 créditos do Magnific, autorizados) e continuidade (geografia, sem rabo, um escudo, machado, botão a 40% da altura) **APROVADOS pelo dono em 10/12/2026**. Pasta `producoes/grumvald-ultimo-botao/` (`storyboard.html`, `PROMPTS-GROK.md`, `guia-grok.html`)
+- [ ] **[dono]** No Grok: gerar as referências B (folha de personagem) e C (cenário), as 10 imagens e os 10 clipes (guia em `guia-grok.html`); se a voz mudar entre clipes, gravar a narração à parte
+- [ ] **[dono]** Mandar os 10 MP4s para eu montar (cortes, narração, legenda, som baixo, fecho)
+
 ### Limpezas pequenas
 
 - [ ] **[dono]** (opcional) Apagar a branch `previews-legenda` no GitHub: não está no `main`, guarda só os rascunhos das opções de legenda do CFDesigner (as escolhas já foram implementadas). Apagar ou manter, tanto faz
