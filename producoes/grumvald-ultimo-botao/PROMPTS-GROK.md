@@ -19,6 +19,30 @@ Os desenhos do storyboard NÃO vão para o Grok (só servem para aprovar a hist�
 - Percurso: cadeira (casaco) → chão → almofada do gato → cola → manga do casaco → peito → bolso.
 - Voz do Grumvald: grave, calorosa e épica, entusiasmada e esperançosa, com empatia. Pausas curtas na tensão, sussurro épico na cena do gato, terna na costura.
 
+
+## Passo 0: imagens de referência (gerar antes das 10 cenas)
+
+- **Ref A, foto do Grumvald:** `quadros/referencia-grumvald-foto.webp` (o busto realista, o rosto de verdade).
+- **Ref B, folha de personagem (gerar):** [GRUMVALD] Character reference sheet on a plain neutral grey studio background, evenly lit, hyper-realistic. Four panels: front full body, three-quarter full body, side full body, back full body showing clearly that he has NO TAIL; plus a close-up of the face with the scar and tusks. One more panel: Grumvald standing next to the cream four-hole coat button, which is about 40% of his height, for scale. Same proportions and textures in every panel. No text.
+- **Ref C, cenário (gerar):** [OFICINA] [ESTILO] Wide establishing view of the empty workshop, three-quarter angle, showing in one frame the chair with the coat on the left, the workbench with the cat cushion under it in the middle, and the tipped-over glue bottle on the floor between them. No characters except the sleeping cat.
+
+## Quais referências anexar em cada imagem
+
+| Cena | Anexar |
+|---|---|
+| 1 | A + B + C |
+| 2 | B + C + imagem 1 |
+| 3 | B + C + imagem 2 |
+| 4 | B + C + imagem 3 |
+| 5 | A + imagem 4 (para o gato) |
+| 6 | B + C + imagem 4 |
+| 7 | B + C + imagem 6 (botão nas costas) |
+| 8 | B + imagem 7 |
+| 9 | B + imagem 8 |
+| 10 | B + imagem 9 + imagem 1 (o bolso) |
+
+Nos vídeos: só a imagem aprovada da própria cena. Se o Grok não aceitar várias referências, usar B e a imagem anterior.
+
 ## Imagens (gerar em ordem, sempre com a foto do Grumvald como referência)
 
 1. [GRUMVALD] [BOTÃO] [OFICINA] [ESTILO] Wide view of the chair with the coat. The button has just come loose from the coat and rolls across the chair seat toward the edge. Grumvald stands guard on the seat beside the open coat pocket, hands empty, watching the button. In the far background, the cushion with Mimo sleeping.
