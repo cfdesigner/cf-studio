@@ -1,6 +1,6 @@
 ---
 name: conteudo-viral
-description: Use SEMPRE que o dono pedir conteúdo para viralizar, reter, engajar ou "gancho", ou quando for planejar o roteiro e o visual de um vídeo curto (Reels, Shorts, TikTok, Stories) para alcance. Estrutura "momentum" (alcance, retenção, maratona de perfil) com gancho visual, abertura em lacuna de curiosidade, quebras de padrão e fecho. Entra ANTES do storyboard; não substitui o plano de edição nem o design system escolhido.
+description: Use SEMPRE que o dono pedir conteúdo para viralizar, reter, engajar ou "gancho", ou quando for planejar o roteiro e o visual de um vídeo curto (Reels, Shorts, TikTok, Stories) para alcance. Estrutura "momentum" (alcance, retenção, maratona de perfil) com gancho visual, abertura em lacuna de curiosidade, quebras de padrão e fecho. Também define o território do dono (pilares viral com IA, dia a dia e bastidores) ao sugerir ideias de vídeo. Entra ANTES do storyboard; não substitui o plano de edição nem o design system escolhido.
 ---
 
 # Conteúdo viral: estrutura "momentum"
@@ -66,10 +66,36 @@ Alterne sem exagerar (**limpo e premium**, regra do dono): corte de ângulo, B-r
 - **Pedido leve e único:** como no anúncio ("o único combinado é...")
 - Pensar no perfil como lista: o 1º vídeo que entra tem que levar ao 2º
 
+## Território do dono (construção de mundo)
+
+Base: vídeo "A Nova Era do YouTube Já Começou" (Lucas Duarte, dez/2026), analisado com o dono em 10/12/2026. Tese do vídeo: a competição por nicho perdeu força porque a IA responde o que os subnichos respondiam; o que ela não copia é **uma pessoa com a sua mistura de vivências** (canais que viram "mundo", com série, personagens recorrentes e história). É leitura de um criador, **não regra de algoritmo**: o próprio vídeo recebeu a crítica, nos comentários, de que os exemplos são de canais grandes e de que, em canal pequeno, misturar assuntos sem fio condutor confunde quem assiste.
+
+**Fio condutor do dono (@cfdesigner.oficial):** o olhar de diretor criativo e editor. O público não segue "praia" nem "IA", segue **como ele enxerga as coisas**. A tipografia dourada e preta e o `design-systems/cfdesigner` já são a assinatura visual.
+
+**Três pilares que se alternam** (todos passam pelos 3 botões; o que muda é a função principal):
+
+| Pilar | Exemplos do dono | Função principal |
+|---|---|---|
+| **Viral com IA** | transformação (ele, robô, alienígena), motion control, "qual imagem é real?", cenas de efeito | Alcance (botão 1) |
+| **Dia a dia com o olhar de diretor** | situação vivida: praia, caminhada, forró, acroyoga, natureza, momentos do dia | Identificação e maratona de perfil (botão 3) |
+| **Bastidores de edição, captação e IA** | making of, "cinema em 15 segundos", como foi feito | Autoridade (botão 2 e 3) |
+
+Pode **misturar no mesmo vídeo**: cena real do dia que de repente vira transformação.
+
+Regras:
+
+- **Ponto de partida pode ser uma situação real**, não um tema: "hoje eu vivi X, quero transformar em conteúdo". Contar em poucos segundos, com o visual filmado por ele e a edição cinematográfica no acabamento; a reflexão sai da própria situação, sem forçar efeito.
+- **Todo vídeo precisa de uma ligação com o território** (o olhar, o dia a dia ou o processo). Vídeo solto de IA, sem ligação, rende alcance mas não leva ao próximo.
+- **Nenhum personagem vira marca do canal.** O alienígena do skate é um conteúdo entre outros (decisão do dono, 10/12/2026); não repetir por padrão.
+- **Ele ainda não tem o olhar treinado para pedir:** nesta fase, ao planejar com ele, **sugerir 2 ou 3 ideias** de vídeo a partir do que ele contar do dia, uma por vez, e deixar ele escolher. Com o tempo ele passa a trazer as situações.
+- Autoridade vem de **fazer e mostrar**, não de explicar: preferir mostrar o dia e o processo a falar sobre conteúdo visual.
+- Manter formatos recorrentes e nomeados (série "Episódio NN"), com o mesmo visual.
+- Registrar o que funcionou em `referencia.md` (views, retenção, envios por pilar) e ajustar a mistura de pilares.
+
 ## Como usar (fluxo)
 
 1. Entender objetivo, público e plataforma. Perguntar só o que faltar.
-2. Preencher o **mapa de momentum** (`modelo-mapa-momentum.md`): o botão de cada trecho, o gancho visual, o gancho de fala, o laço aberto e o fecho.
+2. Dizer a qual **pilar do território** o vídeo pertence (viral com IA, dia a dia ou bastidores) e qual é a ligação com o olhar do dono. Preencher o **mapa de momentum** (`modelo-mapa-momentum.md`): o botão de cada trecho, o gancho visual, o gancho de fala, o laço aberto e o fecho.
 3. Passar para o storyboard e o plano de edição (skills `plano-de-edicao`, `producao-de-video`), com o design system escolhido (`design-systems`).
 4. Mostrar ao dono e esperar aprovação (frases e escolhas de estilo novas também). Só depois montar.
 5. Depois de postar: registrar retenção aos 3 s, tempo médio, envios e salvamentos, e anotar o que funcionou em `referencia.md`.

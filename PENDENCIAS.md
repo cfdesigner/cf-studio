@@ -214,6 +214,8 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 - [x] **[Claude]** Skill `conteudo-viral` criada a partir da análise do anúncio da Yotto (VDA) e de pesquisa: 3 botões, linha do tempo, ganchos visuais e de fala, série, mapa de momentum
 - [ ] **[dono]** Escolher o primeiro assunto para aplicar a estrutura (preencher o mapa de momentum, storyboard e aprovação antes de montar)
 - [ ] **[dono + Claude]** Depois de postar, anotar retenção aos 3 s, tempo médio e envios para calibrar a skill
+- [x] **[Claude]** Seção "Território do dono" na skill (10/12/2026): fio condutor = olhar de diretor, três pilares (viral com IA, dia a dia, bastidores) que se alternam, ponto de partida em situação vivida; views dos Reels registradas em `referencia.md`
+- [ ] **[dono]** Contar situações do dia (praia, forró, acroyoga...) para virarem ideias de vídeo; o Claude sugere 2 ou 3 por vez. Ep. 05 "Qual sou eu?" continua aguardando a gravação com as mãos abertas
 
 ### Prompt Master (materiais/prompt-master)
 

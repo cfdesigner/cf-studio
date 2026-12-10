@@ -16,4 +16,25 @@
 - Instagram: sinais principais citados por fontes secundárias (Mosseri, jan/2025): tempo assistido, curtidas por alcance e envios por alcance. Nenhum anúncio de mudança confirmado em ago/set 2026. A ordem e o peso exatos variam por fonte.
 - Não achei dados confiáveis sobre formatos POV e estruturas de maratona de perfil: essa parte vem do anúncio analisado, não da pesquisa.
 
+## Território e construção de mundo (vídeo de Lucas Duarte, 10/12/2026)
+
+- Vídeo "A Nova Era do YouTube Já Começou" (10 min, canal de um estrategista de YouTube; 13 mil views em 3 dias). Resumo: o mercado BR passou por três eras: (1) qualquer um falando de um tema estoura, (2) subnichos, (3) **construção de mundo**: o canal vira um território com série, personagens e a mistura de vivências do criador, "à prova de IA" porque é baseado na pessoa. Exemplos que ele cita: Renato Cariani (saiu só do fitness e criou personagens recorrentes), Thiago Nigro/Primo Rico (desafios e participações), Vittor Romão.
+- Receita dele para achar o território: juntar algumas das experiências mais importantes da vida, contar por **histórias** e fazer o público **se identificar**; atenção continua sendo condição.
+- Contrapontos dos comentários (usar como cuidado): exemplos são de canais grandes; em canal pequeno, mudar de assunto sem fio condutor confunde o algoritmo; vídeos serializados e organizados em playlist tendem a ir melhor; um comentarista relatou mais views em vídeo sem edição e conversado do que em vídeo editado (relato isolado).
+- Tudo isso é opinião de criador, não dado verificado de plataforma.
+
+## Registro de desempenho do dono (@cfdesigner.oficial)
+
+Views dos Reels lidos no perfil em 10/12/2026 (sem retenção nem envios, só o número exibido):
+
+| Reel | Views | Pilar |
+|---|---|---|
+| Alienígena no skate (efeito com IA) | 2.065 | Viral com IA |
+| Selfie com headset (ele falando) | 527 | Bastidores |
+| "Construir uma experiência visual" (praia) | 474 | Dia a dia + bastidores |
+| "Cinema em 15 segundos" (making of) | 330 | Bastidores |
+| "Boas ideias" (ele no sofá falando) | 125 | Ideia / fala |
+
+Leitura: o viral com IA rendeu de 4 a 16 vezes mais que os vídeos dele falando, que ainda constroem autoridade. Amostra pequena (poucos vídeos da fase nova); falta retenção para separar o efeito do gancho visual do efeito do formato.
+
 Fontes: dev.to (Hook Engineering, 2026), capcut.com (hooks e pattern interrupt), opus.pro (hook formulas), buffer.com e socialpilot.co (algoritmo do Instagram 2026), contentgrip.com.
