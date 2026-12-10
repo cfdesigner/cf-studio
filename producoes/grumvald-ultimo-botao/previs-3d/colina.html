@@ -59,7 +59,7 @@ function warrior(opts){
 }
 const hero=warrior({fur:0x6b4a30,cloak:0xa8865a,head:0x8a7560,wolf:true});hero.position.set(0,hgt(0,1.0),1.0);hero.rotation.x=.2;s.add(hero);
 const chasers=[];
-for(let i=0;i<16;i++){const c=warrior({fur:0x2a2024,cloak:0x7a1f1f,head:0x4a3a34});const x=(Math.random()-.5)*14,z0=-14-i*1.9-Math.random()*2.5;c.userData={x,z0,sp:.7+Math.random()*.25};c.rotation.y=Math.PI;chasers.push(c);s.add(c)}
+for(let i=0;i<16;i++){const c=warrior({fur:0x2a2024,cloak:0x7a1f1f,head:0x4a3a34});const x=(Math.random()-.5)*14,z0=-10-i*1.7-Math.random()*2.5;c.userData={x,z0,sp:.7+Math.random()*.25};c.rotation.y=Math.PI;chasers.push(c);s.add(c)}
 // câmera
 const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),lerp=(a,b,k)=>a+(b-a)*k;
 const headP=new THREE.Vector3(0,TOP+1.45,1.2),abyss=new THREE.Vector3(0,TOP-9,16),mid=new THREE.Vector3(0,TOP+1,0);
@@ -69,9 +69,11 @@ window.renderFrame=t=>{
   const d=dust.geometry.attributes.position;for(let i=0;i<900;i++){d.array[i*3]+=.0015*Math.sin(t+i);d.array[i*3+1]=TOP+((i*0.0173+t*.12)%14)}d.needsUpdate=true;
   // órbita: az medido a partir de +z (frente dele). 15° -> 195° (passa pelo lado e chega às costas)
   let az,rad,h,fov,look=new THREE.Vector3();
-  if(t<7){const k=ease(t/7);az=lerp(20,200,k);rad=lerp(3.4,6,ease(t/6));h=lerp(1.9,2.8,k);fov=lerp(40,46,k);
-    const kl=ease((t-4.3)/2.7);look.copy(headP).lerp(abyss,kl*.7)}
-  else{const k=ease((t-7)/3);az=lerp(195,225,k);rad=lerp(5.2,17,k);h=lerp(2.4,11,k);fov=lerp(42,52,k);look.copy(headP).lerp(abyss,.55).lerp(mid,k)}
+  const ahead=new THREE.Vector3(0,TOP+.3,9),mid2=new THREE.Vector3(0,TOP+1.2,-1),end=new THREE.Vector3(0,TOP-.6,4);
+  // sem cortes: over-the-shoulder -> giro e afastamento (guerreiros atrás dele) -> giro de volta às costas (cintura para cima, penhasco à frente)
+  if(t<2){const k=t/2;az=205-6*k;rad=2.1+.1*k;h=1.85;fov=40;look.copy(ahead).lerp(headP,.25)}
+  else if(t<6.2){const k=ease((t-2)/4.2);az=lerp(199,10,k);rad=lerp(2.2,7,k);h=lerp(1.85,2.8,k);fov=lerp(40,48,k);look.copy(ahead).lerp(mid2,ease(k*1.3)).lerp(headP,0)}
+  else{const k=ease((t-6.2)/3.8);az=lerp(10,-163,k);rad=lerp(7,4,k);h=lerp(2.8,2.2,k);fov=lerp(48,42,k);look.copy(mid2).lerp(end,k)}
   const a=az*Math.PI/180;
   cam.position.set(Math.sin(a)*rad,TOP+h+.02*Math.sin(t*9),Math.cos(a)*rad+1.2);
   cam.fov=fov;cam.updateProjectionMatrix();cam.lookAt(look);
