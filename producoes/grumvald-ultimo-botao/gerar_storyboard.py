@@ -141,7 +141,7 @@ scenes = []
 def add(**k): scenes.append(k)
 add(n=1, fase="alc", nome="O botão cai", botao="Gancho", svg=f1(), texto="",
     fala="Era só um botão.",
-    imagem="Oficina de noite, só o abajur âmbar. O botão do casaco cai na bancada e rola, ganhando velocidade, em direção à borda: abaixo, o escuro. Ao fundo, sobre um livro velho, o pequeno Grumvald de guarda, olhando.",
+    imagem="Oficina de noite, só o abajur âmbar. Uma cadeira com o casaco azul pendurado no encosto; no peito falta um botão e uma agulha com linha creme está espetada ao lado do buraco (o criador estava remendando). O botão se solta, cai no assento e rola para a borda. Grumvald, o guardião do casaco, está de pé no assento ao lado do bolso aberto, que é a cama dele. Ao fundo, no chão embaixo da bancada, a almofada com o gato Mimo dormindo.",
     camera="Travelling baixo, acompanhando o botão pelo lado, em três quartos.",
     tecnica="Botão com rastro de movimento; no fim, ele passa da borda e tomba.",
     transicao="Corte seco para a cena 2, na batida do tilintar.",
@@ -149,7 +149,7 @@ add(n=1, fase="alc", nome="O botão cai", botao="Gancho", svg=f1(), texto="",
     atencao="Os 3 primeiros segundos são o gancho: o botão já tem de estar rolando, sem abertura lenta. Escala é tudo: o botão tem de parecer pesado.")
 add(n=2, fase="alc", nome="Despertar", botao="Gancho", svg=f2(), texto="",
     fala="Mas ele sabia o que aquele botão valia.",
-    imagem="Grumvald corre pela lombada do livro, escudo no braço, olhos fixos no botão que rola lá longe. Luz do abajur atrás dele desenha contorno nos pelos.",
+    imagem="O botão despenca da borda da cadeira e cai no chão. Grumvald desce pela perna da cadeira, agarrado com as garras, e vê o botão rolando para longe pelo assoalho, com rastro pontilhado. Machado no cinto, escudo no braço esquerdo.",
     camera="Travelling lateral seguindo a corrida, subindo no fim para revelar a oficina gigante.",
     tecnica="Corrida com o pelo se movendo; sobe a câmera na última batida.",
     transicao="Corte seco.",
@@ -157,7 +157,7 @@ add(n=2, fase="alc", nome="Despertar", botao="Gancho", svg=f2(), texto="",
     atencao="O rosto precisa mostrar decisão, não susto. Ele é teimoso, não medroso.")
 add(n=3, fase="ret", nome="As montanhas de ferro", botao="Jornada", svg=f3(), texto="",
     fala="A oficina era um mundo inteiro. E ele era pequeno demais para ela.",
-    imagem="Chaves de fenda deitadas como troncos, uma serra gigante ao fundo como cordilheira de dentes. Grumvald escala e para no topo, olhando o caminho. Sombras enormes na madeira.",
+    imagem="No chão da oficina: chaves de fenda caídas como troncos, uma serra encostada na parede como cordilheira de dentes, martelos como pedras. Grumvald atravessa e escala; lá na frente, pequeno, o botão rola. Ao fundo, as pernas da bancada.",
     camera="Guindaste: sobe e recua devagar para mostrar a escala das ferramentas.",
     tecnica="Poeira no ar à luz âmbar; Grumvald minúsculo no quadro.",
     transicao="Corte seco.",
@@ -165,7 +165,7 @@ add(n=3, fase="ret", nome="As montanhas de ferro", botao="Jornada", svg=f3(), te
     atencao="Aqui entra a visão ampla em três quartos: ferramentas grandes, herói pequeno. Se o Grok errar a escala, repetir.")
 add(n=4, fase="ret", nome="O gigante adormecido", botao="Jornada", svg=f4(), texto="",
     fala="Só que o botão parou ao lado do dono da noite.",
-    imagem="Mimo, o gato cinza listrado, dorme enrolado. O botão parou junto à pata. Grumvald se aproxima na ponta dos pés, escudo baixo. A respiração do gato faz o chão vibrar.",
+    imagem="Embaixo da bancada, Mimo, o gato cinza listrado, dorme enrolado numa almofada no chão. O botão parou encostado na beirada da almofada, ao lado da pata. Grumvald se aproxima na ponta dos pés, machado no cinto, escudo baixo.",
     camera="Empurrada lenta (push-in) por trás do ombro de Grumvald.",
     tecnica="Barriga do gato subindo e descendo; vibração leve no tampo.",
     transicao="Corte seco para o olho do gato.",
@@ -181,7 +181,7 @@ add(n=5, fase="ret", nome="O olho aberto", botao="Jornada", svg=f5(), texto="",
     atencao="Cena mais tensa e mais silenciosa. O reflexo de Grumvald no olho é o detalhe que vende; se não vier, gerar de novo.")
 add(n=6, fase="ret", nome="A poça de cola", botao="Jornada", svg=f6(), texto="",
     fala="Cada passo ficava mais pesado. Mas ele não soltou.",
-    imagem="A volta cruza uma poça de cola transparente e brilhante. Grumvald afunda até os joelhos, botão contra o peito, e corta com o machado os fios de cola que esticam e estalam.",
+    imagem="Na volta, um frasco de cola tombado no chão formou uma poça entre a almofada e a cadeira. O botão agora está amarrado nas costas dele com uma tira de couro. Grumvald afunda até os joelhos e é a única hora em que o machado está na mão: ele corta os fios de cola que esticam e estalam, e depois o guarda de volta no cinto.",
     camera="Plano médio lateral, leve tremor de câmera na mão.",
     tecnica="Fios de cola esticando e voltando; reflexo dançando na superfície.",
     transicao="Corte seco.",
@@ -189,7 +189,7 @@ add(n=6, fase="ret", nome="A poça de cola", botao="Jornada", svg=f6(), texto=""
     atencao="A cola tem de parecer cola (viscosa), não água. Reflexo do abajur na superfície ajuda.")
 add(n=7, fase="ret", nome="A subida", botao="Jornada", svg=f7(), texto="",
     fala="O casaco estava lá em cima. Como sempre esteve.",
-    imagem="Grumvald sobe pela manga do casaco pendurado na cadeira, agarrado a um fio de linha que desce do pote, botão amarrado nas costas. Lá embaixo, a oficina pequena.",
+    imagem="A manga do casaco desce até o chão. Grumvald sobe por ela, agarrado ao tecido, botão amarrado nas costas, machado no cinto. Lá embaixo, o assoalho ficou pequeno.",
     camera="Contra-plongée, inclina para cima acompanhando a subida e recua para mostrar a altura.",
     tecnica="Linha balançando de leve; tecido da manga com textura.",
     transicao="Fusão curta para o forro do casaco.",
@@ -197,15 +197,15 @@ add(n=7, fase="ret", nome="A subida", botao="Jornada", svg=f7(), texto="",
     atencao="A sensação é de vertigem. Cuidado para as mãos dele segurarem o fio de verdade.")
 add(n=8, fase="mar", nome="A descoberta", botao="Emoção", svg=f8(), texto="",
     fala="Não era um botão qualquer. Era o último ponto que alguém deu com amor.",
-    imagem="No forro do casaco, um bordado antigo em linha creme, delicado e gasto. Grumvald, pequeno ao lado, inclina a cabeça e toca os pontos com a pata. Os olhos suavizam.",
+    imagem="No peito do casaco, a lapela dobrada mostra o forro com um bordado antigo em linha creme (flores e ramos, sem letras). Perto, o buraco do botão e a agulha ainda espetada. Grumvald toca os pontos com a pata e os olhos suavizam.",
     camera="Empurrada lenta e suave sobre o bordado; a luz âmbar aumenta um pouco.",
     tecnica="Close do bordado em macro, trama do tecido visível.",
     transicao="Corte seco.",
     som="Piano muito baixo e suave entra aqui, sem voz.",
-    atencao="Bordado só como pontos em cursivo, sem texto legível: o Grok erra letras. O sentimento vem do rosto dele.")
+    atencao="Bordado só com flores e ramos, sem letras: o Grok erra texto. O sentimento vem do rosto dele.")
 add(n=9, fase="mar", nome="O ponto final", botao="Emoção", svg=f9(), texto="",
     fala="Ele costurou como quem guarda uma promessa.",
-    imagem="Grumvald puxa a agulha gigante pelo tecido, três voltas, e o fio aperta a cada puxada. O último nó é feito com os dentes. Foco passa da agulha para o rosto dele.",
+    imagem="Ele tira o botão das costas, apoia no buraco do peito e usa a agulha que já estava espetada no casaco: três voltas, o fio aperta a cada puxada, o último nó com os dentes. Escudo largado ao lado, machado no cinto.",
     camera="Close firme, troca de foco (rack focus) da agulha para o rosto.",
     tecnica="Fio esticando; botão fixando no tecido.",
     transicao="Corte seco.",
@@ -213,7 +213,7 @@ add(n=9, fase="mar", nome="O ponto final", botao="Emoção", svg=f9(), texto="",
     atencao="Agulha e linha são adereços difíceis para IA. Se vier torto, simplificar: ele só amarra o fio no botão.")
 add(n=10, fase="mar", nome="O sono", botao="Fecho", svg=f10(), texto="GRUMVALD",
     fala="No outro dia, o criador vestiu o casaco. E nunca soube quem estava dentro do bolso.",
-    imagem="Uma mão enorme levanta o casaco; o bolso balança. Grumvald escorrega para dentro e se enrola para dormir. A luz âmbar diminui até o quadro escurecer. Entra o título GRUMVALD.",
+    imagem="Ele volta para o bolso, a cama dele, e se enrola de lado para dormir, escudo ao lado. De manhã, uma mão enorme levanta o casaco. A luz âmbar diminui até o quadro escurecer. Entra o título GRUMVALD.",
     camera="Push-in lento no rosto dele dormindo, depois fade para preto.",
     tecnica="Brilho âmbar suave no rosto; dedos gigantes na borda do quadro.",
     transicao="Fade para preto de 0,5 s, título discreto no fim.",
@@ -289,7 +289,7 @@ sub(r'<img class="me" src="%%FOTO%%" alt="">', '<img class="me" src="%%FOTO%%" a
 sub(r'<h1>', '<h1 style="font-size:clamp(52px,8vw,112px)">')
 sub(r'<div class="selos">.*?</div>', '<div class="selos"><span class="glass">Vertical 9:16</span><span class="glass">~80 s</span><span class="glass">10 clipes de 8 s</span><span class="glass">Grok Imagine</span><span class="glass"><b>CENA 01 · 0–8 S</b> O botão cai</span></div>')
 sub(r'<h2 id="h-sobre">.*?</h2>', '<h2 id="h-sobre">Era só um botão.<br>Era <mark>muito mais.</mark></h2>')
-sub(r'<p class="sub">Roteiro v3\.1.*?</p>', '<p class="sub">Grumvald, o guerreiro lobo-urso em miniatura, enfrenta uma oficina gigante (montanhas de ferramentas, um gato adormecido, uma poça de cola) para recuperar o último botão do casaco do criador. No forro, ele descobre um bordado da avó. <br><br>Os quadros são desenhados em lápis com aquarela, com a foto ao lado como referência do Grumvald.</p>')
+sub(r'<p class="sub">Roteiro v3\.1.*?</p>', '<p class="sub">Grumvald, o guerreiro lobo-urso em miniatura, enfrenta uma oficina gigante (montanhas de ferramentas, um gato adormecido, uma poça de cola) para recuperar o último botão do casaco do criador. No forro, ele descobre um bordado da avó. <br><br>Os quadros são desenhados em lápis com aquarela, com a foto ao lado como referência do Grumvald. <br><br><b>Continuidade fixa:</b> sem rabo; um escudo no braço esquerdo; machado no cinto (só vai para a mão na cena 6, para cortar a cola); botão creme de quatro furos com ~40% da altura dele (amarrado nas costas da cena 6 até a costura); percurso: cadeira → chão → almofada do gato → frasco de cola → manga do casaco → peito → bolso.</p>')
 sub(r'<p class="eyebrow">As três fases <i></i></p><h2 id="h-fases">.*?</h2><p class="sub">.*?</p>', '<p class="eyebrow">As três fases <i></i></p><h2 id="h-fases">Da corrida à <mark>emoção.</mark></h2><p class="sub">O gancho prende nos primeiros 8 s, a jornada mantém a tensão e o fim entrega o sentimento.</p>')
 sub(r'<div class="fcards">.*?</a>\n</div>', '''<div class="fcards">
 <a class="fc glass amber" href="#c1"><span class="ic">01</span><h3>Gancho</h3><p>O botão rola para o abismo e o herói corre atrás.</p><small>0–16 s · cenas 1–2</small><span class="go">↗</span></a>
