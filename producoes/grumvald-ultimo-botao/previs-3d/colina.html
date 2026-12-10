@@ -66,6 +66,7 @@ const headP=new THREE.Vector3(0,TOP+1.45,1.2),abyss=new THREE.Vector3(0,TOP-9,16
 window.renderFrame=t=>{
   for(const c of chasers){const z=c.userData.z0+c.userData.sp*t;c.position.set(c.userData.x,hgt(c.userData.x,z),z);c.rotation.z=Math.sin(t*6+c.userData.x)*.05}
   hero.rotation.x=.2+.015*Math.sin(t*2.2);hero.position.y=hgt(0,1.0)+.02*Math.sin(t*4.4);
+  { const g=Math.max(0,Math.min(1,(t-7.0)/2.6)); hero.rotation.y=-1.75*Math.sin(Math.PI*g)**2; }
   const d=dust.geometry.attributes.position;for(let i=0;i<900;i++){d.array[i*3]+=.0015*Math.sin(t+i);d.array[i*3+1]=TOP+((i*0.0173+t*.12)%14)}d.needsUpdate=true;
   // órbita: az medido a partir de +z (frente dele). 15° -> 195° (passa pelo lado e chega às costas)
   let az,rad,h,fov,look=new THREE.Vector3();
@@ -74,6 +75,7 @@ window.renderFrame=t=>{
   if(t<2){const k=t/2;az=205-6*k;rad=2.1+.1*k;h=1.85;fov=40;look.copy(ahead).lerp(headP,.25)}
   else if(t<6.2){const k=ease((t-2)/4.2);az=lerp(199,10,k);rad=lerp(2.2,7,k);h=lerp(1.85,2.8,k);fov=lerp(40,48,k);look.copy(ahead).lerp(mid2,ease(k*1.3)).lerp(headP,0)}
   else{const k=ease((t-6.2)/3.8);az=lerp(10,-163,k);rad=lerp(7,4,k);h=lerp(2.8,2.2,k);fov=lerp(48,42,k);look.copy(mid2).lerp(end,k)}
+  { const g=Math.max(0,Math.min(1,(t-7.0)/2.6)),pp=Math.sin(Math.PI*g)**2; rad=lerp(rad,1.6,pp);h=lerp(h,1.5,pp);fov=lerp(fov,32,pp);look.lerp(new THREE.Vector3(-.15,TOP+1.38,1.45),pp); }
   const a=az*Math.PI/180;
   cam.position.set(Math.sin(a)*rad,TOP+h+.02*Math.sin(t*9),Math.cos(a)*rad+1.2);
   cam.fov=fov;cam.updateProjectionMatrix();cam.lookAt(look);
