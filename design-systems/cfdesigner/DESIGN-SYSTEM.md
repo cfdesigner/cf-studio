@@ -116,6 +116,20 @@ Fotos em luz baixa, 70% ou mais em sombra, vinheta preta até `void` onde há te
 
 Neon, gradientes coloridos (só vinheta preta), emoji em peças, barras de REC/timecode/fps (o `ReelFrame` tem `bars={false}` por padrão: assim fica), texto grande e chamativo no fim.
 
+### O que evita cara de template
+
+Peça genérica nasce de padrão aplicado sem decisão. Antes de mostrar, confira que o quadro não caiu em nenhum destes:
+
+- **Tudo no mesmo peso:** texto grande, médio e pequeno com a mesma força. Sempre um elemento manda e o resto é apoio.
+- **Tudo centralizado e simétrico por padrão:** posição escolhida pela cena (onde está o rosto, onde há espaço livre), não pelo centro do quadro.
+- **Cartões e caixinhas todos do mesmo tamanho e no mesmo ritmo de entrada:** variar tamanho, ordem e tempo, dentro dos movimentos aprovados (bounce, saída rápida, wiggle sutil).
+- **Ícone genérico de banco de ícones** só para "ilustrar" a palavra: usar só quando carrega informação.
+- **Sombra e brilho padrão** em tudo: a profundidade vem do vidro esfumaçado e da vinheta, não de sombra aplicada em cada peça.
+- **Entrada genérica de título** (aparece parada, sem intenção): usar as entradas aprovadas do banco de efeitos.
+- **Fonte padrão do sistema ou fonte nova sem aprovação:** só as fontes da ficha.
+- **Cor nova sem decisão:** não acrescentar cor fora da paleta da ficha para "dar vida".
+- **Elemento sem função:** se tirar o elemento e a mensagem continua igual, tire.
+
 ## Exemplos que renderizam
 
 `CFDesigner-Componentes` (quadro com tudo), `CFDesigner-Legendas-Exemplo`, `CFDesigner-Efeitos-Exemplo`, `CFDesigner-Graficos-Exemplo` (os 5 gráficos, usa imagens de apoio de `public/entrada/`), `CFDesigner-Fundos-Exemplo` (as 6 telas de fundo) e `CFDesigner-Icone-Inclinacao` (amostra da inclinação).
