@@ -1,0 +1,88 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruaria Skateparks · Layout da home (proposta)</title><link rel="stylesheet" href="ruaria.css">
+<style>
+.pg{max-width:1320px;margin:0 auto;padding:0 56px}
+header{position:absolute;top:0;left:0;right:0;z-index:5}
+header .pg{display:flex;justify-content:space-between;align-items:center;height:104px}
+header img{height:54px} nav a{margin-left:34px;color:var(--branco);opacity:.8} nav a:hover{opacity:1}
+.hero{position:relative;min-height:900px;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#23262C,#0B0B0C 70%)}
+.hero .foto{position:absolute;inset:0;background:url(../assets/portfolio/skatepark-photo-04.jpg) center 40%/cover;filter:grayscale(.85) contrast(1.15) brightness(.78)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0B0B0Caa 0%,transparent 28%,transparent 45%,#0B0B0C 100%)}
+.hero .pg{position:relative;z-index:2;padding-bottom:84px;width:100%}
+.hero h1{font-family:var(--titulo);font-weight:400;font-size:190px;line-height:.9;text-transform:uppercase;margin:20px 0 28px}
+.hero .linha{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.hero p{max-width:480px}
+.regua{width:80px;height:6px;background:var(--vermelho);margin-bottom:26px}
+.faixa{background:var(--vermelho);padding:18px 0;overflow:hidden;white-space:nowrap}
+.faixa span{display:inline-block;font-family:var(--rotulo);font-weight:500;font-size:14px;letter-spacing:.3em;text-transform:uppercase;margin-right:46px}
+section{padding:130px 0}
+.sec-rot{display:flex;gap:18px;align-items:center;margin-bottom:34px;color:var(--concreto)} .sec-rot b{color:var(--vermelho);font-weight:500}
+h2{font-family:var(--titulo);font-weight:400;font-size:120px;line-height:.9;text-transform:uppercase;margin-bottom:30px}
+.sobre{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:center}
+.sobre .foto{height:620px;background:url(../assets/hero.jpg) 66% 50%/cover;position:relative}
+.sobre .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 50%}
+.servicos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
+.serv{background:var(--grafite);border:1px solid var(--linha);padding:34px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .3s,transform .3s}
+.serv:hover{border-color:var(--vermelho);transform:translateY(-4px)}
+.serv .n{font-family:var(--titulo);font-size:64px;color:var(--vermelho);line-height:1}
+.serv h3{font-family:var(--titulo);font-weight:400;font-size:40px;text-transform:uppercase;line-height:.95;margin-bottom:12px}
+.serv p{color:var(--concreto);font-size:17px}
+.projetos .grade{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:300px;gap:18px;margin-top:50px}
+.proj{position:relative;overflow:hidden;background:#000}
+.proj img{width:100%;height:100%;object-fit:cover}
+.proj .leg{position:absolute;left:0;right:0;bottom:0;padding:60px 24px 22px;background:linear-gradient(180deg,transparent,#000c)}
+.proj .leg .rotulo{font-size:12px} .proj .leg b{display:block;font-family:var(--titulo);font-weight:400;font-size:34px;text-transform:uppercase;margin-top:6px}
+.proj.g{grid-row:span 2}
+.jeito{background:var(--papel);color:var(--tinta);position:relative;overflow:hidden}
+.jeito .texto-apoio{color:#4a4b50}
+.jeito h2 span{color:var(--vermelho-obra)}
+.jeito .grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.pull{font-family:var(--titulo);font-size:300px;line-height:.8;color:transparent;-webkit-text-stroke:2px #29292a55;text-transform:uppercase}
+.cta{text-align:center;position:relative;overflow:hidden}
+.cta h2{font-size:150px}
+.cta::before{content:"";position:absolute;left:-10%;right:-10%;top:40%;height:170px;background:var(--vermelho);transform:rotate(-5deg);z-index:0}
+.cta .pg{position:relative;z-index:1}
+.cta h2 span{display:block}
+footer{border-top:1px solid var(--linha);padding:60px 0;color:var(--concreto)}
+footer .pg{display:flex;justify-content:space-between;align-items:center}
+footer img{height:50px}
+</style></head><body>
+<header><div class="pg"><img src="../assets/logos/logo-fundo-escuro.png" alt="Ruaria skateparks"><nav class="rotulo"><a href="#sobre">Sobre</a><a href="#atuacao">Atuação</a><a href="#projetos">Projetos</a><a href="#jeito">Nosso jeito</a><a class="botao" style="margin-left:34px;padding:14px 22px" href="#contato">Fale com a Ruaria ↗</a></nav></div></header>
+
+<div class="hero grao"><div class="foto"></div><div class="pg">
+<div class="rotulo vermelho">Ruaria Skateparks · Espaço público</div>
+<h1>Espaços para<br>viver a cidade</h1>
+<div class="linha"><div><div class="regua"></div><p class="texto-apoio">Projetamos pistas e espaços públicos para conectar pessoas à cidade</p></div>
+<div class="rotulo" style="color:var(--concreto)">Skate · Cidade · Encontro &nbsp;↓</div></div></div></div>
+<div class="faixa"><span>Pistas públicas e privadas</span><span>Modelagem 3D e BIM</span><span>Do conceito à obra</span><span>Pistas públicas e privadas</span><span>Modelagem 3D e BIM</span><span>Do conceito à obra</span></div>
+
+<section id="sobre"><div class="pg"><div class="sec-rot rotulo"><b>01</b> / Sobre a Ruaria</div>
+<div class="sobre"><div><h2>Sabe quando um lugar dá vontade de ficar?</h2><p class="texto-apoio" style="font-size:24px;max-width:500px">É isso que a gente quer criar. Projetamos skateparks e espaços públicos que convidam as pessoas a ocupar, se movimentar e fazer parte da cidade.</p></div>
+<div class="foto"><img class="bw" src="../assets/hero.jpg" alt=""></div></div></div></section>
+
+<section id="atuacao" style="padding-top:0"><div class="pg"><div class="sec-rot rotulo"><b>02</b> / O que fazemos</div>
+<h2>Desenho que<br>vira movimento</h2><p class="texto-apoio" style="max-width:600px">Da primeira ideia à entrega da obra, unimos vivência do skate, arquitetura e tecnologia para criar pistas com identidade.</p>
+<div class="servicos">
+<div class="serv"><span class="n">01</span><div><h3>Pistas públicas e privadas</h3><p>Projetos executivos que respeitam a fluidez, a criatividade e o estilo de quem anda de skate.</p></div></div>
+<div class="serv"><span class="n">02</span><div><h3>Modelagem 3D e BIM</h3><p>Tecnologia aplicada ao projeto para detalhar soluções precisas e apoiar processos construtivos mais eficientes.</p></div></div>
+<div class="serv"><span class="n">03</span><div><h3>Do conceito à obra</h3><p>Uma visão completa do desenvolvimento: do conceito inicial aos detalhes e à finalização da pista.</p></div></div>
+</div></div></section>
+
+<section id="projetos" class="projetos" style="padding-top:0"><div class="pg"><div class="sec-rot rotulo"><b>03</b> / Universo Ruaria</div>
+<h2>Espaços criados<br>para acontecer</h2>
+<div class="grade">
+<a class="proj g" href="#"><img class="bw" src="../assets/portfolio/trinda-frame-01.jpg" style="object-position:30% 50%" alt=""><div class="leg"><span class="rotulo vermelho">01 · Pistas e linhas</span><b>Skate para todos</b></div></a>
+<a class="proj" href="#"><img class="bw" src="../assets/portfolio/skatepark-photo-02.jpg" alt=""><div class="leg"><span class="rotulo vermelho">02 · Bowls e transições</span><b>Curvas em movimento</b></div></a>
+<a class="proj" href="#"><img class="bw" src="../assets/portfolio/trinda-frame-02.jpg" style="object-position:35% 50%" alt=""><div class="leg"><span class="rotulo vermelho">Obra</span><b>Da solda ao concreto</b></div></a>
+<a class="proj" href="#"><img class="bw" src="../assets/portfolio/waterfront-render-02.jpg" alt=""><div class="leg"><span class="rotulo vermelho">Estudo</span><b>Um espaço junto à orla</b></div></a>
+<a class="proj" href="#"><img class="bw" src="../assets/portfolio/skatepark-photo-03.jpg" alt=""><div class="leg"><span class="rotulo vermelho">03 · Cidade e encontro</span><b>Um lugar para ficar</b></div></a>
+</div></div></section>
+
+<section id="jeito" class="jeito grao"><div class="pg"><div class="sec-rot rotulo" style="color:#55565b"><b style="color:var(--vermelho-obra)">04</b> / Nosso jeito</div>
+<div class="grid"><div><h2>A cidade acontece <span>na rua</span></h2><p class="texto-apoio" style="font-size:22px;max-width:520px">A vivência de quem anda orienta o desenho. Do conceito à obra, combinamos criatividade, funcionalidade e modelagem técnica para que cada pista tenha linhas fluidas, respeite o lugar e funcione no dia a dia.</p><p style="margin-top:36px"><a class="botao" href="#contato">Conte pra gente sua ideia ↗</a></p></div>
+<div class="pull">Rua</div></div></div></section>
+
+<section id="contato" class="cta"><div class="pg"><div class="sec-rot rotulo" style="justify-content:center"><b>05</b> / Próximo passo</div>
+<h2><span>Vamos colocar</span><span>uma ideia na rua?</span></h2><p style="margin-top:110px"><a class="botao" href="#">Fale com a Ruaria ↗</a></p></div></section>
+<footer><div class="pg"><img src="../assets/logos/logo-fundo-escuro.png" alt=""><div class="rotulo" style="text-align:right">Skate · Arquitetura · Cidade<br><span style="color:#777">© 2026 Ruaria Skateparks</span></div></div></footer>
+</body></html>

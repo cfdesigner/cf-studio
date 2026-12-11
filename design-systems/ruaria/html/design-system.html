@@ -1,0 +1,134 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RUARIA SKATE PARKS · Design system</title><link rel="stylesheet" href="ruaria.css">
+<style>
+.pg{max-width:1240px;margin:0 auto;padding:0 56px}
+header.topo{position:sticky;top:0;z-index:10;background:#0B0B0Cee;backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+header.topo .pg{display:flex;justify-content:space-between;align-items:center;height:72px}
+header.topo img{height:40px}
+nav a{margin-left:28px;color:var(--concreto)} nav a:hover{color:var(--branco)}
+section{padding:110px 0 30px;border-bottom:1px solid var(--linha)}
+section>.pg>.rotulo{color:var(--vermelho);margin-bottom:16px}
+h2{font-family:var(--titulo);font-weight:400;font-size:84px;line-height:.92;text-transform:uppercase;margin-bottom:22px}
+.lead{max-width:640px;margin-bottom:56px}
+.capa{padding:110px 0 80px;position:relative;overflow:hidden}
+.capa h1{font-family:var(--titulo);font-weight:400;font-size:230px;line-height:.86;text-transform:uppercase}
+.capa h1 span{color:var(--vermelho)}
+.capa .foto{position:absolute;right:0;top:0;bottom:0;width:48%;background:url(../assets/portfolio/skatepark-photo-04.jpg) center/cover;filter:grayscale(1) contrast(1.15) brightness(.7);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.capa .pg{position:relative}
+.logos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.logo-card{height:240px;display:flex;align-items:center;justify-content:center;border:1px solid var(--linha)}
+.logo-card img{width:62%}
+.logo-card.claro{background:var(--branco)} .logo-card.escuro{background:var(--preto)}
+.logo-card.simb img{width:30%}
+.cores{display:grid;grid-template-columns:2.2fr 1fr 1fr;grid-template-rows:230px 130px;gap:0}
+.cor{padding:22px;display:flex;flex-direction:column;justify-content:flex-end}
+.cor b{font-weight:600;font-size:26px}.cor small{font-family:var(--rotulo);font-size:13px;letter-spacing:.14em;opacity:.8}
+.cor .rotulo{font-size:11px;opacity:.8;margin-bottom:6px}
+.prop{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prop div{padding:22px;border:1px solid var(--linha)}
+.prop b{display:block;margin-bottom:8px;font-size:18px}
+.tipo{display:grid;grid-template-columns:1.5fr 1fr;gap:56px}
+.amostra{border-top:1px solid var(--linha);padding:26px 0}
+.amostra .rotulo{color:var(--concreto);margin-bottom:12px}
+.escala div{display:flex;align-items:baseline;gap:20px;border-top:1px solid var(--linha);padding:14px 0}
+.escala .rotulo{width:110px;color:var(--concreto);font-size:11px}
+.compo{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cx{border:1px solid var(--linha);padding:28px;background:var(--grafite)}
+.cx .rotulo{color:var(--concreto);font-size:11px;margin-bottom:22px}
+.card-p{background:var(--grafite);border:1px solid var(--linha);width:100%}
+.card-p img{height:130px;width:100%;object-fit:cover}
+.card-p .rotulo{padding:14px 18px;font-size:12px}
+.tag{display:inline-block;background:var(--vermelho);padding:9px 14px;font-family:var(--rotulo);font-weight:500;font-size:12px;letter-spacing:.28em;text-transform:uppercase}
+.regua{display:flex;align-items:center;gap:16px;margin-top:24px}.regua i{display:block;width:70px;height:5px;background:var(--vermelho)}
+.templates{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.templates figure img{width:100%;border:1px solid var(--linha)}
+.templates figcaption{margin-top:12px;font-size:15px;color:var(--concreto)}
+.templates figcaption b{display:block;color:var(--branco);font-weight:500}
+.regras{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.regras div{border:1px solid var(--linha);padding:26px}
+.regras h3{font-family:var(--titulo);font-weight:400;font-size:34px;text-transform:uppercase;margin-bottom:14px}
+.regras li{margin:0 0 8px 18px;color:var(--concreto)}
+.nao h3{color:var(--vermelho)}
+footer{padding:60px 0;color:var(--concreto)}
+</style></head><body>
+<header class="topo"><div class="pg"><img src="../assets/logos/logo-fundo-escuro.png" alt="Ruaria skateparks"><nav class="rotulo"><a href="#marca">Marca</a><a href="#cor">Cor</a><a href="#tipo">Tipografia</a><a href="#imagem">Imagem</a><a href="#componentes">Componentes</a><a href="#templates">Templates</a><a href="#regras">Regras</a></nav></div></header>
+
+<div class="capa grao"><div class="foto"></div><div class="pg">
+<div class="rotulo vermelho" style="margin-bottom:26px">Design system · versão 0.1 · 11/12/2026</div>
+<h1>Ruaria<br><span>Skate</span><br>Parks</h1>
+<p class="texto-apoio" style="max-width:520px;margin-top:38px">Rua, obra e cidade em preto, branco e um vermelho forte. Premium e documental, sem enfeite.</p></div></div>
+
+<section id="marca"><div class="pg"><div class="rotulo">01 · Marca</div><h2>Logos oficiais</h2>
+<p class="texto-apoio lead">Arquivos enviados pelo dono. Não redesenhar nem recolorir. Fundo escuro usa a versão de nome branco; fundo claro, a de nome grafite.</p>
+<div class="logos">
+<div class="logo-card escuro"><img src="../assets/logos/logo-fundo-escuro.png" alt=""></div>
+<div class="logo-card claro"><img src="../assets/logos/logo-fundo-claro.png" alt=""></div>
+<div class="logo-card escuro simb"><img src="../assets/logos/simbolo.png" alt=""></div>
+<div class="logo-card claro"><img src="../assets/logos/instagram-arroba.png" alt="" style="width:70%"></div>
+</div></div></section>
+
+<section id="cor"><div class="pg"><div class="rotulo">02 · Cor</div><h2>Vermelho, preto e branco</h2>
+<p class="texto-apoio lead">O vermelho é assinatura, não papel de parede: aparece em tarja, linha, botão e destaque. O resto é preto, grafite, concreto e branco. Amarelo e azul do site antigo saem.</p>
+<div class="cores">
+<div class="cor" style="background:var(--vermelho);grid-row:1/2"><span class="rotulo">Protagonista · oficial</span><b>Vermelho Ruaria</b><small>#FF1A1A</small></div>
+<div class="cor" style="background:var(--preto);border:1px solid var(--linha)"><span class="rotulo">Fundo</span><b>Preto</b><small>#0B0B0C</small></div>
+<div class="cor" style="background:var(--branco);color:var(--preto)"><span class="rotulo">Texto</span><b>Branco</b><small>#F4F4F1</small></div>
+<div class="cor" style="background:var(--vermelho-obra)"><span class="rotulo">Áreas grandes · texto sobre claro</span><b>Vermelho obra</b><small>#C4151C</small></div>
+<div class="cor" style="background:var(--grafite);border:1px solid var(--linha)"><span class="rotulo">Cartões</span><b>Grafite</b><small>#1B1B1D</small></div>
+<div class="cor" style="background:var(--concreto);color:var(--preto)"><span class="rotulo">Apoio</span><b>Concreto</b><small>#B9B9B3</small></div>
+</div>
+<div class="prop"><div><b>70% preto e grafite</b><span class="texto-apoio" style="font-size:16px">Fundo dominante nos vídeos, no site e nos posts premium.</span></div><div><b>20% branco e concreto</b><span class="texto-apoio" style="font-size:16px">Texto, papel de concreto nos posts claros, apoio.</span></div><div><b>10% vermelho</b><span class="texto-apoio" style="font-size:16px">Um ponto de cor por peça: tarja, linha, botão, palavra-chave.</span></div></div>
+</div></section>
+
+<section id="tipo"><div class="pg"><div class="rotulo">03 · Tipografia</div><h2>Anton pesa, Outfit explica</h2>
+<div class="tipo"><div>
+<div class="amostra"><div class="rotulo">Título · Anton · caixa alta · entrelinha .88</div><div class="titulo" style="font-size:150px">Rua em<br>movimento</div></div>
+<div class="amostra"><div class="rotulo">Texto · Outfit 400</div><p style="font-size:30px;line-height:1.25;max-width:560px">Projetamos pistas e espaços públicos para conectar pessoas à cidade</p></div>
+<div class="amostra"><div class="rotulo">Rótulo · Lexend 500 · caixa alta · espaçado</div><div class="rotulo" style="font-size:18px">Skate · Arquitetura · Cidade</div></div>
+</div><div class="escala">
+<div><span class="rotulo">Título XL</span><span class="titulo" style="font-size:72px">Aa</span></div>
+<div><span class="rotulo">Título M</span><span class="titulo" style="font-size:44px">Do desenho à pista</span></div>
+<div><span class="rotulo">Texto L</span><span style="font-size:24px">Um lugar para ficar</span></div>
+<div><span class="rotulo">Texto M</span><span style="font-size:18px;color:var(--concreto)">Projeto, 3D e obra</span></div>
+<div><span class="rotulo">Rótulo</span><span class="rotulo">Obra · 01</span></div>
+</div></div></div></section>
+
+<section id="imagem"><div class="pg"><div class="rotulo">04 · Imagem e textura</div><h2>Obra real, em preto e branco</h2>
+<p class="texto-apoio lead">Foto de obra e de pista em uso, sempre real. Preto e branco com contraste alto como padrão; a cor volta ao passar o mouse (site) ou em momentos de destaque. Papel de concreto com grão nos posts claros. O uniforme vermelho da equipe é o único elemento de cor que entra na foto.</p>
+<div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;height:360px">
+<div style="background:url(../assets/portfolio/trinda-frame-01.jpg) center/cover" class="bw"></div>
+<div style="background:url(../assets/portfolio/skatepark-photo-02.jpg) center/cover" class="bw"></div>
+<div style="background:url(../assets/portfolio/trinda-frame-02.jpg) 30% 50%/cover" class="bw"></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px">
+<div class="papel grao" style="height:150px;padding:20px"><span class="rotulo" style="color:var(--vermelho-obra)">Papel de concreto</span></div>
+<div class="grao" style="height:150px;padding:20px;background:radial-gradient(120% 80% at 50% 0%,#23262C,#0B0B0C 70%)"><span class="rotulo" style="color:var(--concreto)">Grafite fosco</span></div>
+<div style="height:150px;padding:20px;background:var(--vermelho)"><span class="rotulo">Pincelada e varredura</span></div></div>
+</div></section>
+
+<section id="componentes"><div class="pg"><div class="rotulo">05 · Componentes</div><h2>Peças básicas</h2>
+<div class="compo">
+<div class="cx"><div class="rotulo">Botão</div><a class="botao" href="#">Fale com a Ruaria ↗</a><br><br><a class="botao botao-linha" href="#">Ver projetos ↗</a></div>
+<div class="cx"><div class="rotulo">Tarja e régua</div><span class="tag">Obra · Trinda Time's</span><div class="regua"><i></i><span class="rotulo" style="color:var(--concreto)">Skatepark · Espaço público</span></div></div>
+<div class="cx"><div class="rotulo">Cartão de projeto</div><div class="card-p"><img class="bw" src="../assets/portfolio/trinda-frame-03.jpg" alt=""><div class="rotulo">Obra</div></div></div>
+<div class="cx" style="grid-column:span 2"><div class="rotulo">Título com régua</div><div class="titulo" style="font-size:96px">Do desenho<br>à pista</div><div class="regua"><i></i></div><p class="texto-apoio" style="margin-top:14px;font-size:18px;max-width:420px">Projeto, modelagem 3D e obra para espaços em que as pessoas querem ficar</p></div>
+<div class="cx"><div class="rotulo">Numeração de seção</div><div class="rotulo vermelho">01 / Sobre a Ruaria</div><div class="rotulo" style="margin-top:14px;color:var(--concreto)">02 / O que fazemos</div><div class="rotulo" style="margin-top:14px;color:var(--concreto)">03 / Universo Ruaria</div></div>
+</div></div></section>
+
+<section id="templates"><div class="pg"><div class="rotulo">06 · Templates de post (4:5)</div><h2>Quatro famílias</h2>
+<p class="texto-apoio lead">Aprovados pelo dono em 11/12/2026. Cada um vira uma família de variações.</p>
+<div class="templates">
+<figure><img src="img/T1.png" alt=""><figcaption><b>Premium escuro</b>Base do site e dos posts de projeto.</figcaption></figure>
+<figure><img src="img/T2.png" alt=""><figcaption><b>Vertical</b>Palavra gigante com a pessoa por cima.</figcaption></figure>
+<figure><img src="img/T3.png" alt=""><figcaption><b>Faixas</b>Diagonais com texto fino.</figcaption></figure>
+<figure><img src="img/T4.png" alt=""><figcaption><b>Colagem</b>Painéis P&amp;B e bloco vermelho.</figcaption></figure>
+</div>
+<p style="margin-top:34px"><a class="botao" href="site-home.html">Ver layout da home do site ↗</a></p>
+</div></section>
+
+<section id="regras"><div class="pg"><div class="rotulo">07 · Regras</div><h2>Faça e não faça</h2>
+<div class="regras">
+<div><h3>Faça</h3><ul><li>Um ponto de vermelho por peça</li><li>Foto real de obra, pista e equipe</li><li>Título curto, pesado, em caixa alta</li><li>Texto de apoio pequeno e suave</li><li>Legenda de vídeo sem ponto final</li><li>Entrelinha curta (títulos .88, texto 1,22)</li></ul></div>
+<div class="nao"><h3>Não faça</h3><ul><li>Amarelo e azul como protagonistas</li><li>Redesenhar ou recolorir a logo</li><li>Banco de imagem genérica ou render sem identificar</li><li>Textão ou vários destaques disputando</li><li>Número, cliente ou prêmio sem fonte</li><li>Rosto coberto por gráfico</li></ul></div>
+</div></div></section>
+<footer><div class="pg rotulo">Ruaria Skate Parks · design system 0.1 · material de trabalho</div></footer>
+</body></html>

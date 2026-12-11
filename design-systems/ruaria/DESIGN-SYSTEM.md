@@ -21,6 +21,9 @@ Referência do dono (11/12/2026): título gigante com a foto dentro das letras e
 ## Templates de imagem 4:5 (etapa 2b, em aprovação)
 O dono pediu começar por **templates** (não vídeo). Referências dele (11/12/2026): título gigante com pessoa por cima, palavra vertical, faixas diagonais, colagem P&B e, **como padrão premium, um layout de site escuro** (grafite fosco, foto grande com fade, rótulos finos, cartões, botão de cor). Templates: `Ruaria-T1-Premium` (escuro, premium), `T2-Vertical`, `T3-Faixas`, `T4-Colagem` (1080×1350, `components/Templates.tsx`). Final em PNG `--scale=2.5`.
 
+## Páginas HTML (abrir no navegador)
+`html/design-system.html` (marca, cor, tipografia, imagem, componentes, templates e regras) e `html/site-home.html` (layout da home do site, proposta no estilo premium escuro). Compartilham `html/ruaria.css`. Fotos: as do site atual, até o dono mandar as originais. Imagens artísticas: o dono gera no Nano Banana ou GPT Image; eu escrevo o prompt.
+
 ## Etapas seguintes (pendentes)
 Legendas (4 opções), números, terceiro (só se pedir), fecho final, site.
 
