@@ -12,6 +12,10 @@ import solda from "../assets/portfolio/trinda-frame-02.jpg";
 import obra from "../assets/portfolio/trinda-frame-01.jpg";
 import grafite from "../assets/portfolio/trinda-frame-03.jpg";
 import renderOrla from "../assets/portfolio/waterfront-render-02.jpg";
+import refFila from "../assets/referencias/skates-fila.jpg";
+import refCadarco from "../assets/referencias/salto-cadarco.jpg";
+import refContraluz from "../assets/referencias/contraluz.jpg";
+import refPorDoSol from "../assets/referencias/por-do-sol.jpg";
 import "../fonts";
 
 export const TEMPLATE_W = 1080;
@@ -182,3 +186,68 @@ export const TemplatePremium3: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+const gelo = colors.azulGelo;
+const tonNoite: React.CSSProperties = { filter: "grayscale(1) contrast(1.15) brightness(0.8)" };
+const veuNoite = (o = 0.5): React.CSSProperties => ({ position: "absolute", inset: 0, background: `linear-gradient(180deg, ${colors.marinho}, ${colors.noite})`, opacity: o });
+
+/** T2 v0.3 · Noite: palavra vertical gigante com a foto de apoio dentro (tratamento azul-noite), vermelho em um único ponto. */
+export const TemplateVerticalNoite: React.FC = () => (
+  <AbsoluteFill style={{ background: colors.noite, color: colors.branco }}>
+    <svg width="100%" height="100%" viewBox="0 0 1080 1350" style={{ position: "absolute", inset: 0 }}>
+      <defs>
+        <mask id="mvn"><text transform="translate(800 1270) rotate(-90)" fontFamily={typography.titulo} fontSize={760} fill="white" letterSpacing={4}>RUA</text></mask>
+      </defs>
+      <g mask="url(#mvn)"><image href={refFila} x={-700} y={60} width={1950} height={1300} preserveAspectRatio="xMidYMid slice" /></g>
+      <path d="M72 1270H840M72 1262v16M840 1262v16" stroke={gelo} strokeOpacity={0.5} strokeWidth={1.5} fill="none" />
+    </svg>
+    <div style={{ position: "absolute", right: 64, top: 64 }}><Img src={logo} style={{ height: 54 }} /></div>
+    <div style={{ position: "absolute", left: 64, top: 70, ...rotulo({ color: gelo, fontSize: 17 }) }}>01 · Rua em movimento</div>
+    <div style={{ position: "absolute", right: 64, bottom: 64, textAlign: "right", width: 360 }}>
+      <div style={{ width: 70, height: 5, background: colors.vermelho, marginLeft: "auto", marginBottom: 22 }} />
+      <div style={{ fontFamily: typography.texto, fontWeight: 300, fontSize: 32, lineHeight: 1.22, color: "#AEB6C4" }}>Um lugar<br />para ficar</div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** T3 v0.3 · Noite: foto cheia com duas faixas diagonais (marinho e vermelho) e título em planos. */
+export const TemplateFaixasNoite: React.FC = () => (
+  <AbsoluteFill style={{ background: colors.noite, color: colors.branco }}>
+    <Img src={refCadarco} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "60% 50%" }} />
+    <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, ${colors.noite}CC 0%, transparent 28%, transparent 55%, ${colors.noite}EE 100%)` }} />
+    {[{ top: 250, cor: colors.marinho, txt: "RUARIA SKATEPARKS · DO CONCEITO À OBRA", t: gelo }, { top: 1180, cor: colors.vermelho, txt: "PISTAS PÚBLICAS E PRIVADAS · 3D E BIM", t: colors.branco }].map((b) => (
+      <div key={b.top} style={{ position: "absolute", left: -200, width: 1480, top: b.top, height: 74, background: b.cor, transform: "rotate(-20deg)", display: "flex", alignItems: "center", justifyContent: "center", ...rotulo({ color: b.t, fontSize: 19, letterSpacing: 7 }) }}>{b.txt}</div>
+    ))}
+    <div style={{ position: "absolute", left: 0, right: 0, top: 620, textAlign: "center", fontFamily: typography.titulo, fontSize: 176, lineHeight: 0.92, textTransform: "uppercase", whiteSpace: "nowrap" }}>
+      <div style={{ position: "relative" }}>Obra</div>
+      <div style={{ position: "relative", textShadow: sombraTitulo("4,8,18", 18) }}>em movimento</div>
+    </div>
+    <div style={{ position: "absolute", left: "50%", top: 56, transform: "translateX(-50%)" }}><Img src={logo} style={{ height: 52 }} /></div>
+  </AbsoluteFill>
+);
+
+/** T4 v0.3 · Noite: colagem de painéis em tom azul-noite, bloco vermelho e fios finos em azul gelo. */
+export const TemplateColagemNoite: React.FC = () => {
+  const p = (f: string, s: React.CSSProperties, pos = "center", real = false) => (
+    <div style={{ position: "absolute", overflow: "hidden", ...s }}>
+      <Img src={f} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, ...(real ? tonNoite : {}) }} />
+      {real ? <div style={veuNoite(0.45)} /> : null}
+    </div>
+  );
+  return (
+    <AbsoluteFill style={{ background: colors.noite, color: colors.branco }}>
+      {p(obra, { left: 64, top: 64, width: 520, height: 400 }, "center", true)}
+      {p(refContraluz, { left: 600, top: 140, width: 416, height: 520 }, "45% 60%")}
+      {p(noturna, { left: 64, top: 480, width: 390, height: 300 }, "center", true)}
+      {p(refPorDoSol, { left: 470, top: 676, width: 546, height: 308 }, "50% 60%")}
+      <div style={{ position: "absolute", left: 64, top: 796, width: 390, height: 188, background: colors.vermelho, ...rotulo({ color: colors.branco, fontSize: 15, padding: 22, display: "flex", alignItems: "flex-end" }) }}>Ruaria Skateparks</div>
+      <div style={{ position: "absolute", left: 64, top: 1000, right: 64, height: 1, background: gelo, opacity: 0.6 }} />
+      <div style={{ position: "absolute", left: 540, top: 40, width: 1, height: 960, background: gelo, opacity: 0.25 }} />
+      <div style={{ position: "absolute", left: 64, top: 1030 }}>
+        <div style={{ fontFamily: typography.titulo, fontSize: 172, lineHeight: 0.88, textTransform: "uppercase" }}>Da obra à rua</div>
+        <div style={{ ...rotulo({ color: gelo, fontSize: 19 }), marginTop: 18 }}>Skate · Arquitetura · Cidade</div>
+      </div>
+      <div style={{ position: "absolute", right: 64, bottom: 64 }}><Img src={logo} style={{ height: 46 }} /></div>
+    </AbsoluteFill>
+  );
+};

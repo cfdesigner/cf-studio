@@ -9,6 +9,11 @@ body{background:var(--noite);color:var(--branco);font-family:'Outfit',sans-serif
 .pg{max-width:860px;margin:0 auto;padding:0 28px}
 .rotulo{font-family:'Lexend',sans-serif;font-weight:500;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
 header.topo{padding:34px 0 0}header.topo img{height:44px}
+.capa{position:relative;overflow:hidden}
+.capa .foto{position:absolute;inset:0;background:var(--noite) url({{FOTO}}) 60% 50%/cover;opacity:.95;animation:lento 28s ease-out both}
+@keyframes lento{from{transform:scale(1)}to{transform:scale(1.06)}}
+.capa::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#070F1F 8%,#070F1Fcc 38%,#070F1F33 72%,#070F1F55 100%),linear-gradient(180deg,#070F1Fb0,transparent 28%,transparent 62%,#070F1F)}
+.capa>.pg{position:relative;z-index:2}
 .capa{padding:90px 0 70px;border-bottom:1px solid var(--linha)}
 .sombra .l{display:block;position:relative;text-shadow:0 -12px 16px rgba(4,8,18,.72),0 -4px 5px rgba(4,8,18,.55),0 -1px 1px rgba(4,8,18,.4)}
 .sombra{line-height:.88}.capa h1.sombra{line-height:.97}
@@ -57,7 +62,7 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--sinal)}
 </style></head><body>
 <div class="barra" id="barra"></div>
 <header class="topo"><div class="pg"><img src="{{LOGO}}" alt="Ruaria skateparks"></div></header>
-<div class="capa"><div class="pg">
+<div class="capa"><div class="foto"></div><div class="pg">
 <div class="rotulo" style="color:var(--gelo)">Levantamento · plano de conteúdos</div>
 <h1 class="sombra"><span class="l">Mostrar o que</span><span class="l">a Ruaria já fez</span></h1>
 <p>Com estas informações montamos o plano de conteúdos da marca: o que publicar, em que ordem e com que provas. Leva uns 20 minutos.</p>

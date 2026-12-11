@@ -11,6 +11,10 @@ fontes = f"""
 """
 logo = "data:image/png;base64," + b64("../assets/logos/logo-fundo-escuro.png")
 html = (aqui / "levantamento.template.html").read_text()
-html = html.replace("/*FONTES*/", fontes).replace("{{LOGO}}", logo)
+from PIL import Image
+import io
+_im = Image.open(aqui / "../assets/referencias/skates-fila.jpg"); _im.thumbnail((1500, 1500)); _b = io.BytesIO(); _im.save(_b, "JPEG", quality=76, optimize=True)
+foto = "data:image/jpeg;base64," + base64.b64encode(_b.getvalue()).decode()
+html = html.replace("{{FOTO}}", foto).replace("/*FONTES*/", fontes).replace("{{LOGO}}", logo)
 (aqui / "levantamento-ruaria.html").write_text(html)
 print("ok", len(html) // 1024, "KB")
