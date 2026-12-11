@@ -42,6 +42,10 @@
   /* ---- render content ---- */
   const P = D.person;
   $("#reel-poster").src = D.showreel.poster;
+  $("#hero-bg-img").src = D.hero.image;
+  if (D.hero.video) { const v = el("video"); v.src = D.hero.video; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = "metadata"; v.poster = D.hero.image;
+    v.addEventListener("loadedmetadata", () => (v.playbackRate = 0.5)); $("#hero-bg").append(v); $("#hero-bg-img").remove(); }
+  if (!D.hero.placeholder) $("#hero-bg-tag").remove();
   const mail = `mailto:${P.email}?subject=${encodeURIComponent("Project inquiry")}`;
   $("#mail-cta").href = mail; $("#mail-text").href = mail; $("#mail-text").textContent = P.email;
   $("#year").textContent = new Date().getFullYear();

@@ -18,6 +18,9 @@ window.PORTFOLIO = {
     ],
   },
 
+  // Hero background: a still image now; set `video` to a short muted loop (mp4/webm) to play it in slow motion.
+  hero: { image: "assets/img/studio.webp", video: "", placeholder: true },
+
   showreel: {
     // Set src to an .mp4/.webm (or a YouTube/Vimeo embed URL in `embed`) to go live.
     src: "",
@@ -71,8 +74,9 @@ window.PORTFOLIO_PT = {
     skip: "Pular para os trabalhos",
     nav_works: "Trabalhos", nav_exp: "Expertise", nav_about: "Sobre", nav_contact: "Contato",
     hero_kicker: "Carlos Felipe Moura · Brasil",
-    h1: "Histórias visuais.", h2: "Movimento.", h3: "Impacto.",
-    lead: "Sou Carlos Felipe Moura — Editor de Vídeo e Motion Designer, criando experiências visuais cinematográficas por meio de edição, animação e storytelling visual.",
+    h1: "Histórias visuais", h2: "Movimento", h3: "Impacto",
+    hero_bg_tag: "Marcador · fundo da capa (aqui entra o loop em câmera lenta)",
+    lead: "Sou Carlos Felipe Moura — Editor de Vídeo e Motion Designer, criando experiências visuais cinematográficas por meio de edição, animação e storytelling visual",
     cta_works: "Ver trabalhos selecionados", cta_project: "Iniciar um projeto",
     reel_tag: "Marcador · Vídeo do showreel", reel_cap: "Showreel", reel_hint: "Adicione seu reel em <code>js/data.js</code>",
     works_kicker: "01 — Trabalhos selecionados", works_title: "Trabalhos Selecionados",
