@@ -140,7 +140,10 @@ export const TemplatePremium2: React.FC = () => (
       <div style={rotulo({ color: colors.concreto, fontSize: 15, letterSpacing: 6 })}>Skatepark</div>
     </div>
     <div style={{ position: "absolute", left: 72, right: 72, bottom: 76 }}>
-      <div style={{ fontFamily: typography.titulo, fontSize: 124, lineHeight: 0.96, textTransform: "uppercase" }}>Do desenho<br />à pista</div>
+      <div style={{ fontFamily: typography.titulo, fontSize: 124, lineHeight: 0.94, textTransform: "uppercase" }}>
+          <div style={{ position: "relative" }}>Do desenho</div>
+          <div style={{ position: "relative", textShadow: "0 -14px 18px rgba(11,11,12,.75), 0 -4px 5px rgba(11,11,12,.55), 0 -1px 1px rgba(11,11,12,.4)" }}>à pista</div>
+        </div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: 34, borderTop: `1px solid #2B2E34`, paddingTop: 26 }}>
         <div style={{ fontFamily: typography.texto, fontWeight: 300, fontSize: 28, lineHeight: 1.3, color: colors.concreto, maxWidth: 560 }}>Projeto, modelagem 3D e obra para espaços em que as pessoas querem ficar</div>
         <div style={rotulo({ color: colors.branco, fontSize: 16, letterSpacing: 5 })}>ruariaskateparks ↗</div>
@@ -162,7 +165,10 @@ export const TemplatePremium3: React.FC = () => (
       <div style={rotulo({ color: colors.azulGelo, fontSize: 15, letterSpacing: 6 })}>Skatepark</div>
     </div>
     <div style={{ position: "absolute", left: 72, right: 72, bottom: 76 }}>
-      <div style={{ fontFamily: typography.titulo, fontSize: 124, lineHeight: 0.96, textTransform: "uppercase" }}>Do desenho<br />à pista</div>
+      <div style={{ fontFamily: typography.titulo, fontSize: 124, lineHeight: 0.94, textTransform: "uppercase" }}>
+          <div style={{ position: "relative" }}>Do desenho</div>
+          <div style={{ position: "relative", textShadow: "0 -14px 18px rgba(7,15,31,.75), 0 -4px 5px rgba(7,15,31,.55), 0 -1px 1px rgba(7,15,31,.4)" }}>à pista</div>
+        </div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: 34, borderTop: `1px solid ${colors.azulGelo}55`, paddingTop: 26 }}>
         <div style={{ fontFamily: typography.texto, fontWeight: 300, fontSize: 28, lineHeight: 1.3, color: "#AEB6C4", maxWidth: 560 }}>Estética, estrutura e utilidade em cada pista</div>
         <div style={rotulo({ color: colors.azulGelo, fontSize: 16, letterSpacing: 5 })}>ruariaskateparks ↗</div>
