@@ -13,6 +13,7 @@
 
 ## Cores e tipografia (etapa 1, a aprovar)
 Ver `tokens.ts`. Vermelho `#FF1A1A` (oficial, medido no arquivo de logo; o @ do Instagram usa `#E4231F` e o CSS do site `#E82020`: usar sempre `#FF1A1A`), preto `#0B0B0C`, branco `#F4F4F1`; apoio: vermelho obra `#C4151C`, grafite `#1B1B1D`, concreto `#B9B9B3`.
+**Azuis do briefing (11/12/2026, pedido do dono: mais cores na tabela, azul como quebra):** medidos no PDF `clientes/ruaria-skate-parks/BRIEFING.md`: noite `#070F1F`, marinho `#0D1A33`, ardósia `#3A4353`, pedra `#D0CBC9` / `#DFDBD7`. Propostas: azul sinal `#2E7BD6` (cadarço da capa) e azul gelo `#A9C4E8`. Regras: vermelho segue a assinatura (um ponto por peça); noite e marinho podem trocar o preto em peças técnicas e institucionais; azul sinal só em linha, ícone ou dado, nunca em bloco grande; pedra é o papel claro quente (texto em marinho ou ardósia). Vermelho e azul sinal não se tocam em bloco.
 Título: **Anton** (aprovado pelo dono em 11/12/2026). Texto: Outfit. Rótulos: Lexend. A fonte "Ruaria Skateparks" do site só tem os caracteres da logo (1,3 KB).
 
 ## Movimento e capa (etapa 2, teste em aprovação)

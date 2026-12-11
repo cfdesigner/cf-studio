@@ -27,3 +27,7 @@ Site: acolhedor e urbano. Instagram: não analisado. Vídeo: hipótese, mesma vo
 
 ## Teste de voz
 Pendente: reescrever após receber legendas e falas reais.
+
+
+## Atualização pelo briefing (11/12/2026)
+O dono pede linguagem **culta e formal, sem perder a essência de rua e de skatista**, para falar com construtoras, estado e organizações de skate. Isso prevalece sobre a hipótese "acolhedor e informal" do site: menos gíria, mais precisão técnica, frases curtas, "a gente" só em contexto de rede social. Frase candidata do dono: "Onde tem Ruaria tem projeto perfeito".

@@ -13,3 +13,10 @@ Bastidores da obra; do desenho ao concreto (3D e BIM); skatista ensina o desenho
 
 ## Teste
 Da marca? Sim para 1 e 2. Relevante? Para poder público e skatistas. Estratégico? Provar capacidade técnica. Rende 10+? Hipótese, validar com acervo de obras.
+
+
+## Ajustes após o briefing (11/12/2026)
+- **Do desenho à pista:** acrescentar a tríade vitruviana (estética, estrutura, utilidade) e o *flow* com distâncias adequadas.
+- **Quem anda desenha:** vem da inspiração do dono (viveu a cena de rua).
+- **A pista é da cidade:** inclui o impacto social (resposta 7), com cuidado e sem estereótipo.
+- Público: construtoras, estado e organizações de skate; tom culto e formal, com raiz de rua. Ver `BRIEFING.md`.

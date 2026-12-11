@@ -14,9 +14,17 @@ export const colors = {
   branco: "#F4F4F1", // medida: --paper do site (#f3f3f1)
   concreto: "#B9B9B3", // proposta: cinza do concreto das obras, apoio e legenda secundária
   linha: "#D9D9D6", // medida: --line do site
+  // azuis do briefing (01/05/2024, medidos na capa e nas páginas do PDF do dono; liberados por ele em 11/12/2026)
+  noite: "#070F1F", // medida: fundo da capa do briefing, alternativa ao preto
+  marinho: "#0D1A33", // medida: texto e fundo escuro das páginas internas
+  ardosia: "#3A4353", // medida: títulos sobre papel claro
+  pedra: "#D0CBC9", // medida: papel quente do fundo das páginas claras
+  pedraClara: "#DFDBD7", // medida: papel mais claro (p. 4)
+  azulSinal: "#2E7BD6", // proposta: azul vivo inspirado no cadarço da capa; apoio pontual
+  azulGelo: "#A9C4E8", // proposta: azul claro para linhas finas e legenda sobre noite
   // o que sai de protagonista (apoio pontual no máximo)
   amareloSite: "#E5E33E",
-  azulSite: "#0E659C",
+  azulSite: "#0E659C", // descartado: o azul vivo agora é o azulSinal
 } as const;
 
 export const typography = {

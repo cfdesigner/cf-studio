@@ -3,6 +3,7 @@
   --vermelho:#FF1A1A; --vermelho-obra:#C4151C;
   --preto:#0B0B0C; --grafite:#1B1B1D; --grafite-2:#26282D; --linha:#2B2E34;
   --branco:#F4F4F1; --concreto:#B9B9B3; --papel:#D6D6D1; --tinta:#292A2F;
+  --noite:#070F1F; --marinho:#0D1A33; --ardosia:#3A4353; --pedra:#D0CBC9; --pedra-clara:#DFDBD7; --azul-sinal:#2E7BD6; --azul-gelo:#A9C4E8;
   --titulo:'Anton',sans-serif; --texto:'Outfit',sans-serif; --rotulo:'Lexend',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -23,3 +24,5 @@ a{color:inherit;text-decoration:none}
 .botao-linha:hover{background:var(--grafite)}
 .bw{filter:grayscale(1) contrast(1.2) brightness(.85);transition:filter .5s}
 .bw:hover{filter:none}
+
+.noite{background:var(--noite)}.marinho{background:var(--marinho)}.azul{color:var(--azul-sinal)}.gelo{color:var(--azul-gelo)}
