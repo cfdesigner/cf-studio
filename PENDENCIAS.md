@@ -38,6 +38,19 @@
 
 ## Próximos passos
 
+### Ruaria Skateparks: design system, site, proposta e plano de conteúdos
+
+- [x] **[Claude]** Base do cliente (`clientes/ruaria-skate-parks/`: BASE, VOZ, PILARES, AUDITORIA, BRIEFING, POSICIONAMENTO, PRECIFICACAO-INTERNA) e design system `ruaria` (paleta com azuis do briefing, Anton, linha técnica, sombra nos títulos, fotos de apoio, templates T1 a T4 em duas versões, home v0.2 e Noite com versão para celular)
+- [x] **[Claude]** Levantamento para a equipe (`design-systems/ruaria/html/levantamento-ruaria.html`) e proposta comercial (`proposta-ruaria.html`), a R$ 80 por hora
+- [ ] **[dono]** Mandar o levantamento para a Ruaria (arquivo HTML, abrir no Chrome) e trazer as respostas: obras (tipo, cidade, ano, área), depoimentos, material, canais
+- [ ] **[dono]** Tipo de obra e cidade da pista da ficha ("Do desenho à pista"), ou "não identificar"
+- [ ] **[dono]** Planta em vetor (DWG ou PDF) e fotos originais em alta
+- [ ] **[dono]** Confirmar a origem e a licença das 8 fotos de apoio antes de uso público (a proposta vai ao cliente)
+- [ ] **[dono]** Decisões da proposta: manutenção do site (R$ 120 por mês é suposição), se identidade e design system entram no preço do site ou viram item à parte, deslocamento fora de Florianópolis
+- [ ] **[dono]** Aprovar a frase "Onde tem Ruaria, tem projeto perfeito" como assinatura pública
+- [ ] **[Claude]** Plano de conteúdos de 30 dias e esqueleto de YouTube e site, depois do levantamento respondido
+- [ ] **[Claude]** (opcional) Renderizar de novo o vídeo de teste da etapa 2 com a sombra nos títulos; redesenhar a página do design system para celular
+
 ### Stories "Um vídeo nasce aqui" (15 s, CFDesigner)
 
 - [x] **[Claude]** Vídeo montado e entregue (`producoes/um-video-nasce-aqui/`, composição `UmVideoNasceAqui`): 7 cenas com cortes na batida (100 BPM), transições de cortina/íris/clarão, `FundoCF` diferente por cena, fotos do dono, C02 dentro do celular, texto atrás dele com recorte refinado. Novos no design system: `EtiquetaRotulo`, `LinhaChamada`, `CantosVisor`, `FundoCF`
