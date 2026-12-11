@@ -57,15 +57,18 @@
   const vp = $("#cs-vp"), dots = $("#cs-dots");
   const place = () => {
     vp.querySelectorAll(".cs-slide").forEach((el2, i) => {
-      const d = i - cur, a = Math.abs(d);
-      el2.style.setProperty("--d", Math.max(-3, Math.min(3, d))); el2.style.setProperty("--a", Math.min(3, a));
-      el2.style.setProperty("--o", a > 2 ? 0 : 1 - a * 0.42);
+      const n = D.expertise.length; let d = (((i - cur) % n) + n) % n; if (d > n / 2) d -= n; // shortest way round: it loops
+      const a = Math.abs(d), prev = Number(el2.dataset.d ?? d);
+      if (Math.abs(d - prev) > 3) { el2.style.transition = "none"; } // wrapping slide jumps unseen (it is off the edge)
+      el2.dataset.d = d;
+      el2.style.setProperty("--d", d); el2.style.setProperty("--a", Math.min(3, a));
+      el2.style.setProperty("--o", a >= 3 ? 0 : a === 2 ? 0.14 : 1 - a * 0.5);
+      if (el2.style.transition === "none") { void el2.offsetWidth; el2.style.transition = ""; }
       el2.classList.toggle("is-active", d === 0); el2.setAttribute("aria-hidden", String(d !== 0));
     });
     dots.querySelectorAll("button").forEach((b, i) => b.classList.toggle("is-on", i === cur));
-    $("#cs-prev").disabled = cur === 0; $("#cs-next").disabled = cur === D.expertise.length - 1;
   };
-  const go = (i) => { cur = Math.max(0, Math.min(D.expertise.length - 1, i)); place(); };
+  const go = (i) => { const n = D.expertise.length; cur = ((i % n) + n) % n; place(); };
   function renderCarousel() {
     vp.innerHTML = D.expertise.map((x, i) => {
       const im = D.expertiseImages[i] || { src: "", pos: "50% 50%" };
