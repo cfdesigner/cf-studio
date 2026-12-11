@@ -39,3 +39,6 @@ Vermelho como acento raro e preciso, não em tudo; uniforme vermelho e obra real
 
 ## Exemplos que renderizam
 `Ruaria-Etapa1` (Still 1900×1100).
+
+## Versão Noite (v0.3, 11/12/2026)
+Aplicação dos azuis do briefing: `html/site-home-v3-noite.html` (fundo noite/marinho, fios em azul gelo, vermelho só nos pontos de ação e no eixo A–A, nova seção "Como projetamos" com a tríade estética, estrutura e utilidade, assinatura "Onde tem Ruaria, tem projeto perfeito" no fecho) e a composição `Ruaria-T1v3-Noite`. Comparar com a v0.2 em preto e escolher.
