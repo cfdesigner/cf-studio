@@ -70,7 +70,7 @@ code{font:500 12px var(--f-mono);color:var(--accent-text)}
 .section.alt{background:var(--surface);border-block:1px solid var(--line)}
 .sec-head{margin-bottom:clamp(40px,6vw,80px)}
 /* hero is short; the showreel straddles its bottom edge: ~35% inside, the rest hangs over the next section */
-:root{--reel-w:min(760px,100vw - var(--gut)*2);--reel-drop:calc(var(--reel-w) / 2.39 * .66 + 34px)}
+:root{--reel-w:min(760px,100vw - var(--gut)*2);--reel-drop:calc(var(--reel-w) / 2.39 * .5 + 58px)}
 .hero{padding:clamp(84px,8vw,100px) 0 0;position:relative;z-index:2;margin-bottom:calc(var(--reel-drop) * -1)}
 .hero + .section{padding-top:calc(var(--reel-drop) + 28px)}
 .hero-bg{position:absolute;inset:0 0 var(--reel-drop) 0;z-index:0;overflow:hidden;background:var(--void)}
