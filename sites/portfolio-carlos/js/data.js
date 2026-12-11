@@ -83,7 +83,7 @@ window.PORTFOLIO_PT = {
     exp_kicker: "02 — Expertise", exp_title: "O que eu faço",
     about_kicker: "03 — Sobre", about_title: "Criativo do Brasil",
     portrait_tag: "Marcador · trocar pelo retrato final",
-    contact_kicker: "04 — Contato", c1: "Vamos criar", c2: "algo incrível.",
+    contact_kicker: "04 — Contato", c1: "Vamos criar", c2: "algo incrível",
     avail: "Disponível para projetos freelance e colaborações remotas",
     mail_cta: "Iniciar uma conversa", top: "Voltar ao topo ↑",
     ph: "Marcador", ph_small: "marcador",
