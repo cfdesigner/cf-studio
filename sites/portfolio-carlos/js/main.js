@@ -48,8 +48,41 @@
   if (!D.hero.placeholder) $("#hero-bg-tag").remove();
   const mail = `mailto:${P.email}?subject=${encodeURIComponent("Project inquiry")}`;
   $("#mail-cta").href = mail; $("#mail-text").href = mail; $("#mail-text").textContent = P.email;
+  if (P.phone) { $("#tel-text").href = "tel:" + P.phone.replace(/[^+\d]/g, ""); $("#tel-text").textContent = P.phone; } else $("#tel-text").remove();
   $("#year").textContent = new Date().getFullYear();
   if (!D.showreel.placeholder) $("#reel-tag").remove();
+
+  /* ---- expertise carousel: perspective slider, arrows / dots / drag / keys (same idea as the Ruaria "O que fazemos") ---- */
+  let cur = 0;
+  const vp = $("#cs-vp"), dots = $("#cs-dots");
+  const place = () => {
+    vp.querySelectorAll(".cs-slide").forEach((el2, i) => {
+      const d = i - cur, a = Math.abs(d);
+      el2.style.setProperty("--d", Math.max(-3, Math.min(3, d))); el2.style.setProperty("--a", Math.min(3, a));
+      el2.style.setProperty("--o", a > 2 ? 0 : 1 - a * 0.42);
+      el2.classList.toggle("is-active", d === 0); el2.setAttribute("aria-hidden", String(d !== 0));
+    });
+    dots.querySelectorAll("button").forEach((b, i) => b.classList.toggle("is-on", i === cur));
+    $("#cs-prev").disabled = cur === 0; $("#cs-next").disabled = cur === D.expertise.length - 1;
+  };
+  const go = (i) => { cur = Math.max(0, Math.min(D.expertise.length - 1, i)); place(); };
+  function renderCarousel() {
+    vp.innerHTML = D.expertise.map((x, i) => {
+      const im = D.expertiseImages[i] || { src: "", pos: "50% 50%" };
+      return `<article class="cs-slide" data-i="${i}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${D.expertise.length}"><div class="cs-img" style="background-image:url(${esc(im.src)});background-position:${esc(im.pos)}"></div><div class="cs-shade"></div><span class="cs-n">${String(i + 1).padStart(2, "0")}</span><div class="cs-body"><h3>${esc(pick("expertise", i, "title"))}</h3><p>${esc(pick("expertise", i, "text"))}</p></div></article>`;
+    }).join("");
+    dots.innerHTML = D.expertise.map((_, i) => `<button type="button" class="cs-dot" aria-label="${i + 1}"></button>`).join("");
+    dots.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => go(i)));
+    place();
+  }
+  $("#cs-prev").addEventListener("click", () => go(cur - 1));
+  $("#cs-next").addEventListener("click", () => go(cur + 1));
+  vp.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); } if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); } });
+  let x0 = null, moved = false;
+  vp.addEventListener("pointerdown", e => { x0 = e.clientX; moved = false; });
+  vp.addEventListener("pointermove", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 8) moved = true; });
+  addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); });
+  vp.addEventListener("click", e => { if (moved) return; const sl = e.target.closest(".cs-slide"); if (sl) go(Number(sl.dataset.i)); });
 
   function render() {
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
@@ -59,7 +92,7 @@
     const items = lang === "pt" ? T.strip : D.strip, once = items.map(t => `<span>${esc(t)}</span>`).join("");
     $("#strip-track").innerHTML = once + once + once + once; // 4 copies; the loop moves by exactly one half
     $("#works-grid").replaceChildren(...D.works.map((w, i) => Card(w, i)));
-    $("#exp-list").replaceChildren(...D.expertise.map((x, i) => el("li", "reveal in", `<span class="n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(pick("expertise", i, "title"))}</h3><p>${esc(pick("expertise", i, "text"))}</p>`)));
+    renderCarousel();
     const ab = lang === "pt" ? T.about : D.about;
     $("#about-text").innerHTML = ab.paragraphs.map(p => `<p>${esc(p)}</p>`).join("");
     $("#about-facts").innerHTML = ab.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");

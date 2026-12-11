@@ -82,12 +82,18 @@
     <!-- 3 · EXPERTISE -->
     <section class="section alt" id="expertise" aria-labelledby="exp-title">
       <canvas class="fundo" data-variante="grade" data-foco=".5,.45" data-intensidade=".07" aria-hidden="true"></canvas>
-      <div class="wrap">
-        <header class="sec-head">
+      <div class="wrap cs-grid">
+        <div class="cs-txt">
           <p class="kicker reveal" data-fx="blur" data-i18n="exp_kicker">02 — Expertise</p>
           <h2 id="exp-title" class="display-l wipe"><span data-i18n="exp_title">What I do</span></h2>
-        </header>
-        <ul class="exp" id="exp-list"></ul>
+          <p class="exp-intro reveal d2" data-fx="blur" data-i18n="exp_intro">My focus is helping creators and brands move, inspire and connect with their audience through editing</p>
+          <div class="cs-ctrl reveal d3" data-fx="blur">
+            <button class="cs-arr" id="cs-prev" type="button" aria-label="Previous" data-i18n-aria="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="cs-arr" id="cs-next" type="button" aria-label="Next" data-i18n-aria="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+            <span class="cs-dots" id="cs-dots"></span>
+          </div>
+        </div>
+        <div class="cs-vp" id="cs-vp" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Expertise"></div>
       </div>
     </section>
 
@@ -120,6 +126,7 @@
         <div class="contact-cta reveal d3" data-fx="blur">
           <a class="btn btn-lg" id="mail-cta" href="#" data-i18n="mail_cta">Start a conversation</a>
           <a class="mail" id="mail-text" href="#"></a>
+          <a class="mail" id="tel-text" href="#"></a>
         </div>
         <ul class="socials reveal d4" data-fx="blur" id="socials"></ul>
       </div>

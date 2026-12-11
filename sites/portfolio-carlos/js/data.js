@@ -8,13 +8,13 @@ window.PORTFOLIO = {
   person: {
     name: "Carlos Felipe Moura",
     role: "Video Editor · Motion Designer",
-    email: "hello@your-domain.com", // placeholder — replace with the real address
-    emailIsPlaceholder: true,
+    email: "carlosfelipemoura@gmail.com",
+    phone: "+55 48 99633-0054",
+    emailIsPlaceholder: false,
     socials: [
-      { label: "Instagram", href: "#", placeholder: true },
-      { label: "YouTube", href: "#", placeholder: true },
-      { label: "Vimeo", href: "#", placeholder: true },
-      { label: "LinkedIn", href: "#", placeholder: true },
+      { label: "Instagram", href: "https://www.instagram.com/cfdesigner.oficial/" },
+      { label: "YouTube", href: "https://www.youtube.com/@cfdesigner" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/cfmoura/" },
     ],
   },
 
@@ -32,9 +32,9 @@ window.PORTFOLIO = {
   // Six project slots. Each supports: thumb, title, description, services, and
   // playback via `video` (self-hosted file), `embed` (YouTube/Vimeo URL) or `link` (external page).
   works: [
-    { title: "Project Title 01", description: "One-line brief: what the film was and what it needed to do.", services: ["Editing", "Color"], thumb: "", video: "", embed: "", link: "", placeholder: true },
-    { title: "Project Title 02", description: "One-line brief: what the film was and what it needed to do.", services: ["Motion Graphics"], thumb: "", video: "", embed: "", link: "", placeholder: true },
-    { title: "Project Title 03", description: "One-line brief: what the film was and what it needed to do.", services: ["2D Animation"], thumb: "", video: "", embed: "", link: "", placeholder: true },
+    { title: "Ônibus Elétrico", description: "Institutional film — electric bus.", services: ["Institutional"], thumb: "", video: "", embed: "https://www.youtube.com/embed/OO3H7QyVMqA", link: "https://www.youtube.com/watch?v=OO3H7QyVMqA", placeholder: false },
+    { title: "Arena Celta", description: "Vignette — Arena Celta.", services: ["Vignette"], thumb: "", video: "", embed: "https://www.youtube.com/embed/ODoEnSbDQ8o", link: "https://www.youtube.com/watch?v=ODoEnSbDQ8o", placeholder: false },
+    { title: "O Segredo do Tempo", description: "Short film.", services: ["Short film"], thumb: "", video: "", embed: "https://www.youtube.com/embed/gDluGrMdqJc", link: "https://www.youtube.com/watch?v=gDluGrMdqJc", placeholder: false },
     { title: "Project Title 04", description: "One-line brief: what the film was and what it needed to do.", services: ["3D Animation", "VFX"], thumb: "", video: "", embed: "", link: "", placeholder: true },
     { title: "Project Title 05", description: "One-line brief: what the film was and what it needed to do.", services: ["Editing", "Sound"], thumb: "", video: "", embed: "", link: "", placeholder: true },
     { title: "Project Title 06", description: "One-line brief: what the film was and what it needed to do.", services: ["Social Content"], thumb: "", video: "", embed: "", link: "", placeholder: true },
@@ -42,6 +42,16 @@ window.PORTFOLIO = {
 
   // Band under the showreel (same idea as the Ruaria "faixa"): short facts, nothing invented.
   strip: ["Video Editing", "Motion Graphics", "2D & 3D Animation", "Visual Effects", "Visual Storytelling", "Social Media Content", "Based in Brazil", "Open to remote work"],
+
+  // Card backgrounds (stills from your own material). pos = CSS background-position.
+  expertiseImages: [
+    { src: "assets/img/hero.webp", pos: "62% 50%" },
+    { src: "assets/img/timeline.webp", pos: "50% 50%" },
+    { src: "assets/img/exp-draw.webp", pos: "50% 40%" },
+    { src: "assets/img/studio.webp", pos: "45% 50%" },
+    { src: "assets/img/exp-book.webp", pos: "48% 20%" },
+    { src: "assets/img/exp-laptop.webp", pos: "42% 30%" },
+  ],
 
   expertise: [
     { title: "Cinematic Video Editing", text: "Rhythm, pacing and structure that keep a story moving from the first frame to the last cut." },
@@ -59,7 +69,7 @@ window.PORTFOLIO = {
       "I collaborate remotely with brands, agencies and creators, and I like projects where the idea is strong and the details are taken seriously.",
     ],
     facts: [
-      ["Based in", "Brazil"],
+      ["Based in", "Florianópolis, Brazil"],
       ["Works", "Remote, worldwide"],
       ["Disciplines", "Editing · Motion · Animation"],
       ["Tools", "[Placeholder — add software]"],
@@ -84,6 +94,8 @@ window.PORTFOLIO_PT = {
     reel_tag: "Marcador · Vídeo do showreel", reel_cap: "Showreel", reel_hint: "Adicione seu reel em <code>js/data.js</code>",
     works_kicker: "01 — Trabalhos selecionados", works_title: "Trabalhos Selecionados",
     exp_kicker: "02 — Expertise", exp_title: "O que eu faço",
+    exp_intro: "Meu foco é ajudar criadores e marcas a emocionar, inspirar e conectar com o público através da edição",
+    prev: "Anterior", next: "Próximo",
     about_kicker: "03 — Sobre", about_title: "Criativo do Brasil",
     portrait_tag: "Marcador · trocar pelo retrato final",
     contact_kicker: "04 — Contato", c1: "Vamos criar", c2: "algo incrível",
@@ -96,9 +108,9 @@ window.PORTFOLIO_PT = {
     close: "Fechar vídeo", reel_play: "Reproduzir showreel",
   },
   works: [
-    { title: "Título do Projeto 01", description: "Resumo em uma linha: o que foi o filme e o que ele precisava cumprir.", services: ["Edição", "Cor"] },
-    { title: "Título do Projeto 02", description: "Resumo em uma linha: o que foi o filme e o que ele precisava cumprir.", services: ["Motion Graphics"] },
-    { title: "Título do Projeto 03", description: "Resumo em uma linha: o que foi o filme e o que ele precisava cumprir.", services: ["Animação 2D"] },
+    { title: "Ônibus Elétrico", description: "Filme institucional — ônibus elétrico.", services: ["Institucional"] },
+    { title: "Arena Celta", description: "Vinheta — Arena Celta.", services: ["Vinheta"] },
+    { title: "O Segredo do Tempo", description: "Curta-metragem.", services: ["Curta"] },
     { title: "Título do Projeto 04", description: "Resumo em uma linha: o que foi o filme e o que ele precisava cumprir.", services: ["Animação 3D", "VFX"] },
     { title: "Título do Projeto 05", description: "Resumo em uma linha: o que foi o filme e o que ele precisava cumprir.", services: ["Edição", "Som"] },
     { title: "Título do Projeto 06", description: "Resumo em uma linha: o que foi o filme e o que ele precisava cumprir.", services: ["Conteúdo para Redes"] },
@@ -119,7 +131,7 @@ window.PORTFOLIO_PT = {
       "Colaboro remotamente com marcas, agências e criadores, e gosto de projetos em que a ideia é forte e os detalhes são levados a sério.",
     ],
     facts: [
-      ["Base", "Brasil"],
+      ["Base", "Florianópolis, Brasil"],
       ["Trabalho", "Remoto, para o mundo todo"],
       ["Disciplinas", "Edição · Motion · Animação"],
       ["Ferramentas", "[Marcador — adicionar softwares]"],
