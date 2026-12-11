@@ -1,6 +1,6 @@
 # Base: RUARIA SKATE PARKS
 
-Atualizado em: 11/12/2026 · Fontes: site ruariaskateparks.com.br (início, projetos, contato), imagens do site. **Instagram @ruariaskateparks não analisado** (exige login; aguardando prints do dono).
+Atualizado em: 11/12/2026 · Fontes: site ruariaskateparks.com.br (início, projetos, contato), imagens do site e **prints do Instagram @ruariaskateparks enviados pelo dono em 11/12/2026** (perfil e grade de Reels).
 
 ## Quem é
 Empresa de projeto de skateparks e espaços públicos. Texto do site: "Projetamos pistas e espaços públicos para conectar pessoas à cidade." Equipe, fundadores, cidade-sede e tempo de atuação: **não informado**. Hipótese (confirmar): atua em Santa Catarina (um render mostra ponte de aparência igual à Hercílio Luz, de Florianópolis; o site não diz).
@@ -26,11 +26,22 @@ Promessa: criar espaços em que as pessoas queiram ficar. "Sabe quando um lugar 
 - Estrutura do site: seções numeradas (01 / SOBRE...), rótulos em caixa alta com pontos médios (SKATE · CIDADE · ENCONTRO), setas ↗.
 - Arquivos: `entrada/` (ignorado pelo Git).
 
+## Decisão do dono (11/12/2026)
+- **Base da marca: vermelho, preto e branco.** Amarelo e azul do site atual saem de protagonistas (no máximo apoio pontual). Confirmado pelo que se vê na prática: uniforme vermelho da equipe com o logo, corrimãos vermelhos nas pistas, avatar vermelho sobre preto.
+- Diagnóstico do dono: o site está genérico e com cores defasadas; o Instagram tem boa visibilidade mas **não tem identidade**. Trabalho previsto: nova base visual sólida, aplicada ao site e ao Instagram.
+
+## Instagram (prints de 11/12/2026)
+- Perfil: **66 posts · 1.681 seguidores · 159 seguindo**. Categoria "Comunidade". Bio: "Pistas de skate com design único e flow perfeito / Experiência transformadora para skatistas e comunidades / Conheça..." Link: linktr.ee/RuariaSkateparks. Avatar: símbolo vermelho sobre preto.
+- Conteúdo da grade de Reels: quase tudo **processo de obra** (concretagem, soldagem, polimento do piso, topografia, drone), mais pista concluída, skatista andando, grafite e eventos (Trinda Time's, com público ao redor da pista).
+- Visualizações vistas: maioria entre 1,6 mil e 10 mil; picos de **21,3 mil, 25,7 mil e 59,5 mil** (este último: montagem de um bowl com a equipe de uniforme vermelho). Isto é, o alcance dos Reels passa muito o número de seguidores.
+- Equipe aparece de uniforme vermelho e capacete branco: é o ativo visual mais forte e consistente.
+- Inconsistências: capas sem padrão (cartões de logo com efeito colorido/glitch, logo em preto, texto "TRINDA TIME'S" em três fontes diferentes); correção de cor e enquadramento variam de post para post; pouco texto na tela.
+
 ## O que NÃO fazer
 Não inventar obras, cidades, clientes ou números. Não prometer "3D interativo": o site diz que hoje são renders estáticos. Não tratar skate só como esporte: o enquadramento da marca é cidade e encontro. Regras do dono a perguntar: palavras proibidas, emoji, hashtag, concorrentes.
 
 ## Canais
-Site: ruariaskateparks.com.br (3 páginas). E-mail: oi@ruaria.com.br (domínio diferente do site: conferir). Instagram: @ruariaskateparks (não analisado). Outros canais: não informado.
+Site: ruariaskateparks.com.br (3 páginas). E-mail: oi@ruaria.com.br (domínio diferente do site: conferir). Instagram: @ruariaskateparks (analisado por prints; links na bio: linktr.ee/RuariaSkateparks). Outros canais: não informado.
 
 ## Lacunas
-Prints do Instagram (bio, destaques, grade, 5 a 10 posts) e números (seguidores, alcance); lista de obras reais com cidade e ano; vídeo da obra Trinda Times; fotos em alta; logo original e fonte; quem é o público que o dono quer atingir; pedido do dono (o que produzir).
+Alcance, engajamento e legendas dos posts (só vimos a grade de Reels, não destaques nem legendas); lista de obras reais com cidade e ano; vídeo da obra Trinda Times; fotos em alta; logo original e fonte; quem é o público que o dono quer atingir; pedido do dono (o que produzir).
