@@ -1,0 +1,60 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion Library · demonstração</title>
+<link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="motion.tokens.css">
+<style>
+:root{--preto:#070F1F;--grafite:#0D1A33;--linha:#1E2D4A;--concreto:#AEB6C4;--mo-accent:#E23B3B;--mo-header-bg:rgba(7,15,31,.7)}
+*{box-sizing:border-box}body{margin:0;background:var(--preto);color:#fff;font-family:Outfit,sans-serif}
+h1,h2{font-family:Anton,sans-serif;text-transform:uppercase;font-weight:400;line-height:.95;margin:0}
+h1{font-size:clamp(44px,9vw,120px)}h2{font-size:clamp(32px,5vw,64px)}
+p{color:var(--concreto);line-height:1.6;margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}section{padding:110px 0}
+@media(max-width:809px){.wrap{padding:0 22px}section{padding:72px 0}}
+.rot{font:600 12px/1 Lexend,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E23B3B;margin-bottom:18px}
+.mo-header .wrap{display:flex;justify-content:space-between;align-items:center;height:80px}
+.hero{min-height:100vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;padding-bottom:70px}
+.hero .bg{position:absolute;inset:-8% 0;background:linear-gradient(#070F1F88,#070F1Fee),url(../../assets/portfolio/skatepark-photo-04.jpg) 62% 45%/cover;filter:saturate(.6)}
+.hero .wrap{position:relative}.hero p{max-width:520px;margin:24px 0 32px}
+.btn{background:#E23B3B;color:#fff;padding:18px 22px;font:600 14px Lexend,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.btn.mo-arrow{gap:14px}
+.band{border-block:1px solid var(--linha);padding:26px 0}.band .it{font:400 56px/1 Anton;text-transform:uppercase;color:#2a3b5e}.band .st{color:#E23B3B;font-size:30px}
+.mo-card h3{margin:0;font:600 22px Lexend,sans-serif}.mo-card p{color:#fff;font-weight:300}
+.chips{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}.chips span{border:1px solid var(--linha);padding:14px 18px;color:var(--concreto)}
+footer{padding:80px 0 30px;border-top:1px solid var(--linha)}footer .wm{font:400 clamp(60px,16vw,230px)/1 Anton;text-transform:uppercase;color:#E23B3B;text-align:center}
+</style></head><body>
+<header class="mo-header"><div class="wrap"><b style="font:400 24px Anton;letter-spacing:.04em">RUARIA</b><a class="mo-arrow" href="#servicos" style="color:#fff;font:500 14px Lexend">Serviços <span class="mo-ico"></span></a></div></header>
+
+<div class="hero"><div class="bg" data-parallax=".12"></div><div class="wrap">
+  <div class="rot" data-reveal="right" data-delay=".1">Texto exemplo · rótulo</div>
+  <h1 data-split="letter" data-delay=".2">Pistas que<br>fazem história</h1>
+  <p data-split="word" data-delay=".9">Demonstração de cada primitiva da biblioteca de movimento, com a identidade Ruaria por cima.</p>
+  <a class="btn mo-arrow" data-reveal="up-sm" data-delay=".6" href="#servicos">Falar com a Ruaria <span class="mo-ico"></span></a>
+</div></div>
+
+<div class="band mo-marquee" data-speed="28" data-gap="40"><div class="mo-track"><span class="it">Skatepark</span><span class="st">✦</span><span class="it">Plaza</span><span class="st">✦</span><span class="it">Pump track</span><span class="st">✦</span><span class="it">Obra</span><span class="st">✦</span></div></div>
+
+<section id="servicos"><div class="wrap">
+  <div class="rot" data-reveal="blur">Serviços</div>
+  <h2 data-split="letter" style="margin-bottom:50px">Do projeto<br>à pista pronta</h2>
+  <div class="mo-expand">
+    <article class="mo-card" data-reveal data-group>
+      <img class="mo-img is-on" src="../../assets/portfolio/skatepark-photo-01.jpg" alt=""><img class="mo-img" src="../../assets/portfolio/skatepark-photo-02.jpg" alt=""><img class="mo-img" src="../../assets/portfolio/skatepark-photo-03.jpg" alt="">
+      <div class="mo-shade"></div><div class="mo-body"><h3>Projeto</h3><div class="mo-more"><div><p>Estudo de layout, fluxo e perfil das peças.</p><div class="mo-sw"><button class="is-on" style="background-image:url(../../assets/portfolio/skatepark-photo-01.jpg)"></button><button style="background-image:url(../../assets/portfolio/skatepark-photo-02.jpg)"></button><button style="background-image:url(../../assets/portfolio/skatepark-photo-03.jpg)"></button></div></div></div></div></article>
+    <article class="mo-card" data-reveal data-group>
+      <img class="mo-img is-on" src="../../assets/portfolio/skatepark-photo-04.jpg" alt=""><img class="mo-img" src="../../assets/portfolio/skatista-centro.jpg" alt="">
+      <div class="mo-shade"></div><div class="mo-body"><h3>Obra</h3><div class="mo-more"><div><p>Execução em concreto com acompanhamento de perto.</p><div class="mo-sw"><button class="is-on" style="background-image:url(../../assets/portfolio/skatepark-photo-04.jpg)"></button><button style="background-image:url(../../assets/portfolio/skatista-centro.jpg)"></button></div></div></div></div></article>
+    <article class="mo-card" data-reveal data-group>
+      <img class="mo-img is-on" src="../../assets/portfolio/pista-condominio.jpg" alt="">
+      <div class="mo-shade"></div><div class="mo-body"><h3>Condomínios</h3><div class="mo-more"><div><p>Mini rampas e pistas para áreas de lazer.</p></div></div></div></article>
+    <article class="mo-card" data-reveal data-group>
+      <img class="mo-img is-on" src="../../assets/portfolio/trinda-frame-02.jpg" alt="">
+      <div class="mo-shade"></div><div class="mo-body"><h3>Revitalização</h3><div class="mo-more"><div><p>Recuperação de pistas existentes.</p></div></div></div></article>
+  </div>
+  <div class="chips"><span data-reveal="up-sm" data-group>Reveal</span><span data-reveal="up-sm" data-group>Em grupo</span><span data-reveal="up-sm" data-group>Com atraso</span><span data-reveal="up-sm" data-group>Escalonado</span></div>
+</div></section>
+
+<footer><div class="wrap"><div class="wm" data-reveal style="--d:1.1s;transform:none">Ruaria</div></div></footer>
+<script src="motion.config.js"></script><script src="motion.js"></script>
+<script>/* injeta as duas setas SVG (o markup fica limpo no HTML) */
+var A='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+document.querySelectorAll('.mo-arrow .mo-ico').forEach(function(e){e.innerHTML=A+A});</script>
+</body></html>

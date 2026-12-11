@@ -1,0 +1,94 @@
+/* Motion Library · tokens e estilos. Sem marca, sem dependências.
+   Só usa transform/opacity/filter. Sobrescreva as variáveis --mo-* no seu tema. */
+:root{
+  --mo-ease:cubic-bezier(.22,1,.36,1);       /* curva padrão (saída suave) */
+  --mo-ease-inout:cubic-bezier(.76,0,.24,1); /* cortinas / trocas de imagem */
+  --mo-dur-fast:.25s; --mo-dur:.7s; --mo-dur-slow:1s; --mo-dur-hero:1.4s;
+  --mo-stagger:.03s;      /* intervalo entre letras */
+  --mo-stagger-word:.06s; /* intervalo entre palavras */
+  --mo-y-sm:12px; --mo-y:24px; --mo-y-lg:40px;
+  --mo-blur-sm:4px; --mo-blur:8px; --mo-blur-lg:10px;
+  --mo-expand:2.4;        /* fator de expansão dos cards */
+  --mo-marquee-speed:30s; /* tempo de uma volta */
+  --mo-mask:linear-gradient(90deg,transparent 0,#000 15%,#000 85%,transparent 100%);
+}
+
+/* ---------- Reveal (entrada ao rolar) ---------- */
+.mo-js [data-reveal]{opacity:0;transition:opacity var(--d,var(--mo-dur)) var(--mo-ease) var(--delay,0s),transform var(--d,var(--mo-dur)) var(--mo-ease) var(--delay,0s),filter var(--d,var(--mo-dur)) var(--mo-ease) var(--delay,0s)}
+.mo-js [data-reveal=""],.mo-js [data-reveal=up]{transform:translateY(var(--mo-y-lg))}
+.mo-js [data-reveal=up-sm]{transform:translateY(var(--mo-y-sm)) scale(.96)}
+.mo-js [data-reveal=down]{transform:translateY(calc(var(--mo-y-lg) * -1))}
+.mo-js [data-reveal=left]{transform:translateX(calc(var(--mo-y) * -1))}
+.mo-js [data-reveal=right]{transform:translateX(var(--mo-y))}
+.mo-js [data-reveal=scale]{transform:scale(1.12)}
+.mo-js [data-reveal=fade]{transform:none}
+.mo-js [data-reveal=blur]{transform:translateY(var(--mo-y-sm));filter:blur(var(--mo-blur))}
+.mo-js [data-reveal].is-in{opacity:1;transform:none;filter:none}
+
+/* ---------- Texto letra por letra (blur + subida) ---------- */
+.mo-js [data-split]{opacity:1}
+.mo-w{display:inline-block;white-space:nowrap}
+.mo-c{display:inline-block}
+.mo-js [data-split] .mo-c,.mo-js [data-split] .mo-wd{opacity:.001;filter:blur(var(--mo-blur));transform:translateY(var(--mo-y));
+  transition:opacity var(--mo-dur) var(--mo-ease),transform var(--mo-dur) var(--mo-ease),filter var(--mo-dur) var(--mo-ease);
+  transition-delay:calc(var(--delay,0s) + var(--i) * var(--mo-stagger))}
+.mo-js [data-split=word] .mo-wd{transition-delay:calc(var(--delay,0s) + var(--i) * var(--mo-stagger-word))}
+.mo-js [data-split].is-in .mo-c,.mo-js [data-split].is-in .mo-wd{opacity:1;filter:none;transform:none}
+.mo-wd{display:inline-block}
+
+/* ---------- Botão com duas setas ---------- */
+.mo-arrow{display:inline-flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
+.mo-arrow .mo-ico{position:relative;width:20px;height:20px;overflow:hidden;flex:none}
+.mo-arrow .mo-ico svg{position:absolute;width:20px;height:20px;left:0;top:0;transition:transform var(--mo-dur-fast) var(--mo-ease)}
+.mo-arrow .mo-ico svg+svg{transform:translate(-20px,20px)}
+.mo-arrow:hover .mo-ico svg:first-child,.mo-arrow:focus-visible .mo-ico svg:first-child{transform:translate(20px,-20px)}
+.mo-arrow:hover .mo-ico svg+svg,.mo-arrow:focus-visible .mo-ico svg+svg{transform:none}
+
+/* ---------- Marquee ---------- */
+.mo-marquee{overflow:hidden;-webkit-mask:var(--mo-mask);mask:var(--mo-mask)}
+.mo-marquee .mo-track{display:flex;width:max-content;gap:var(--mo-gap,40px);align-items:center;animation:mo-scroll var(--mo-marquee-speed) linear infinite}
+.mo-marquee .mo-track>*{flex:none}
+.mo-marquee[data-pause]:hover .mo-track{animation-play-state:paused}
+.mo-marquee[data-reverse] .mo-track{animation-direction:reverse}
+@keyframes mo-scroll{to{transform:translateX(calc(-50% - var(--mo-gap,40px) / 2))}}
+
+/* ---------- Lista expansível (cards) ---------- */
+.mo-expand{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:810px){.mo-expand{grid-template-columns:repeat(2,1fr);gap:16px}}
+.mo-card{position:relative;overflow:hidden;min-height:360px;background:#0b0b0b;color:#fff}
+.mo-card .mo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;clip-path:inset(0 100% 0 0);transform:scale(1.1);
+  transition:none}
+.mo-card .mo-img.is-on{z-index:2;clip-path:inset(0 0 0 0);transform:scale(1);
+  transition:clip-path 1s var(--mo-ease-inout),transform 1.4s var(--mo-ease)}
+.mo-card .mo-shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0) 60%)}
+.mo-card .mo-body{position:absolute;left:0;right:0;bottom:0;padding:24px;z-index:4}
+.mo-card .mo-more{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s var(--mo-ease) .12s}
+.mo-card .mo-more>div{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:14px;padding-top:10px}
+.mo-card .mo-sw{display:flex;gap:10px}
+.mo-card .mo-sw button{width:28px;height:28px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:#222 center/cover;cursor:pointer;transition:border-color .4s var(--mo-ease)}
+.mo-card .mo-sw button.is-on{border-color:var(--mo-accent,#fff)}
+@media(min-width:1200px) and (hover:hover){
+  .mo-expand{display:flex;gap:20px;height:499px}
+  .mo-expand>.mo-card{flex:1 1 0;min-width:0;min-height:0;transition:flex-grow .7s var(--mo-ease)}
+  .mo-expand>.mo-card:hover,.mo-expand>.mo-card:focus-within{flex-grow:var(--mo-expand)}
+  .mo-card .mo-more{grid-template-rows:0fr}
+  .mo-card .mo-more>div>*{opacity:0;transform:translateY(10px);filter:blur(6px);transition:opacity .25s var(--mo-ease),transform .3s var(--mo-ease),filter .25s var(--mo-ease)}
+  .mo-card:hover .mo-more,.mo-card:focus-within .mo-more{grid-template-rows:1fr}
+  .mo-card:hover .mo-more>div>*,.mo-card:focus-within .mo-more>div>*{opacity:1;transform:none;filter:none}
+}
+
+/* ---------- Cabeçalho: fundo aparece ao rolar ---------- */
+.mo-header{position:fixed;top:0;left:0;right:0;z-index:50}
+.mo-header::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--mo-header-bg,rgba(0,0,0,.55));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;transition:opacity .3s var(--mo-ease);pointer-events:none}
+.mo-header.is-scrolled::before{opacity:1}
+
+/* ---------- Parallax (valor via JS) ---------- */
+[data-parallax]{will-change:transform}
+
+/* ---------- Menos movimento ---------- */
+@media(prefers-reduced-motion:reduce){
+  .mo-js [data-reveal],.mo-js [data-split] .mo-c,.mo-js [data-split] .mo-wd{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+  .mo-marquee .mo-track{animation:none!important}
+  [data-parallax]{transform:none!important}
+  .mo-card .mo-img.is-on{transition:none}
+}
