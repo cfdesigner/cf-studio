@@ -263,3 +263,10 @@ figcaption{display:flex;justify-content:space-between;gap:var(--s4);margin-top:v
 .cs-body p{margin-top:var(--s3);color:rgba(238,242,245,.85);font-size:14px;line-height:1.45;opacity:0;transform:translateY(8px);transition:opacity .8s .25s var(--out-expo),transform .8s .25s var(--out-expo)}
 .cs-slide.is-active .cs-body p{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.cs-slide{transition:none}}
+
+/* ---------- scroll sequence (CFDesigner wordmark, plays as you scroll) ---------- */
+.seq{position:relative;height:300vh;background:#000;border-top:1px solid var(--line)}
+.seq-stick{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+#seq-canvas{width:min(100%,1600px);height:auto;aspect-ratio:1600/742;display:block}
+.seq-hint{position:absolute;left:50%;bottom:clamp(20px,4vh,40px);translate:-50% 0;font:500 11px var(--f-mono);letter-spacing:.3em;text-transform:uppercase;color:var(--muted);transition:opacity .5s}
+@media(prefers-reduced-motion:reduce){.seq{height:70vh}.seq-stick{height:70vh}.seq-hint{display:none}}

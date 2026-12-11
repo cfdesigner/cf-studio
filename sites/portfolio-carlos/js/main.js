@@ -145,4 +145,17 @@
     b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .15}px ${(e.clientY - r.top - r.height / 2) * .25}px`; });
     b.addEventListener("pointerleave", () => (b.style.translate = ""));
   });
+
+  /* ---- CFDesigner scroll sequence: 73 frames on a canvas, driven by scroll (smoothed) ---- */
+  (() => {
+    const sec = $("#seq"), cv = $("#seq-canvas"), hint = $(".seq-hint"), g = cv.getContext("2d"), N = 73;
+    const frames = new Array(N); let loaded = false, shown = -1, target = 0, cur2 = 0;
+    const load = () => { if (loaded) return; loaded = true; for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = "async"; im.src = `assets/seq/f${String(i + 1).padStart(3, "0")}.webp`; im.onload = () => { if (i === 0 || i === Math.round(cur2)) draw(true); }; frames[i] = im; } };
+    const draw = (force) => { let i = Math.round(cur2); while (i > 0 && !(frames[i] && frames[i].complete && frames[i].naturalWidth)) i--; if (i === shown && !force) return; const im = frames[i]; if (!im || !im.naturalWidth) return; shown = i; g.drawImage(im, 0, 0, cv.width, cv.height); };
+    const progress = () => { const r = sec.getBoundingClientRect(), span = r.height - innerHeight; return Math.max(0, Math.min(1, -r.top / Math.max(1, span))); };
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); }, { rootMargin: "100% 0px" }).observe(sec);
+    if (calm) { load(); cur2 = N - 1; setTimeout(() => draw(true), 300); return; }
+    const tick = () => { target = Math.min(1, progress() / 0.85) * (N - 1); cur2 += (target - cur2) * 0.18; if (Math.abs(target - cur2) < 0.01) cur2 = target; draw(); hint.style.opacity = progress() > 0.04 ? 0 : 1; requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  })();
 })();

@@ -93,6 +93,7 @@ window.PORTFOLIO_PT = {
     cta_works: "Ver trabalhos selecionados", cta_project: "Iniciar um projeto",
     reel_tag: "Marcador · Vídeo do showreel", reel_cap: "Showreel", reel_hint: "Adicione seu reel em <code>js/data.js</code>",
     works_kicker: "01 — Trabalhos selecionados", works_title: "Trabalhos Selecionados",
+    scroll: "Role ↓",
     exp_kicker: "02 — Expertise", exp_title: "O que eu faço",
     exp_intro: "Meu foco é ajudar criadores e marcas a emocionar, inspirar e conectar com o público através da edição",
     prev: "Anterior", next: "Próximo",
