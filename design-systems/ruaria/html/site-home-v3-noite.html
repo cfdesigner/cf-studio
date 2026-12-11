@@ -146,6 +146,8 @@ footer .pg{flex-direction:column;gap:18px;align-items:flex-start}
 .hero .conteudo>.pg>*{animation:none}
 .hero .btn[data-reveal]{transition:opacity var(--mo-dur) var(--mo-ease) var(--delay,0s),transform var(--mo-dur) var(--mo-ease) var(--delay,0s),background .25s,border-color .25s}
 .hero h1 .l{display:block}
+.afirma .foto-w{overflow:hidden}
+.afirma .foto-w .foto{transition-duration:1.4s}
 </style><link rel="stylesheet" href="motion/motion.tokens.css"></head><body>
 <header class="mo-header"><div class="pg"><img src="../assets/logos/logo-fundo-escuro.png" alt="Ruaria skateparks"><nav class="rotulo"><a href="#sobre">Sobre</a><a href="#atuacao">Atuação</a><a href="#obras">Obras</a><a class="btn" href="#contato">Fale com a Ruaria</a></nav></div></header>
 
@@ -170,10 +172,11 @@ footer .pg{flex-direction:column;gap:18px;align-items:flex-start}
 <div class="rolar rotulo">Role para explorar</div></div>
 
 <section id="sobre" class="afirma"><div class="pg"><div class="grade">
-<div class="rev"><div class="rotulo" style="color:var(--concreto);margin-bottom:34px">Sobre a Ruaria</div>
-<h2>Sabe quando um lugar dá vontade de <em>ficar</em>? É isso que a gente quer criar.</h2>
-<p>Projetamos skateparks e espaços públicos que convidam as pessoas a ocupar, se movimentar e fazer parte da cidade.</p></div>
-<div class="foto rev"></div></div></div></section>
+<div><div class="rotulo" style="color:var(--concreto);margin-bottom:34px" data-reveal="left">Sobre a Ruaria</div>
+<h2 data-split="letter" data-delay=".15" style="--mo-stagger:.016s">Sabe quando um lugar dá vontade de <em>ficar</em>? É isso que a gente quer criar.</h2>
+<p data-split="letter" data-delay=".9" style="--mo-stagger:.01s">Projetamos skateparks e espaços públicos que convidam as pessoas a ocupar, se movimentar e fazer parte da cidade.</p></div>
+<div class="foto-w"><div class="foto" data-reveal="scale" data-delay=".2"></div></div></div></div>
+</section>
 
 <div class="dupla" id="atuacao">
 <div class="a"><i></i></div><div class="b"></div>
