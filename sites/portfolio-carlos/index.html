@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-accent="amber">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Carlos Felipe Moura — Video Editor &amp; Motion Designer</title>
+  <meta name="description" content="Portfolio of Carlos Felipe Moura, a Brazilian video editor, motion designer and 2D/3D animator creating cinematic visual stories. Available for freelance and remote collaborations.">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta property="og:title" content="Carlos Felipe Moura — Video Editor & Motion Designer">
+  <meta property="og:description" content="Visual stories. Motion. Impact.">
+  <meta property="og:image" content="assets/img/hero.webp">
+  <link rel="icon" href="assets/logo/cfdesigner-symbol-white.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@500&family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#works">Skip to selected works</a>
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <div class="fx fx-leak" aria-hidden="true"></div>
+  <div class="fx fx-flash" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Carlos Felipe Moura — home">
+      <img src="assets/logo/cfdesigner-horizontal-white.png" width="1090" height="267" alt="CFDesigner">
+    </a>
+    <nav aria-label="Main">
+      <a href="#works">Works</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#about">About</a>
+      <a class="btn btn-sm" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 1 · HERO / COVER -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="kicker reveal" data-fx="blur">Carlos Felipe Moura · Brazil</p>
+        <h1 id="hero-title" class="display">
+          <span class="wipe"><span>Visual stories.</span></span>
+          <span class="wipe d1"><span>Motion.</span></span>
+          <span class="wipe d2"><span class="accent">Impact.</span></span>
+        </h1>
+        <p class="lead reveal d3" data-fx="blur">I'm Carlos Felipe Moura — a Video Editor and Motion Designer creating cinematic visual experiences through editing, animation, and visual storytelling.</p>
+        <div class="hero-cta reveal d4" data-fx="blur">
+          <a class="btn" href="#works">View selected works</a>
+          <a class="btn btn-ghost" href="#contact">Start a project</a>
+        </div>
+      </div>
+
+      <div class="wrap wide">
+        <figure class="reel reveal d3" data-fx="blur" id="reel">
+          <div class="reel-frame" data-ratio="scope">
+            <img id="reel-poster" alt="Showreel cover frame" width="1408" height="768" fetchpriority="high">
+            <span class="bar bar-t"></span><span class="bar bar-b"></span>
+            <button class="play" id="reel-play" aria-label="Play showreel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+            <span class="tag tag-ph" id="reel-tag">Placeholder · Showreel video</span>
+          </div>
+          <figcaption><span>Showreel</span><span class="muted">Add your reel in <code>js/data.js</code></span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2 · SELECTED WORKS -->
+    <section class="section" id="works" aria-labelledby="works-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker reveal" data-fx="blur">01 — Selected works</p>
+          <h2 id="works-title" class="display-l wipe"><span>Selected Works</span></h2>
+        </header>
+        <ul class="grid" id="works-grid"></ul>
+      </div>
+    </section>
+
+    <!-- 3 · EXPERTISE -->
+    <section class="section alt" id="expertise" aria-labelledby="exp-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker reveal" data-fx="blur">02 — Expertise</p>
+          <h2 id="exp-title" class="display-l wipe"><span>What I do</span></h2>
+        </header>
+        <ul class="exp" id="exp-list"></ul>
+      </div>
+    </section>
+
+    <!-- 4 · ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap about">
+        <figure class="portrait reveal" data-fx="blur">
+          <img src="assets/img/about.webp" width="500" height="500" loading="lazy" decoding="async" alt="Portrait of Carlos Felipe Moura">
+          <span class="tag tag-ph">Placeholder · replace with final portrait</span>
+        </figure>
+        <div>
+          <p class="kicker reveal" data-fx="blur">03 — About</p>
+          <h2 id="about-title" class="display-l wipe"><span>Creative from Brazil</span></h2>
+          <div id="about-text" class="prose"></div>
+          <dl class="facts reveal" data-fx="blur" id="about-facts"></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="kicker reveal" data-fx="blur">04 — Contact</p>
+        <h2 id="contact-title" class="display-xl">
+          <span class="wipe"><span>Let's make</span></span>
+          <span class="wipe d1"><span class="accent">something great.</span></span>
+        </h2>
+        <p class="avail reveal d2" data-fx="blur"><i class="dot" aria-hidden="true"></i> Available for freelance projects and remote collaborations</p>
+        <div class="contact-cta reveal d3" data-fx="blur">
+          <a class="btn btn-lg" id="mail-cta" href="#">Start a conversation</a>
+          <a class="mail" id="mail-text" href="#"></a>
+        </div>
+        <ul class="socials reveal d4" data-fx="blur" id="socials"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <img src="assets/logo/cfdesigner-symbol-white.png" width="254" height="253" alt="" loading="lazy">
+      <span>© <span id="year"></span> Carlos Felipe Moura</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="player" id="player" aria-label="Project video">
+    <button class="close" id="player-close" aria-label="Close video">×</button>
+    <div class="player-body" id="player-body"></div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
