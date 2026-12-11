@@ -12,20 +12,25 @@
   /* ---- split de texto em palavras/letras (mantém o texto acessível) ---- */
   function split(el) {
     if (el.__moSplit) return; el.__moSplit = 1;
-    var mode = el.getAttribute("data-split") || "letter", i = 0, nodes = Array.prototype.slice.call(el.childNodes);
+    var mode = el.getAttribute("data-split") || "letter", i = 0;
     el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
-    el.textContent = "";
-    nodes.forEach(function (n) {
-      if (n.nodeType !== 3) { if (n.nodeName === "BR") el.appendChild(n); return; } /* preserva <br> */
-      n.textContent.split(/(\s+)/).forEach(function (tok) {
-        if (!tok) return;
-        if (/^\s+$/.test(tok)) { el.appendChild(d.createTextNode(" ")); return; }
-        var w = d.createElement("span"); w.className = "mo-w"; w.setAttribute("aria-hidden", "true");
-        if (mode === "word") { var s = d.createElement("span"); s.className = "mo-wd"; s.style.setProperty("--i", i++); s.textContent = tok; w.appendChild(s); }
-        else tok.split("").forEach(function (ch) { var s = d.createElement("span"); s.className = "mo-c"; s.style.setProperty("--i", i++); s.textContent = ch; w.appendChild(s); });
-        el.appendChild(w);
+    function walk(parent) {
+      Array.prototype.slice.call(parent.childNodes).forEach(function (n) {
+        if (n.nodeType === 1) { if (n.nodeName !== "BR") walk(n); return; }  /* <em>, <span>: entra; <br>: preserva */
+        if (n.nodeType !== 3) return;
+        var frag = d.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function (tok) {
+          if (!tok) return;
+          if (/^\s+$/.test(tok)) { frag.appendChild(d.createTextNode(" ")); return; }
+          var w = d.createElement("span"); w.className = "mo-w"; w.setAttribute("aria-hidden", "true");
+          if (mode === "word") { var s = d.createElement("span"); s.className = "mo-wd"; s.style.setProperty("--i", i++); s.textContent = tok; w.appendChild(s); }
+          else tok.split("").forEach(function (ch) { var s = d.createElement("span"); s.className = "mo-c"; s.style.setProperty("--i", i++); s.textContent = ch; w.appendChild(s); });
+          frag.appendChild(w);
+        });
+        parent.replaceChild(frag, n);
       });
-    });
+    }
+    walk(el);
   }
 
   /* ---- reveal + split via IntersectionObserver ---- */
