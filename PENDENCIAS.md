@@ -44,7 +44,7 @@
 - [x] **[Claude]** Levantamento para a equipe (`design-systems/ruaria/html/levantamento-ruaria.html`) e proposta comercial (`proposta-ruaria.html`), a R$ 80 por hora
 - [ ] **[dono]** Mandar o levantamento para a Ruaria (arquivo HTML, abrir no Chrome) e trazer as respostas: obras (tipo, cidade, ano, área), depoimentos, material, canais
 - [x] **[dono]** Tipo e cidade da pista da home: é o Skatepark Don Braga (condomínio / pousada, Florianópolis, projeto de 2024); caderno de desenhos em vetor recebido e planta de obstáculos aplicada na home
-- [ ] **[dono]** Confirmar se é condomínio ou pousada (hoje a ficha diz "condomínio / pousada"), a área da pista, o ano de execução da obra e se podemos citar o nome do cliente; fotos originais em alta
+- [ ] **[dono]** Confirmar se é condomínio ou pousada (hoje a ficha diz "condomínio / pousada"), a área da pista e se podemos citar o nome do cliente; fotos originais em alta
 - [ ] **[dono]** Confirmar a origem e a licença das 8 fotos de apoio antes de uso público (a proposta vai ao cliente)
 - [ ] **[dono]** Decisões da proposta: manutenção do site (R$ 120 por mês é suposição), se identidade e design system entram no preço do site ou viram item à parte, deslocamento fora de Florianópolis
 - [ ] **[dono]** Aprovar a frase "Onde tem Ruaria, tem projeto perfeito" como assinatura pública
