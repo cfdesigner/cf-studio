@@ -103,3 +103,48 @@ export const TemplateColagem: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/** Linha técnica: assinatura da v0.2. Fios de planta sobre a foto, um único elemento em vermelho. */
+export const LinhaTecnica: React.FC<{ w: number; h: number }> = ({ w, h }) => (
+  <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute", inset: 0 }}>
+    <g fill="none" stroke={colors.branco} strokeOpacity={0.34} strokeWidth={1.5}>
+      <line x1={w * 0.35} y1={h} x2={w} y2={h * 0.28} />
+      <line x1={w * 0.5} y1={h} x2={w} y2={h * 0.42} />
+      <circle cx={w * 0.7} cy={h * 0.5} r={90} />
+      <circle cx={w * 0.7} cy={h * 0.5} r={170} strokeDasharray="6 8" strokeOpacity={0.26} />
+      <path d={`M${w * 0.7} ${h * 0.5 - 70}v140M${w * 0.7 - 70} ${h * 0.5}h140`} />
+      <path d={`M${w * 0.5} ${h * 0.88}H${w * 0.9}M${w * 0.5} ${h * 0.88 - 9}v18M${w * 0.9} ${h * 0.88 - 9}v18`} />
+    </g>
+    <g fill="none" stroke={colors.vermelho} strokeWidth={2.5}>
+      <line x1={w * 0.7} y1={h * 0.1} x2={w * 0.7} y2={h * 0.9} />
+      <circle cx={w * 0.7} cy={h * 0.1} r={15} />
+      <circle cx={w * 0.7} cy={h * 0.9} r={15} />
+    </g>
+    <g fill={colors.branco} fillOpacity={0.7} fontFamily={typography.rotulo} fontSize={13}>
+      <text x={w * 0.7 - 4.5} y={h * 0.1 + 4.5}>A</text>
+      <text x={w * 0.7 - 4.5} y={h * 0.9 + 4.5}>A</text>
+    </g>
+  </svg>
+);
+
+/** T1 v0.2 · Premium escuro com linha técnica: menos texto, mais foto, vermelho em um ponto. */
+export const TemplatePremium2: React.FC = () => (
+  <AbsoluteFill style={{ background: colors.preto, color: colors.branco }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 860 }}>
+      <Img src={noturna} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "saturate(0.55) contrast(1.1) brightness(0.78)" }} />
+      <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, ${colors.preto}CC 0%, transparent 22%, transparent 55%, ${colors.preto} 100%)` }} />
+      <LinhaTecnica w={1080} h={860} />
+    </div>
+    <div style={{ position: "absolute", left: 72, right: 72, top: 64, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <Img src={logo} style={{ height: 50 }} />
+      <div style={rotulo({ color: colors.concreto, fontSize: 15, letterSpacing: 6 })}>Skatepark</div>
+    </div>
+    <div style={{ position: "absolute", left: 72, right: 72, bottom: 76 }}>
+      <div style={{ fontFamily: typography.titulo, fontSize: 124, lineHeight: 0.96, textTransform: "uppercase" }}>Do desenho<br />à pista</div>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: 34, borderTop: `1px solid #2B2E34`, paddingTop: 26 }}>
+        <div style={{ fontFamily: typography.texto, fontWeight: 300, fontSize: 28, lineHeight: 1.3, color: colors.concreto, maxWidth: 560 }}>Projeto, modelagem 3D e obra para espaços em que as pessoas querem ficar</div>
+        <div style={rotulo({ color: colors.branco, fontSize: 16, letterSpacing: 5 })}>ruariaskateparks ↗</div>
+      </div>
+    </div>
+  </AbsoluteFill>
+);
