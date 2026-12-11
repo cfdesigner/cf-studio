@@ -10,7 +10,7 @@ Base: **R$ 80 por hora** (o dono cobra R$ 100 a 120 e baixou para 80 por ser emp
 | Completo | roteiro 8, 2 diárias 16 + desloc. 4, drone 4, edição 45, motion 16, 5 cortes 8, locução/som 10 = 111 h | R$ 8.880 | drone, locução, licenças ~R$ 600 | **R$ 9.500** |
 
 ## Site
-Implantação ~48 h (adaptar layout, versão celular, formulário, publicação) = R$ 3.840, arredondado para **R$ 3.900**. A mensalidade de R$ 120 (manutenção) é **suposição minha**; ajustar.
+Implantação ~48 h (adaptar layout, versão celular, formulário, publicação) = R$ 3.840, arredondado para **R$ 3.900**. Manutenção: **R$ 120 por intervenção, sem mensalidade** (decidido pelo dono em 11/12/2026).
 O design system e a identidade (horas já gastas) não foram cobrados em separado. Decidir se entram no preço ou viram item à parte.
 
 ## Plano mensal
