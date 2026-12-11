@@ -47,7 +47,7 @@
 - [ ] **[dono]** Confirmar se é condomínio ou pousada (hoje a ficha diz "condomínio / pousada"), a área da pista e se podemos citar o nome do cliente; fotos originais em alta
 - [x] Origem das 8 fotos de apoio: banco de imagens (dono, 11/12/2026). Provisórias: trocar por fotos reais dos skatistas da Ruaria conforme o dono for recebendo
 - [ ] **[dono]** (opcional) Dizer qual banco e plano, para registrar a licença; ir trocando as fotos de banco por fotos da equipe
-- [ ] **[dono]** Decisões da proposta: se identidade e design system entram no preço do site ou viram item à parte, deslocamento fora de Florianópolis
+- [ ] **[dono]** Decisões da proposta: deslocamento fora de Florianópolis
 - [ ] **[dono]** Aprovar a frase "Onde tem Ruaria, tem projeto perfeito" como assinatura pública
 - [ ] **[Claude]** Plano de conteúdos de 30 dias e esqueleto de YouTube e site, depois do levantamento respondido
 - [ ] **[Claude]** (opcional) Renderizar de novo o vídeo de teste da etapa 2 com a sombra nos títulos; redesenhar a página do design system para celular

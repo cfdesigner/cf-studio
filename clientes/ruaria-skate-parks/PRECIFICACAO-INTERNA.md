@@ -11,7 +11,7 @@ Base: **R$ 80 por hora** (o dono cobra R$ 100 a 120 e baixou para 80 por ser emp
 
 ## Site
 Implantação ~48 h (adaptar layout, versão celular, formulário, publicação) = R$ 3.840, arredondado para **R$ 3.900**. Manutenção: **R$ 120 por intervenção, sem mensalidade** (decidido pelo dono em 11/12/2026).
-O design system e a identidade (horas já gastas) não foram cobrados em separado. Decidir se entram no preço ou viram item à parte.
+O design system e a identidade (horas já gastas) não foram cobrados em separado. DECIDIDO (11/12/2026): item à parte, **R$ 1.000** (preço de início de parceria; o escopo completo seriam ~32 h = R$ 2.600 a R$ 80/h, então é um desconto de ~60%).
 
 ## Plano mensal
 - Enxuto ~25 h (2 reels 10 h, 6 posts 9 h, planejamento e reunião 4 h, relatório 2 h) = R$ 2.000.
