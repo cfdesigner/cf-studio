@@ -17,11 +17,27 @@ header img{height:46px} nav{display:flex;align-items:center;gap:40px} nav a{colo
 .btn{display:inline-flex;align-items:center;gap:16px;border:1px solid #ffffff55;padding:16px 26px;font-family:var(--rotulo);font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:background .3s,border-color .3s}
 .btn:hover{background:var(--vermelho);border-color:var(--vermelho)}
 .btn.cheio{background:var(--vermelho);border-color:var(--vermelho)} .btn.cheio:hover{background:var(--vermelho-obra);border-color:var(--vermelho-obra)}
-/* herói */
-.hero{position:relative;height:100vh;min-height:820px;overflow:hidden}
-.hero .foto{position:absolute;inset:-4%;background:url(../assets/portfolio/skatepark-photo-04.jpg) center 45%/cover;filter:saturate(.55) contrast(1.1) brightness(.78);animation:lento 26s ease-out both}
-@keyframes lento{from{transform:scale(1)}to{transform:scale(1.07)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#070F1FF2 0%,#070F1Fb0 38%,transparent 70%),linear-gradient(180deg,#070F1F99,transparent 22%,transparent 62%,#070F1F)}
+/* herói
+   Para trocar a foto: mude só --hero-img (e --hero-pos para o enquadramento). Ideal: JPG 2400 px ou mais de largura. */
+.hero{--hero-img:url(../assets/portfolio/skatepark-photo-04.jpg);--hero-pos:62% 45%;position:relative;height:100vh;min-height:820px;overflow:hidden;background:#070F1F}
+.hero .foto{position:absolute;inset:-4%;background:var(--hero-img) var(--hero-pos)/cover;filter:saturate(.5) contrast(1.18) brightness(.86);transform-origin:68% 50%;animation:lento 28s ease-out both, surge 1.8s ease-out both}
+@keyframes lento{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes surge{from{opacity:0}to{opacity:1}}
+/* camadas de luz: leitura à esquerda, vinheta, tom azul-noite e fundo que funde com a próxima seção */
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#070F1FF2 0%,#070F1Fb8 36%,#070F1F33 66%,transparent 82%),linear-gradient(180deg,#070F1Fb3,transparent 24%,transparent 58%,#070F1Fcc 86%,#070F1F),radial-gradient(120% 90% at 78% 40%,transparent 45%,#070F1F99 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(38% 46% at 66% 36%,#A9C4E81f,transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-blend-mode:normal;opacity:1;mix-blend-mode:soft-light}
+.hero .conteudo>.pg>*{animation:entra 1s cubic-bezier(.2,.7,.2,1) both}
+.hero .conteudo>.pg>:nth-child(1){animation-delay:.35s}
+.hero .conteudo>.pg>:nth-child(2){animation-delay:.5s}
+.hero .conteudo>.pg>:nth-child(3){animation-delay:.8s}
+.hero .conteudo>.pg>:nth-child(4){animation-delay:1s}
+@keyframes entra{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+header{animation:desce .9s ease-out .2s both}
+@keyframes desce{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.rolar{animation:surge 1.2s ease-out 1.6s both}
+.rolar::after{content:"";display:block;width:1px;height:56px;margin:18px auto 0;background:linear-gradient(var(--vermelho),transparent);transform-origin:top;animation:fio 2.6s ease-in-out 2s infinite}
+@keyframes fio{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero .foto,.hero .conteudo>.pg>*,header,.rolar,.rolar::after{animation:none}}
 .hero svg.tec{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 .tec *{fill:none;vector-effect:non-scaling-stroke}
 .tec .fio{stroke:#A9C4E8;stroke-opacity:.4;stroke-width:1;stroke-dasharray:2400;stroke-dashoffset:2400;animation:desenha 3.2s cubic-bezier(.5,0,.1,1) .4s forwards}
@@ -100,12 +116,12 @@ footer .pg{display:flex;justify-content:space-between;align-items:center} footer
 header{background:#070F1Fe6;backdrop-filter:blur(10px)}
 header .pg{height:68px}header img{height:34px}
 nav a:not(.btn){display:none}nav .btn{padding:11px 16px;font-size:10.5px;letter-spacing:.16em}
-.hero{height:auto;min-height:calc(100svh);}
+.hero{height:auto;min-height:calc(100svh);--hero-pos:58% 40%}
 .hero .conteudo{padding:120px 0 56px;justify-content:flex-end;min-height:calc(100svh)}
 .hero h1{font-size:68px;margin-bottom:24px}
 .hero p{font-size:17px;margin-bottom:30px;max-width:340px}
 .rolar{display:none}
-.hero::before{background:linear-gradient(90deg,#070F1Fe6 0%,#070F1F99 60%,#070F1F55 100%),linear-gradient(180deg,#070F1F99,transparent 22%,transparent 50%,#070F1F)}
+.hero::before{background:linear-gradient(90deg,#070F1Fcc 0%,#070F1F80 60%,#070F1F40 100%),linear-gradient(180deg,#070F1Fb3,transparent 22%,transparent 42%,#070F1Fd9 78%,#070F1F)}
 .afirma{padding:90px 0 80px}.afirma .grade{grid-template-columns:1fr;gap:44px}
 .afirma h2{font-size:40px}.afirma p{font-size:18px;margin-top:26px}
 .dupla{height:560px}
