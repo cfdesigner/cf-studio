@@ -54,3 +54,8 @@ Site: ruariaskateparks.com.br (3 páginas). E-mail: oi@ruaria.com.br (domínio d
 
 ## Lacunas
 Alcance, engajamento e legendas dos posts (só vimos a grade de Reels, não destaques nem legendas); lista de obras reais com cidade e ano; vídeo da obra Trinda Times; fotos em alta; logo original e fonte; quem é o público que o dono quer atingir; pedido do dono (o que produzir).
+
+## Caderno de desenhos "Skatepark Don Braga" (recebido em 11/12/2026)
+PDF de 12 páginas (A3, vetorial, fora do git em `entrada/caderno-don-braga.pdf`), projeto básico de **junho/2024**, desenhado pela Ruaria, na **ilha de Florianópolis (SC)** (mapa de localização, coordenadas SIRGAS 2000 UTM 22S). É um skatepark ao lado de uma edificação existente, com 3D (render com árvores, bowl de concreto polido e guarda-corpo metálico), topografia com aerofotogrametria e curvas de nível, marcos de referência, implantação, indicação de obstáculos (transição 90°, rampas de impulso "teta" e "meia teta", coping block, coping metálico) e seções A a D com cotas, escala 1:10 a 1:75. Notas: as pranchas trazem nome e CAU do responsável técnico e o código do cliente; **não usar essas informações em peça pública sem o dono confirmar**.
+- Ativo derivado já feito: `design-systems/ruaria/assets/planta/planta-don-braga-linhas.png` (planta de indicação dos obstáculos, linhas off-white e anotações em azul gelo sobre fundo transparente, sem carimbo, coordenadas ou nome).
+- Ainda **não confirmado** se este é o mesmo projeto da planta e da pista pronta usadas em "Do desenho à pista" (a pista da foto parece em condomínio, bem diferente deste bowl residencial).
