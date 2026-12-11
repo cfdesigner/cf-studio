@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, Sequence, interpolate, useCurrentFrame } from "remotion";
 import { Papel } from "../efeitos/Papel";
-import { Varredura, Pincelada } from "../efeitos/Pincel";
+import { Varredura } from "../efeitos/Pincel";
 import { TituloFoto } from "./TituloFoto";
 import { colors, typography } from "../tokens";
 import { curvas, duracoes } from "../movimento";
@@ -37,7 +37,7 @@ export const TesteEtapa2: React.FC = () => {
   const v2 = v(170);
   return (
     <AbsoluteFill>
-      <Sequence from={0} durationInFrames={90}>
+      <Sequence durationInFrames={90}>
         <AbsoluteFill>
           <Papel />
           <TituloFoto palavra="Desenho" foto={render} camada={{ x: -380, y: 60, w: 1840, h: 1035 }} tamanho={280} baseline={900} rotulo="01 · ESTUDO DE PROJETO" sub="Do desenho à pista" />
