@@ -40,6 +40,9 @@ Três arquivos PNG transparentes: logo completo para fundo escuro (símbolo verm
 - Equipe aparece de uniforme vermelho e capacete branco: é o ativo visual mais forte e consistente.
 - Inconsistências: capas sem padrão (cartões de logo com efeito colorido/glitch, logo em preto, texto "TRINDA TIME'S" em três fontes diferentes); correção de cor e enquadramento variam de post para post; pouco texto na tela.
 
+## Projeto "do desenho à pista" (confirmado pelo dono em 11/12/2026)
+A planta topográfica com a implantação da pista e a foto da pista pronta (bowl em área de jardim, dois skatistas) são **do mesmo projeto**. Nome, local, ano, área e cliente: **não informado**. Autorização para uso público da planta e da foto: **a confirmar** (a planta original tem coordenadas e nome de outro estúdio na margem; no design system ela só aparece recortada, sem esses dados).
+
 ## O que NÃO fazer
 Não inventar obras, cidades, clientes ou números. Não prometer "3D interativo": o site diz que hoje são renders estáticos. Não tratar skate só como esporte: o enquadramento da marca é cidade e encontro. Regras do dono a perguntar: palavras proibidas, emoji, hashtag, concorrentes.
 
