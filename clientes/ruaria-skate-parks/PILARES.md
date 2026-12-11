@@ -1,0 +1,15 @@
+# Pilares de conteúdo: RUARIA SKATE PARKS
+
+(Rascunho a partir só do site. Rever após ver o Instagram.)
+
+## Candidatos
+Bastidores da obra; do desenho ao concreto (3D e BIM); skatista ensina o desenho; cidade e encontro; pista em uso; cultura (design, moda, arte e grafite); estudos de projeto; erros comuns de pista pública; antes e depois de espaço; mapa e pistas pelo Brasil.
+
+## Escolhidos
+1. **Do desenho à pista** (assinatura): render e planta virando concreto, obra em timelapse (ex.: Trinda Times). Ângulos: antes e depois, 3D vs obra, etapas (serralheria, paisagismo), erro evitado no projeto, escala. Provas: renders, quadros de obra.
+2. **Quem anda desenha**: a vivência do skate orientando linhas, bowls e transições. Ângulos: por que a curva é assim, linha ideal, o que o skatista nota que o projeto comum erra.
+3. **A pista é da cidade**: encontro, bairro, uso do espaço público. Ângulos: pista em uso, gente ao redor, praça e orla, histórias do lugar.
+4. **Cultura Ruaria** (conversão leve): grafite, design, moda e lifestyle. Ângulos: arte na pista, peças da marca, bastidores da equipe. Confirmar se há produto.
+
+## Teste
+Da marca? Sim para 1 e 2. Relevante? Para poder público e skatistas. Estratégico? Provar capacidade técnica. Rende 10+? Hipótese, validar com acervo de obras.
