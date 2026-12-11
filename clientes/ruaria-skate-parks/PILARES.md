@@ -20,3 +20,6 @@ Da marca? Sim para 1 e 2. Relevante? Para poder público e skatistas. Estratégi
 - **Quem anda desenha:** vem da inspiração do dono (viveu a cena de rua).
 - **A pista é da cidade:** inclui o impacto social (resposta 7), com cuidado e sem estereótipo.
 - Público: construtoras, estado e organizações de skate; tom culto e formal, com raiz de rua. Ver `BRIEFING.md`.
+
+## Funil e gatilhos (documento de posicionamento, 11/12/2026)
+Ver `POSICIONAMENTO.md`. Confiança antes de conquista: Do desenho à pista = autoridade (tutorial, case técnico); Quem anda desenha = afeição (manifesto, bastidor); A pista é da cidade = prova social e projeto social; Cultura Ruaria = afeição e eventos. Ofertas só depois.
