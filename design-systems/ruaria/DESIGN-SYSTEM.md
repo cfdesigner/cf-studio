@@ -24,6 +24,9 @@ O dono pediu começar por **templates** (não vídeo). Referências dele (11/12/
 ## Páginas HTML (abrir no navegador)
 `html/design-system.html` (marca, cor, tipografia, imagem, componentes, templates e regras) e `html/site-home.html` (layout da home do site, proposta no estilo premium escuro). Compartilham `html/ruaria.css`. Fotos: as do site atual, até o dono mandar as originais. Imagens artísticas: o dono gera no Nano Banana ou GPT Image; eu escrevo o prompt.
 
+## Linha técnica real (assinatura, v0.2)
+O dono enviou (11/12/2026) a **planta topográfica** de uma pista (curvas de nível em laranja, implantação em vermelho) e a **foto da pista pronta** do mesmo tipo de projeto (bowl em jardim de condomínio, dois skatistas). `assets/planta/planta-linhas.png` é a planta recolorida para fundo escuro (curvas em branco, implantação em `#FF1A1A`), **sem coordenadas, nome de terceiros nem texto de margem**. Origem em `clientes/ruaria-skate-parks/entrada/`. Uso: divisão diagonal "Do desenho à pista" da home e, daqui para a frente, fundo de posts. Não publicar a planta com coordenadas ou nome do cliente sem autorização. Pedir o arquivo vetorial (DWG ou PDF) para ficar nítido em tela grande.
+
 ## Etapas seguintes (pendentes)
 Legendas (4 opções), números, terceiro (só se pedir), fecho final, site.
 

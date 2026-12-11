@@ -36,11 +36,12 @@ header img{height:46px} nav{display:flex;align-items:center;gap:40px} nav a{colo
 /* assinatura: do desenho à pista */
 .dupla{position:relative;height:860px;background:#000;overflow:hidden}
 .dupla .a,.dupla .b{position:absolute;inset:0;background-size:cover;background-position:center}
-.dupla .a{background-image:url(../assets/portfolio/waterfront-render-02.jpg);clip-path:polygon(0 0,58% 0,40% 100%,0 100%);filter:saturate(.5) contrast(1.05) brightness(.8)}
-.dupla .b{background-image:url(../assets/portfolio/skatepark-photo-03.jpg);background-position:70% 62%;clip-path:polygon(58% 0,100% 0,100% 100%,40% 100%);filter:saturate(.7) contrast(1.1) brightness(.62)}
+.dupla .a{background:radial-gradient(90% 90% at 30% 50%,#1d1f24,#0B0B0C);clip-path:polygon(0 0,58% 0,40% 100%,0 100%)}
+.dupla .a i{position:absolute;left:3%;top:7%;width:50%;height:66%;background:url(../assets/planta/planta-linhas.png) center/contain no-repeat;opacity:.9}
+.dupla .b{inset:0 0 0 34%;background-image:url(../assets/portfolio/pista-condominio.jpg);background-position:50% 88%;clip-path:polygon(36.3% 0,100% 0,100% 100%,9% 100%);filter:saturate(.7) contrast(1.1) brightness(.62)}
 .dupla::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,#0B0B0C 0%,transparent 18%,transparent 82%,#0B0B0C 100%)}
 .dupla svg{position:absolute;inset:0;width:100%;height:100%;z-index:3}
-.dupla .r{position:absolute;z-index:4;top:50%;transform:translateY(-50%)}
+.dupla .r{position:absolute;z-index:4;bottom:96px}
 .dupla .r.e{left:64px} .dupla .r.d{right:64px;text-align:right}
 .dupla .r h3{font-family:var(--titulo);font-weight:400;font-size:64px;text-transform:uppercase;line-height:.92;margin-top:12px}
 .dupla .r .rotulo{color:var(--branco);text-shadow:0 1px 12px #000}
@@ -100,9 +101,9 @@ footer .pg{display:flex;justify-content:space-between;align-items:center} footer
 <div class="foto rev"></div></div></div></section>
 
 <div class="dupla" id="atuacao">
-<div class="a"></div><div class="b"></div>
+<div class="a"><i></i></div><div class="b"></div>
 <svg viewBox="0 0 1440 860" preserveAspectRatio="none"><line x1="835" y1="0" x2="576" y2="860" stroke="#FF1A1A" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
-<div class="r e"><span class="rotulo">Estudo</span><h3>Do<br>desenho</h3></div>
+<div class="r e"><span class="rotulo">Planta</span><h3>Do<br>desenho</h3></div>
 <div class="r d"><span class="rotulo">Pista pronta</span><h3>à<br>pista</h3></div></div>
 
 <section class="servicos"><div class="pg"><div class="cab rev"><div class="rotulo" style="color:var(--concreto)">O que fazemos</div><h2>Da primeira ideia à entrega da obra, unimos vivência do skate, arquitetura e tecnologia.</h2></div>
