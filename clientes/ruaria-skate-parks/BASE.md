@@ -43,6 +43,9 @@ Três arquivos PNG transparentes: logo completo para fundo escuro (símbolo verm
 ## Projeto "do desenho à pista" (confirmado pelo dono em 11/12/2026)
 A planta topográfica com a implantação da pista e a foto da pista pronta (bowl em área de jardim, dois skatistas) são **do mesmo projeto**. Nome, local, ano, área e cliente: **não informado**. Autorização para uso público da planta e da foto: **a confirmar** (a planta original tem coordenadas e nome de outro estúdio na margem; no design system ela só aparece recortada, sem esses dados).
 
+## Vídeo "Carrossel" (enviado pelo dono em 11/12/2026)
+30 s, 1080×1350 (4:5), 25 fps, sem áudio, 94 MB (original fora do Git). Mostra o mesmo projeto: vista aérea da escavação e das formas, concretagem, bowl pronto com borda azulejada e skatistas, vista de cima e pôr do sol. Versão web comprimida (864×1080, 9,5 MB) em `entrada/obra-web.mp4` (ignorada pelo Git); usada na seção "Obra em movimento" da home v0.2. Pessoas e residência aparecem: confirmar autorização de uso público.
+
 ## O que NÃO fazer
 Não inventar obras, cidades, clientes ou números. Não prometer "3D interativo": o site diz que hoje são renders estáticos. Não tratar skate só como esporte: o enquadramento da marca é cidade e encontro. Regras do dono a perguntar: palavras proibidas, emoji, hashtag, concorrentes.
 
