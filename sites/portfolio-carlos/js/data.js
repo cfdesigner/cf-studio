@@ -19,7 +19,7 @@ window.PORTFOLIO = {
   },
 
   // Hero background: a still image now; set `video` to a short muted loop (mp4/webm) to play it in slow motion.
-  hero: { image: "assets/img/studio.webp", video: "", placeholder: true },
+  hero: { image: "assets/img/hero-loop-poster.webp", video: "assets/hero-loop.mp4", placeholder: false },
 
   showreel: {
     // Set src to an .mp4/.webm (or a YouTube/Vimeo embed URL in `embed`) to go live.
