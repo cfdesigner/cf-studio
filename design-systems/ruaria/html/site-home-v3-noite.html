@@ -180,7 +180,14 @@ footer .pg{flex-direction:column;gap:18px;align-items:flex-start}
 .ac-body h3{font-family:var(--titulo);font-weight:400;font-size:70px;text-transform:uppercase;line-height:.9;margin:14px 0 24px}
 .ac-body h3 .l{display:block}
 .ac-body .ficha{max-width:460px}
-@media(max-width:820px){.ac{flex-direction:column;height:auto;margin-bottom:70px;gap:12px}.ac-card{flex:none;height:92px;transition:height .8s var(--mo-ease)}.ac-card.is-open{height:430px}.ac-vert{writing-mode:horizontal-tb;transform:none;left:60px;bottom:auto;top:34px}.ac-n{top:34px;left:20px}.ac-plus{top:29px;right:16px}.ac-body{left:20px;right:20px;bottom:22px}.ac-body h3{font-size:44px;margin:8px 0 14px}}
+@media(max-width:820px){.ac{flex-direction:column;height:auto;margin-bottom:70px;gap:12px}.ac-card{flex:none;height:92px;transition:height .8s var(--mo-ease)}.ac-card.is-open{height:430px}.ac-vert{writing-mode:horizontal-tb;transform:none;left:60px;right:64px;bottom:auto;top:34px;overflow:hidden;text-overflow:ellipsis;font-size:12px}.ac-n{top:34px;left:20px}.ac-plus{top:29px;right:16px}.ac-body{left:20px;right:20px;bottom:22px}.ac-body h3{font-size:44px;margin:8px 0 14px}}
+.ac-s{height:520px;margin-bottom:0}
+.ac-s .ac-body{max-width:640px}
+.ac-s .ac-body h3{font-family:var(--texto);font-weight:300;font-size:46px;line-height:1.02;letter-spacing:-.02em;text-transform:none;margin:14px 0 18px}
+.ac-s .ac-body p{color:var(--branco);opacity:.88;font-weight:300;font-size:18px;line-height:1.35;max-width:520px}
+.ac-body p.ac-t{--b:6px;--y:12px;--st:.008s;--d0:.9s}
+.ac-s .ac-body h3 .l{display:inline}
+@media(max-width:820px){.ac-s{height:auto}.ac-s .ac-card.is-open{height:420px}.ac-s .ac-body h3{font-size:30px}.ac-s .ac-body p{font-size:15px}}
 .obra h3 .l{display:block}
 .afirma .foto-w{position:relative;overflow:hidden;aspect-ratio:4/5}
 .afirma .foto-p{position:absolute;inset:0 -7%;will-change:transform}
@@ -236,10 +243,12 @@ footer .pg{flex-direction:column;gap:18px;align-items:flex-start}
 </div></div></section>
 <section class="tria"><div class="pg"><div class="cab rev"><div class="rotulo" style="color:var(--azul-gelo)">Como projetamos</div><h2>Estética, estrutura e utilidade. E uma pista com flow, na medida certa entre cada obstáculo.</h2></div>
 <div class="grade3 rev"><div class="item"><span class="n rotulo">01</span><h3>Estética</h3><p>Linhas que pertencem ao lugar e à cidade onde a pista será implantada.</p></div><div class="item"><span class="n rotulo">02</span><h3>Estrutura</h3><p>Planejamento e concepção primeiro; obra executada conforme o projeto.</p></div><div class="item"><span class="n rotulo">03</span><h3>Utilidade</h3><p>Distâncias adequadas e fluidez para quem anda, do iniciante ao avançado.</p></div></div></div></section>
-<section class="servicos"><div class="pg"><div class="cab rev"><div class="rotulo" style="color:var(--concreto)">O que fazemos</div><h2>Da primeira ideia à entrega da obra, unimos vivência do skate, arquitetura e tecnologia.</h2></div>
-<div class="rev"><div class="linha-serv"><span class="n rotulo">01</span><h3>Pistas públicas e privadas</h3><p>Projetos executivos que respeitam a fluidez, a criatividade e o estilo de quem anda de skate.</p></div>
-<div class="linha-serv"><span class="n rotulo">02</span><h3>Modelagem 3D e BIM</h3><p>Tecnologia aplicada ao projeto para detalhar soluções precisas e apoiar processos construtivos mais eficientes.</p></div>
-<div class="linha-serv"><span class="n rotulo">03</span><h3>Do conceito à obra</h3><p>Uma visão completa do desenvolvimento: do conceito inicial aos detalhes e à finalização da pista.</p></div></div></div></section>
+<section class="servicos"><div class="pg"><div class="cab"><div class="rotulo" style="color:var(--concreto)" data-reveal="left">O que fazemos</div><h2 data-split="letter" data-delay=".15" style="--mo-stagger:.015s">Da primeira ideia à entrega da obra, unimos vivência do skate, arquitetura e tecnologia.</h2></div>
+<div class="ac ac-s" data-ac>
+<article class="ac-card is-open" tabindex="0" role="button" aria-expanded="true" data-reveal="up" data-group><div class="ac-img" style="background-image:url(../assets/portfolio/skatepark-photo-02.jpg)"></div><div class="ac-shade"></div><span class="ac-n rotulo">01</span><span class="ac-vert rotulo">Pistas públicas e privadas</span><span class="ac-plus"></span><div class="ac-body"><span class="rotulo vermelho">Projeto</span><h3><span class="l">Pistas públicas e privadas</span></h3><p>Projetos executivos que respeitam a fluidez, a criatividade e o estilo de quem anda de skate.</p></div></article>
+<article class="ac-card" tabindex="0" role="button" aria-expanded="false" data-reveal="up" data-group><div class="ac-img" style="background-image:url(../assets/portfolio/waterfront-render-02.jpg)"></div><div class="ac-shade"></div><span class="ac-n rotulo">02</span><span class="ac-vert rotulo">Modelagem 3D e BIM</span><span class="ac-plus"></span><div class="ac-body"><span class="rotulo vermelho">Tecnologia</span><h3><span class="l">Modelagem 3D e BIM</span></h3><p>Tecnologia aplicada ao projeto para detalhar soluções precisas e apoiar processos construtivos mais eficientes.</p></div></article>
+<article class="ac-card" tabindex="0" role="button" aria-expanded="false" data-reveal="up" data-group><div class="ac-img" style="background-image:url(../assets/portfolio/trinda-frame-02.jpg)"></div><div class="ac-shade"></div><span class="ac-n rotulo">03</span><span class="ac-vert rotulo">Do conceito à obra</span><span class="ac-plus"></span><div class="ac-body"><span class="rotulo vermelho">Obra</span><h3><span class="l">Do conceito à obra</span></h3><p>Uma visão completa do desenvolvimento: do conceito inicial aos detalhes e à finalização da pista.</p></div></article>
+</div></div></section>
 
 <section id="obras" style="padding-bottom:0"><div class="pg"><div class="cab-obras"><h2 data-split="letter" style="--mo-stagger:.02s">Espaços criados<br>para acontecer</h2><span class="rotulo" style="color:var(--concreto)" data-reveal="left" data-delay=".4">Obras</span></div>
 <div class="ac" data-ac>
@@ -259,9 +268,9 @@ var v=document.getElementById('vobra'),pb=document.getElementById('pobra');
 if(v){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}})},{threshold:.35});io2.observe(v);
 v.addEventListener('timeupdate',function(){if(v.duration)pb.style.width=(v.currentTime/v.duration*100)+'%'})}
 </script>
-<script>(function(){var l=document.querySelector("[data-ac]");if(!l)return;var c=[].slice.call(l.children);function open(x){c.forEach(function(k){var o=k===x;k.classList.toggle("is-open",o);k.setAttribute("aria-expanded",o)})}c.forEach(function(k){k.addEventListener("click",function(){open(k)});k.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(k)}})})})()</script>
+<script>(function(){document.querySelectorAll("[data-ac]").forEach(function(l){var c=[].slice.call(l.children);function open(x){c.forEach(function(k){var o=k===x;k.classList.toggle("is-open",o);k.setAttribute("aria-expanded",o)})}c.forEach(function(k){k.addEventListener("click",function(){open(k)});k.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(k)}})})})})()</script>
 <script src="motion/motion.config.js"></script><script src="motion/motion.js"></script>
-<script>(function(){if(!window.Motion)return;document.querySelectorAll(".ac-body .rotulo,.ac-body h3 .l").forEach(function(e){Motion.split(e);e.classList.add("ac-t")});document.querySelectorAll(".ac-body .ficha").forEach(function(f){[].forEach.call(f.children,function(r,i){r.style.setProperty("--k",i)})})})()</script>
+<script>(function(){if(!window.Motion)return;document.querySelectorAll(".ac-body .rotulo,.ac-body h3 .l,.ac-body p").forEach(function(e){Motion.split(e);e.classList.add("ac-t")});document.querySelectorAll(".ac-body .ficha").forEach(function(f){[].forEach.call(f.children,function(r,i){r.style.setProperty("--k",i)})})})()</script>
 
 <script>(function(){var p=document.querySelector(".afirma .foto-p");if(!p||matchMedia("(prefers-reduced-motion:reduce)").matches)return;var t=0;function u(){t=0;var w=p.parentNode.getBoundingClientRect(),vh=innerHeight,k=(w.top+w.height/2-vh/2)/vh;k=Math.max(-1,Math.min(1,k));p.style.transform="translate3d("+(k*-5).toFixed(2)+"%,0,0)"}addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(u)},{passive:true});addEventListener("resize",u);u()})()</script>
 <script>var A='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>';document.querySelectorAll('.mo-arrow .mo-ico').forEach(function(e){e.innerHTML=A+A});</script></body></html>
