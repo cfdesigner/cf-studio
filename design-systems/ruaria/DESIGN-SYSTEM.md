@@ -13,10 +13,13 @@
 
 ## Cores e tipografia (etapa 1, a aprovar)
 Ver `tokens.ts`. Vermelho `#F80808` (medido no avatar), preto `#0B0B0C`, branco `#F4F4F1`; apoio: vermelho obra `#C4151C`, grafite `#1B1B1D`, concreto `#B9B9B3`.
-Título: Anton (opção A) ou Archivo Black (opção B), escolha pendente. Texto: Outfit. Rótulos: Lexend. A fonte "Ruaria Skateparks" do site só tem os caracteres da logo (1,3 KB).
+Título: **Anton** (aprovado pelo dono em 11/12/2026). Texto: Outfit. Rótulos: Lexend. A fonte "Ruaria Skateparks" do site só tem os caracteres da logo (1,3 KB).
+
+## Movimento e capa (etapa 2, teste em aprovação)
+Referência do dono (11/12/2026): título gigante com a foto dentro das letras e a pessoa por cima, papel cinza de concreto com grão, pincelada vermelha. Movimento seco e rápido (`movimento.ts`): letras abrem da esquerda para a direita em ~14 quadros, pincelada em 12, varredura vermelha rugosa entre cenas. Componentes: `TituloFoto`, `Papel`, `Pincelada`, `Varredura`. Teste: `Ruaria-Etapa2-Teste` (9 s, 9:16). Recorte da pessoa por `rembg` (`hero-recorte.png`).
 
 ## Etapas seguintes (pendentes)
-Movimento e transições, legendas (4 opções), capa de Reel, números, fecho.
+Legendas (4 opções), números, terceiro (só se pedir), fecho final, site.
 
 ## Proibido neste design system
 Amarelo e azul como protagonistas; logo redesenhado; fotos de obra sem tratamento padrão misturadas com capas coloridas.
