@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruaria Skateparks · Levantamento para o plano de conteúdos</title>
+<style>
+/*FONTES*/
+:root{--noite:#070F1F;--marinho:#0D1A33;--marinho2:#12223F;--linha:#1E2D4A;--gelo:#A9C4E8;--sinal:#2E7BD6;--vermelho:#FF1A1A;--branco:#F4F4F1;--apoio:#AEB6C4}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--noite);color:var(--branco);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.35;-webkit-font-smoothing:antialiased}
+.pg{max-width:860px;margin:0 auto;padding:0 28px}
+.rotulo{font-family:'Lexend',sans-serif;font-weight:500;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+header.topo{padding:34px 0 0}header.topo img{height:44px}
+.capa{padding:90px 0 70px;border-bottom:1px solid var(--linha)}
+.capa h1{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(54px,11vw,104px);line-height:.92;text-transform:uppercase;margin:18px 0 28px}
+.capa p{color:var(--apoio);font-weight:300;font-size:20px;max-width:560px}
+.dicas{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--gelo)}
+.dicas div{padding:20px 22px 0 0}.dicas div+div{padding-left:22px;border-left:1px solid var(--linha)}
+.dicas b{display:block;font-family:'Lexend';font-weight:500;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gelo);margin-bottom:6px}
+.dicas span{color:var(--apoio);font-size:15px;font-weight:300}
+section.bloco{padding:64px 0 10px}
+.cab{display:flex;gap:22px;align-items:baseline;margin-bottom:12px}
+.cab .n{color:var(--sinal)}
+.cab h2{font-family:'Anton',sans-serif;font-weight:400;font-size:46px;line-height:.95;text-transform:uppercase}
+.por{color:var(--apoio);font-weight:300;font-size:17px;margin:0 0 26px 0;max-width:620px}
+.cartao{background:var(--marinho);border:1px solid var(--linha);padding:26px 26px 8px;margin-bottom:18px;position:relative}
+.cartao .t{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.cartao .t span{color:var(--gelo)}
+.remover{background:none;border:0;color:var(--apoio);font-family:'Lexend';font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}.remover:hover{color:var(--branco)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 22px}
+label.c{display:block;margin-bottom:20px}
+label.c>span{display:block;font-family:'Lexend';font-weight:500;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gelo);margin-bottom:6px}
+label.c small{display:block;color:var(--apoio);font-weight:300;font-size:13.5px;margin-top:5px}
+input[type=text],input[type=number],select,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid #3a4f78;color:var(--branco);font-family:'Outfit';font-size:18px;font-weight:300;padding:6px 0 8px;border-radius:0;outline:none;transition:border-color .2s}
+textarea{resize:vertical;min-height:74px;line-height:1.4}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gelo) 50%),linear-gradient(135deg,var(--gelo) 50%,transparent 50%);background-position:calc(100% - 14px) 55%,calc(100% - 9px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+select option{background:var(--marinho);color:var(--branco)}
+input:focus,select:focus,textarea:focus{border-bottom-color:var(--sinal)}
+::placeholder{color:#5d7096}
+.opcoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
+.opcoes label{cursor:pointer}.opcoes input{position:absolute;opacity:0;pointer-events:none}
+.opcoes span{display:inline-block;border:1px solid #3a4f78;padding:9px 15px;font-size:15px;font-weight:300;color:var(--apoio);transition:all .2s}
+.opcoes input:checked+span{border-color:var(--sinal);background:#2E7BD622;color:var(--branco)}
+.opcoes input:focus-visible+span{outline:2px solid var(--gelo)}
+.mais{background:none;border:1px dashed #3a4f78;color:var(--gelo);font-family:'Lexend';font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:16px 22px;cursor:pointer;width:100%;transition:all .2s}.mais:hover{border-color:var(--gelo);background:var(--marinho)}
+.envio{margin:70px 0 0;padding:44px 0 90px;border-top:1px solid var(--gelo)}
+.envio h2{font-family:'Anton';font-weight:400;font-size:46px;text-transform:uppercase;line-height:.95;margin-bottom:12px}
+.envio p{color:var(--apoio);font-weight:300;font-size:17px;max-width:600px;margin-bottom:26px}
+.botoes{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font-family:'Lexend';font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:18px 26px;border:1px solid #3a4f78;background:transparent;color:var(--branco);cursor:pointer;transition:all .25s}.btn:hover{background:var(--marinho);border-color:var(--gelo)}
+.btn.cheio{background:var(--vermelho);border-color:var(--vermelho)}.btn.cheio:hover{background:#C4151C;border-color:#C4151C}
+.aviso{margin-top:18px;font-size:14px;color:var(--gelo);min-height:20px}
+.rodape{border-top:1px solid var(--linha);padding:26px 0 40px;color:#5d7096;font-size:13px}
+.barra{position:fixed;left:0;top:0;height:3px;background:var(--sinal);width:0;z-index:9}
+@media(max-width:700px){.g2,.g3,.dicas{grid-template-columns:1fr}.dicas div+div{padding-left:0;border-left:0;border-top:1px solid var(--linha);margin-top:16px}.cab h2{font-size:36px}.cartao{padding:20px 18px 4px}}
+@media print{body{background:#fff;color:#111}.btn,.mais,.remover,.barra,.envio .botoes,.aviso{display:none}.cartao{background:#fff;border-color:#999}input,textarea,select{color:#111}label.c>span,.rotulo,.cab .n{color:#333}.capa p,.por{color:#444}}
+</style></head><body>
+<div class="barra" id="barra"></div>
+<header class="topo"><div class="pg"><img src="{{LOGO}}" alt="Ruaria skateparks"></div></header>
+<div class="capa"><div class="pg">
+<div class="rotulo" style="color:var(--gelo)">Levantamento · plano de conteúdos</div>
+<h1>Mostrar o que<br>a Ruaria já fez</h1>
+<p>Com estas informações montamos o plano de conteúdos da marca: o que publicar, em que ordem e com que provas. Leva uns 20 minutos.</p>
+<div class="dicas"><div><b>Tudo é opcional</b><span>O que não souber ou não tiver, deixe em branco.</span></div><div><b>Salva sozinho</b><span>Pode fechar e voltar depois: as respostas ficam neste aparelho.</span></div><div><b>Só dados reais</b><span>Nada será inventado. Onde faltar informação, a peça espera.</span></div></div>
+</div></div>
+
+<main class="pg">
+
+<section class="bloco"><div class="cab"><span class="rotulo n">01</span><h2>Obras</h2></div>
+<p class="por">Uma ficha por pista ou espaço. Comece pelas que mais orgulham a equipe e foram mais bem fotografadas. Quanto mais obras, melhor.</p>
+<div id="obras"></div><button class="mais" data-add="obra">+ Adicionar obra</button></section>
+
+<section class="bloco"><div class="cab"><span class="rotulo n">02</span><h2>Depoimentos</h2></div>
+<p class="por">Palavra de cliente pesa mais que a nossa. Pode ser mensagem de WhatsApp, e-mail ou fala gravada. Informe a autorização para uso público.</p>
+<div id="depoimentos"></div><button class="mais" data-add="depo">+ Adicionar depoimento</button></section>
+
+<section class="bloco"><div class="cab"><span class="rotulo n">03</span><h2>Material disponível</h2></div>
+<p class="por">Marque o que existe e diga onde está (pasta compartilhada, link ou quem guarda).</p>
+<div class="cartao">
+<label class="c"><span>O que existe</span><div class="opcoes" data-grupo="material">
+<label><input type="checkbox" value="Fotos em alta resolução das obras"><span>Fotos em alta das obras</span></label>
+<label><input type="checkbox" value="Imagens de drone"><span>Drone</span></label>
+<label><input type="checkbox" value="Vídeos da obra em andamento"><span>Vídeos da obra</span></label>
+<label><input type="checkbox" value="Vídeos das pistas em uso"><span>Pistas em uso</span></label>
+<label><input type="checkbox" value="Plantas e projetos"><span>Plantas e projetos</span></label>
+<label><input type="checkbox" value="Renders e modelos 3D"><span>Renders e 3D</span></label>
+<label><input type="checkbox" value="Bastidores da equipe"><span>Bastidores</span></label>
+<label><input type="checkbox" value="Eventos e campeonatos"><span>Eventos</span></label>
+<label><input type="checkbox" value="Antes e depois"><span>Antes e depois</span></label>
+</div></label>
+<label class="c"><span>Onde está esse material</span><textarea data-k="material_onde" placeholder="Link da pasta, nome de quem guarda, HD..."></textarea></label>
+<label class="c"><span>A equipe topa gravar rápido, no celular, durante as obras?</span><div class="opcoes" data-grupo="grava" data-unico="1"><label><input type="radio" name="grava" value="Sim"><span>Sim</span></label><label><input type="radio" name="grava" value="Às vezes"><span>Às vezes</span></label><label><input type="radio" name="grava" value="Não"><span>Não</span></label></div></label>
+</div></section>
+
+<section class="bloco"><div class="cab"><span class="rotulo n">04</span><h2>Impacto social</h2></div>
+<p class="por">A marca diz que as pistas mudam vidas. Para contar isso com respeito, precisamos de histórias e iniciativas reais, com autorização das pessoas.</p>
+<div class="cartao">
+<label class="c"><span>Existem histórias ou projetos sociais para contar?</span><textarea data-k="social_historias" placeholder="Ex.: projeto com escola, oficina, pessoa que mudou de rumo pelo skate..."></textarea></label>
+<div class="g2"><label class="c"><span>As pessoas aceitam aparecer?</span><select data-k="social_aparecer"><option value="">Escolher</option><option>Sim, já autorizaram</option><option>Precisa perguntar</option><option>Prefere não identificar</option><option>Não sei</option></select></label>
+<label class="c"><span>Quem pode conectar a gente com elas?</span><input type="text" data-k="social_contato" placeholder="Nome ou função"></label></div>
+</div></section>
+
+<section class="bloco"><div class="cab"><span class="rotulo n">05</span><h2>Quem queremos atrair</h2></div>
+<p class="por">O briefing cita construtoras de condomínios, o estado e organizações de skate. Aqui entram nomes e regiões.</p>
+<div class="cartao">
+<label class="c"><span>Tipos de cliente prioritários</span><div class="opcoes" data-grupo="clientes">
+<label><input type="checkbox" value="Construtoras e incorporadoras (condomínios)"><span>Construtoras e condomínios</span></label>
+<label><input type="checkbox" value="Prefeituras"><span>Prefeituras</span></label>
+<label><input type="checkbox" value="Governo do estado"><span>Estado</span></label>
+<label><input type="checkbox" value="Federações e organizações de skate"><span>Federações e organizações</span></label>
+<label><input type="checkbox" value="Clientes privados"><span>Privados</span></label>
+<label><input type="checkbox" value="Escolas e universidades"><span>Escolas e universidades</span></label>
+</div></label>
+<label class="c"><span>Empresas ou órgãos que gostariam de conquistar</span><textarea data-k="alvos" placeholder="Nomes, mesmo que ainda não tenham contato"></textarea></label>
+<label class="c"><span>Regiões</span><input type="text" data-k="regioes" placeholder="Ex.: Santa Catarina, Sul, todo o Brasil, exterior"></label>
+</div></section>
+
+<section class="bloco"><div class="cab"><span class="rotulo n">06</span><h2>Canais e ritmo</h2></div>
+<p class="por">Define por onde começamos e quanto dá para manter sem sobrecarregar a equipe.</p>
+<div class="cartao">
+<label class="c"><span>Canal para começar</span><div class="opcoes" data-grupo="canal" data-unico="1"><label><input type="radio" name="canal" value="Instagram"><span>Instagram</span></label><label><input type="radio" name="canal" value="YouTube"><span>YouTube</span></label><label><input type="radio" name="canal" value="Site"><span>Site</span></label><label><input type="radio" name="canal" value="Instagram e site juntos"><span>Instagram e site</span></label></div></label>
+<div class="g2"><label class="c"><span>Quantas peças por semana é realista?</span><select data-k="ritmo"><option value="">Escolher</option><option>1 a 2</option><option>3 a 4</option><option>5 ou mais</option></select></label>
+<label class="c"><span>Quem aprova o que vai ao ar?</span><input type="text" data-k="aprova" placeholder="Nome ou função"></label></div>
+<label class="c"><span>Perfis e canais existentes</span><input type="text" data-k="perfis" placeholder="Instagram, YouTube, LinkedIn, Linktree..."></label>
+<label class="c"><span>Algo que a marca NÃO quer mostrar ou dizer</span><textarea data-k="evitar" placeholder="Temas, clientes, imagens..."></textarea></label>
+</div></section>
+
+<section class="bloco"><div class="cab"><span class="rotulo n">07</span><h2>A empresa em números</h2></div>
+<p class="por">Números reais constroem autoridade. Aproximados servem, mas diga que são aproximados.</p>
+<div class="cartao"><div class="g3">
+<label class="c"><span>Ano de início</span><input type="text" data-k="n_ano" inputmode="numeric"></label>
+<label class="c"><span>Pistas e espaços entregues</span><input type="text" data-k="n_obras" inputmode="numeric"></label>
+<label class="c"><span>Área total (m²)</span><input type="text" data-k="n_area" inputmode="numeric"></label>
+<label class="c"><span>Cidades atendidas</span><input type="text" data-k="n_cidades" inputmode="numeric"></label>
+<label class="c"><span>Pessoas na equipe</span><input type="text" data-k="n_equipe" inputmode="numeric"></label>
+<label class="c"><span>Outro número de orgulho</span><input type="text" data-k="n_outro" placeholder="Ex.: 40 mil pessoas usam por mês"></label>
+</div></div></section>
+
+<section class="bloco"><div class="cab"><span class="rotulo n">08</span><h2>Mais alguma coisa?</h2></div>
+<div class="cartao"><label class="c"><span>Respondido por</span><input type="text" data-k="quem" placeholder="Nome e função"></label>
+<label class="c"><span>Observações, ideias, dúvidas</span><textarea data-k="obs" style="min-height:110px"></textarea></label></div></section>
+
+<section class="envio"><h2>Pronto?</h2>
+<p>Baixe o arquivo com as respostas e envie para quem pediu este levantamento. Ou copie o texto e cole na conversa.</p>
+<div class="botoes"><button class="btn cheio" id="b-baixar">Baixar respostas</button><button class="btn" id="b-copiar">Copiar texto</button><button class="btn" id="b-pdf">Imprimir ou salvar em PDF</button></div>
+<div class="aviso" id="aviso"></div></section>
+</main>
+<div class="rodape"><div class="pg">Ruaria Skateparks · levantamento para o plano de conteúdos. As respostas ficam só neste aparelho até você baixar ou copiar.</div></div>
+
+<template id="t-obra"><div class="cartao" data-tipo="obra"><div class="t"><span class="rotulo">Obra <b class="num"></b></span><button class="remover" type="button">Remover</button></div>
+<div class="g2"><label class="c"><span>Nome da obra</span><input type="text" data-f="nome" placeholder="Como o público conhece"></label>
+<label class="c"><span>Tipo</span><select data-f="tipo"><option value="">Escolher</option><option>Skatepark</option><option>Skate plaza</option><option>Bowl</option><option>Pump track</option><option>Espaço público com skate</option><option>Pista em condomínio</option><option>Outro</option></select></label></div>
+<div class="g3"><label class="c"><span>Cidade e UF</span><input type="text" data-f="cidade"></label><label class="c"><span>Ano</span><input type="text" data-f="ano" inputmode="numeric"></label><label class="c"><span>Área (m²)</span><input type="text" data-f="area" inputmode="numeric"></label></div>
+<div class="g2"><label class="c"><span>Quem contratou</span><input type="text" data-f="cliente" placeholder="Nome, ou só o tipo (prefeitura, condomínio...)"></label>
+<label class="c"><span>Podemos citar o nome do cliente?</span><select data-f="citar"><option value="">Escolher</option><option>Sim</option><option>Só o tipo de cliente</option><option>Perguntar antes</option></select></label></div>
+<label class="c"><span>O que essa obra tem de especial</span><textarea data-f="especial" placeholder="Desafio, solução de projeto, o flow, detalhe que a equipe tem orgulho..."></textarea></label>
+<label class="c"><span>Onde estão as fotos e vídeos</span><input type="text" data-f="midia" placeholder="Link ou quem guarda"></label></div></template>
+
+<template id="t-depo"><div class="cartao" data-tipo="depo"><div class="t"><span class="rotulo">Depoimento <b class="num"></b></span><button class="remover" type="button">Remover</button></div>
+<div class="g2"><label class="c"><span>Quem falou</span><input type="text" data-f="quem"></label><label class="c"><span>Cargo ou relação</span><input type="text" data-f="cargo" placeholder="Ex.: síndico, secretário, skatista"></label></div>
+<label class="c"><span>O que disse (palavras dela ou dele)</span><textarea data-f="texto"></textarea></label>
+<div class="g2"><label class="c"><span>Sobre qual obra</span><input type="text" data-f="obra"></label><label class="c"><span>Autorizou usar em público?</span><select data-f="aut"><option value="">Escolher</option><option>Sim, por escrito</option><option>Sim, de palavra</option><option>Precisa pedir</option></select></label></div></div></template>
+
+<script>
+const CH='ruaria-levantamento-v1';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function add(tipo,dados){const t=$(tipo==='obra'?'#t-obra':'#t-depo').content.cloneNode(true);const c=$(tipo==='obra'?'#obras':'#depoimentos');
+ const el=t.firstElementChild;c.appendChild(el);
+ if(dados)$$('[data-f]',el).forEach(i=>i.value=dados[i.dataset.f]||'');
+ $('.remover',el).onclick=()=>{el.remove();renum();salvar()};renum();return el}
+function renum(){['obras','depoimentos'].forEach(id=>$$('#'+id+' .cartao').forEach((c,i)=>$('.num',c).textContent=i+1))}
+function ler(){const d={campos:{},obras:[],depoimentos:[],grupos:{}};
+ $$('[data-k]').forEach(i=>d.campos[i.dataset.k]=i.value);
+ $$('.opcoes[data-grupo]').forEach(g=>d.grupos[g.dataset.grupo]=$$('input:checked',g).map(i=>i.value));
+ ['obra','depo'].forEach(t=>$$(`[data-tipo=${t}]`).forEach(c=>{const o={};$$('[data-f]',c).forEach(i=>o[i.dataset.f]=i.value);d[t==='obra'?'obras':'depoimentos'].push(o)}));return d}
+function salvar(){localStorage.setItem(CH,JSON.stringify(ler()));progresso()}
+function restaurar(){let d;try{d=JSON.parse(localStorage.getItem(CH)||'null')}catch(e){}
+ if(!d){add('obra');return}
+ $$('[data-k]').forEach(i=>i.value=d.campos[i.dataset.k]||'');
+ $$('.opcoes[data-grupo]').forEach(g=>$$('input',g).forEach(i=>i.checked=(d.grupos[g.dataset.grupo]||[]).includes(i.value)));
+ (d.obras.length?d.obras:[{}]).forEach(o=>add('obra',o));d.depoimentos.forEach(o=>add('depo',o))}
+function progresso(){const v=$$('input[type=text],textarea,select').filter(i=>!i.closest('template')),p=v.filter(i=>i.value.trim()).length/v.length;$('#barra').style.width=Math.min(100,p*160)+'%'}
+function texto(){const d=ler(),L=[];const k=d.campos;const lin=(r,v)=>{if(v&&String(v).trim())L.push(r+': '+v)};
+ L.push('LEVANTAMENTO RUARIA SKATEPARKS · PLANO DE CONTEÚDOS','');
+ lin('Respondido por',k.quem);L.push('');
+ d.obras.forEach((o,i)=>{if(!Object.values(o).some(v=>v))return;L.push('OBRA '+(i+1)+(o.nome?' · '+o.nome:''));lin('Tipo',o.tipo);lin('Cidade e UF',o.cidade);lin('Ano',o.ano);lin('Área (m²)',o.area);lin('Cliente',o.cliente);lin('Pode citar o cliente',o.citar);lin('O que tem de especial',o.especial);lin('Fotos e vídeos',o.midia);L.push('')});
+ d.depoimentos.forEach((o,i)=>{if(!Object.values(o).some(v=>v))return;L.push('DEPOIMENTO '+(i+1));lin('Quem',o.quem);lin('Cargo ou relação',o.cargo);lin('Texto',o.texto);lin('Obra',o.obra);lin('Autorização',o.aut);L.push('')});
+ L.push('MATERIAL DISPONÍVEL');lin('Existe',d.grupos.material.join('; '));lin('Onde está',k.material_onde);lin('Equipe grava no celular',(d.grupos.grava||[])[0]);L.push('');
+ L.push('IMPACTO SOCIAL');lin('Histórias e projetos',k.social_historias);lin('As pessoas aceitam aparecer',k.social_aparecer);lin('Contato',k.social_contato);L.push('');
+ L.push('QUEM QUEREMOS ATRAIR');lin('Tipos de cliente',d.grupos.clientes.join('; '));lin('Alvos',k.alvos);lin('Regiões',k.regioes);L.push('');
+ L.push('CANAIS E RITMO');lin('Canal para começar',(d.grupos.canal||[])[0]);lin('Peças por semana',k.ritmo);lin('Quem aprova',k.aprova);lin('Perfis existentes',k.perfis);lin('Não mostrar ou dizer',k.evitar);L.push('');
+ L.push('NÚMEROS');lin('Ano de início',k.n_ano);lin('Pistas entregues',k.n_obras);lin('Área total (m²)',k.n_area);lin('Cidades atendidas',k.n_cidades);lin('Equipe',k.n_equipe);lin('Outro número',k.n_outro);L.push('');
+ lin('OBSERVAÇÕES',k.obs);return L.join('\n').trim()+'\n'}
+function aviso(m){$('#aviso').textContent=m;setTimeout(()=>$('#aviso').textContent='',5000)}
+function baixar(nome,conteudo,tipo){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([conteudo],{type:tipo}));a.download=nome;a.click()}
+$$('[data-add]').forEach(b=>b.onclick=()=>{const e=add(b.dataset.add);e.scrollIntoView({behavior:'smooth',block:'center'});$('input',e).focus()});
+document.addEventListener('input',salvar);document.addEventListener('change',salvar);
+$$('.opcoes[data-unico] input').forEach(i=>i.addEventListener('click',()=>{}));
+$('#b-baixar').onclick=()=>{baixar('levantamento-ruaria.txt',texto(),'text/plain;charset=utf-8');baixar('levantamento-ruaria.json',JSON.stringify(ler(),null,1),'application/json');aviso('Baixados dois arquivos (texto e dados). Envie os dois.')};
+$('#b-copiar').onclick=async()=>{try{await navigator.clipboard.writeText(texto());aviso('Texto copiado. É só colar na conversa.')}catch(e){const t=document.createElement('textarea');t.value=texto();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();aviso('Texto copiado.')}};
+$('#b-pdf').onclick=()=>print();
+restaurar();progresso();
+</script></body></html>
