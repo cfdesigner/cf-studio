@@ -61,3 +61,61 @@ window.PORTFOLIO = {
     ],
   },
 };
+
+/* ============================================================
+   PORTUGUESE (PT-BR) — shown when the visitor clicks "PT".
+   English (above and in index.html) is the default language.
+   ============================================================ */
+window.PORTFOLIO_PT = {
+  ui: {
+    skip: "Pular para os trabalhos",
+    nav_works: "Trabalhos", nav_exp: "Expertise", nav_about: "Sobre", nav_contact: "Contato",
+    hero_kicker: "Carlos Felipe Moura · Brasil",
+    h1: "Histórias visuais.", h2: "Movimento.", h3: "Impacto.",
+    lead: "Sou Carlos Felipe Moura — Editor de Vídeo e Motion Designer, criando experiências visuais cinematográficas por meio de edição, animação e storytelling visual.",
+    cta_works: "Ver trabalhos selecionados", cta_project: "Iniciar um projeto",
+    reel_tag: "Marcador · Vídeo do showreel", reel_cap: "Showreel", reel_hint: "Adicione seu reel em <code>js/data.js</code>",
+    works_kicker: "01 — Trabalhos selecionados", works_title: "Trabalhos Selecionados",
+    exp_kicker: "02 — Expertise", exp_title: "O que eu faço",
+    about_kicker: "03 — Sobre", about_title: "Criativo do Brasil",
+    portrait_tag: "Marcador · trocar pelo retrato final",
+    contact_kicker: "04 — Contato", c1: "Vamos criar", c2: "algo incrível.",
+    avail: "Disponível para projetos freelance e colaborações remotas",
+    mail_cta: "Iniciar uma conversa", top: "Voltar ao topo ↑",
+    ph: "Marcador", ph_small: "marcador",
+    ext: "Assistir em página externa ↗", play: "Reproduzir", svc: "Serviços prestados",
+    soon: "Vídeo em breve",
+    soon_txt: "Marcador — adicione um arquivo <code>video</code>, uma URL <code>embed</code> ou um <code>link</code> em <code>js/data.js</code>.",
+    close: "Fechar vídeo", reel_play: "Reproduzir showreel",
+  },
+  works: [
+    { title: "Título do Projeto 01", description: "Resumo em uma linha: o que foi o filme e o que ele precisava cumprir.", services: ["Edição", "Cor"] },
+    { title: "Título do Projeto 02", description: "Resumo em uma linha: o que foi o filme e o que ele precisava cumprir.", services: ["Motion Graphics"] },
+    { title: "Título do Projeto 03", description: "Resumo em uma linha: o que foi o filme e o que ele precisava cumprir.", services: ["Animação 2D"] },
+    { title: "Título do Projeto 04", description: "Resumo em uma linha: o que foi o filme e o que ele precisava cumprir.", services: ["Animação 3D", "VFX"] },
+    { title: "Título do Projeto 05", description: "Resumo em uma linha: o que foi o filme e o que ele precisava cumprir.", services: ["Edição", "Som"] },
+    { title: "Título do Projeto 06", description: "Resumo em uma linha: o que foi o filme e o que ele precisava cumprir.", services: ["Conteúdo para Redes"] },
+  ],
+  expertise: [
+    { title: "Edição Cinematográfica", text: "Ritmo, cadência e estrutura que mantêm a história em movimento do primeiro ao último corte." },
+    { title: "Motion Graphics", text: "Títulos, dados e sistemas gráficos que animam com intenção e assentam limpos sobre a imagem." },
+    { title: "Animação 2D e 3D", text: "Animação de personagens, objetos e ambientes, do storyboard e style frames ao render final." },
+    { title: "Efeitos Visuais", text: "Composição, limpeza e correções invisíveis que servem ao plano, sem chamar atenção para si." },
+    { title: "Storytelling Visual", text: "Conceito, pensamento do roteiro à tela e linguagem visual moldada em torno da mensagem." },
+    { title: "Conteúdo para Redes Sociais", text: "Cortes verticais e curtos pensados para retenção, com ganchos e legendas que funcionam." },
+  ],
+  about: {
+    paragraphs: [
+      "Sou Carlos Felipe Moura, profissional criativo do Brasil, atuando em produção audiovisual, edição cinematográfica, animação e comunicação visual.",
+      "Meu trabalho fica onde história e ofício se encontram: transformar material bruto em uma narrativa clara e emocional, e depois dar a ele movimento, textura e uma voz visual própria.",
+      "Colaboro remotamente com marcas, agências e criadores, e gosto de projetos em que a ideia é forte e os detalhes são levados a sério.",
+    ],
+    facts: [
+      ["Base", "Brasil"],
+      ["Trabalho", "Remoto, para o mundo todo"],
+      ["Disciplinas", "Edição · Motion · Animação"],
+      ["Ferramentas", "[Marcador — adicionar softwares]"],
+      ["Idiomas", "[Marcador — adicionar idiomas]"],
+    ],
+  },
+};

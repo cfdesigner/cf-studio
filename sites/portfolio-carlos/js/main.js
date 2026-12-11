@@ -1,30 +1,40 @@
 (() => {
-  const D = window.PORTFOLIO, $ = (s, r = document) => r.querySelector(s);
+  const D = window.PORTFOLIO, T = window.PORTFOLIO_PT, $ = (s, r = document) => r.querySelector(s);
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
 
+  /* ---- language (EN default, PT on click) ---- */
+  let lang = "en";
+  try { if (localStorage.getItem("lang") === "pt") lang = "pt"; } catch (e) {}
+  const EN_UI = {}; // captured from the HTML so English stays the single source
+  document.querySelectorAll("[data-i18n]").forEach(n => (EN_UI[n.dataset.i18n] = n.innerHTML));
+  document.querySelectorAll("[data-i18n-aria]").forEach(n => (EN_UI[n.dataset.i18nAria] = n.getAttribute("aria-label")));
+  Object.assign(EN_UI, { ph: "Placeholder", ph_small: "placeholder", ext: "Watch on external page ↗", play: "Play", svc: "Services provided", soon: "Video coming soon", soon_txt: "Placeholder — add a <code>video</code> file, an <code>embed</code> URL or a <code>link</code> in <code>js/data.js</code>." });
+  const ui = k => (lang === "pt" ? T.ui[k] : EN_UI[k]) ?? EN_UI[k];
+  const pick = (kind, i, field) => (lang === "pt" && T[kind][i] && T[kind][i][field]) || D[kind][i][field];
+
   /* ---- reusable components ---- */
   const Card = (w, i) => {
+    const title = pick("works", i, "title"), desc = pick("works", i, "description"), svcs = pick("works", i, "services");
     const n = String(i + 1).padStart(2, "0");
-    const playable = w.video || w.embed || w.link || true; // always opens the player (placeholder state included)
     const li = el("li", "card reveal");
-    li.dataset.fx = "blur"; li.style.transitionDelay = (i % 3) * 0.1 + "s";
+    li.dataset.fx = "blur"; li.classList.add("in"); li.style.transitionDelay = (i % 3) * 0.1 + "s";
     li.innerHTML = `
-      <button class="thumb" type="button" aria-label="Play ${esc(w.title)}">
-        ${w.thumb ? `<img src="${esc(w.thumb)}" alt="${esc(w.title)} thumbnail" width="1280" height="720" loading="lazy" decoding="async">`
+      <button class="thumb" type="button" aria-label="${esc(ui("play"))} ${esc(title)}">
+        ${w.thumb ? `<img src="${esc(w.thumb)}" alt="${esc(title)}" width="1280" height="720" loading="lazy" decoding="async">`
                   : `<div class="ph" aria-hidden="true"><b>${n}</b></div>`}
-        ${w.placeholder ? '<span class="tag">Placeholder</span>' : ""}
+        ${w.placeholder ? `<span class="tag">${esc(ui("ph"))}</span>` : ""}
         <span class="mini-play">${PLAY}</span>
       </button>
       <div class="card-body">
-        <h3>${esc(w.title)}</h3>
-        <p>${esc(w.description)}</p>
-        <ul class="svc" aria-label="Services provided">${w.services.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
-        ${w.link ? `<a class="ext" href="${esc(w.link)}" target="_blank" rel="noopener">Watch on external page ↗</a>` : ""}
+        <h3>${esc(title)}</h3>
+        <p>${esc(desc)}</p>
+        <ul class="svc" aria-label="${esc(ui("svc"))}">${svcs.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+        ${w.link ? `<a class="ext" href="${esc(w.link)}" target="_blank" rel="noopener">${esc(ui("ext"))}</a>` : ""}
       </div>`;
-    $(".thumb", li).addEventListener("click", () => openPlayer(w));
+    $(".thumb", li).addEventListener("click", () => openPlayer({ ...w, title }));
     li.addEventListener("pointermove", e => { const r = li.getBoundingClientRect(); li.style.setProperty("--mx", e.clientX - r.left + "px"); li.style.setProperty("--my", e.clientY - r.top + "px"); });
     return li;
   };
@@ -32,15 +42,29 @@
   /* ---- render content ---- */
   const P = D.person;
   $("#reel-poster").src = D.showreel.poster;
-  if (!D.showreel.placeholder) $("#reel-tag").remove();
-  D.works.forEach((w, i) => $("#works-grid").append(Card(w, i)));
-  D.expertise.forEach((x, i) => $("#exp-list").append(el("li", "reveal", `<span class="n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>`)));
-  $("#about-text").innerHTML = D.about.paragraphs.map(p => `<p>${esc(p)}</p>`).join("");
-  $("#about-facts").innerHTML = D.about.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
   const mail = `mailto:${P.email}?subject=${encodeURIComponent("Project inquiry")}`;
   $("#mail-cta").href = mail; $("#mail-text").href = mail; $("#mail-text").textContent = P.email;
-  P.socials.forEach(s => $("#socials").append(el("li", "", `<a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.label)}${s.placeholder ? " <small>placeholder</small>" : ""}</a>`)));
   $("#year").textContent = new Date().getFullYear();
+  if (!D.showreel.placeholder) $("#reel-tag").remove();
+
+  function render() {
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(n => { if (n.id === "reel-tag" && !n.isConnected) return; n.innerHTML = ui(n.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(n => n.setAttribute("aria-label", ui(n.dataset.i18nAria)));
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    $("#works-grid").replaceChildren(...D.works.map((w, i) => Card(w, i)));
+    $("#exp-list").replaceChildren(...D.expertise.map((x, i) => el("li", "reveal in", `<span class="n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(pick("expertise", i, "title"))}</h3><p>${esc(pick("expertise", i, "text"))}</p>`)));
+    const ab = lang === "pt" ? T.about : D.about;
+    $("#about-text").innerHTML = ab.paragraphs.map(p => `<p>${esc(p)}</p>`).join("");
+    $("#about-facts").innerHTML = ab.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+    $("#socials").replaceChildren(...P.socials.map(s => el("li", "", `<a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.label)}${s.placeholder ? ` <small>${esc(ui("ph_small"))}</small>` : ""}</a>`)));
+  }
+  render();
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.lang === lang) return;
+    lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch (e) {}
+    render();
+  }));
 
   /* ---- player: self-hosted video loads only on demand ---- */
   const dlg = $("#player"), body = $("#player-body");
@@ -50,7 +74,7 @@
     const src = w.video || w.src, emb = w.embed;
     if (src) { const v = el("video"); v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = "none"; body.append(v); }
     else if (emb) { const f = el("iframe"); f.src = emb; f.allow = "autoplay; fullscreen; picture-in-picture"; f.title = w.title; body.append(f); }
-    else body.innerHTML = `<div><strong>Video coming soon</strong><p>Placeholder — add a <code>video</code> file, an <code>embed</code> URL or a <code>link</code> in <code>js/data.js</code>.</p></div>`;
+    else body.innerHTML = `<div><strong>${ui("soon")}</strong><p>${ui("soon_txt")}</p></div>`;
     fx("flash"); dlg.showModal();
   }
   const closePlayer = () => { dlg.close(); body.innerHTML = ""; };
