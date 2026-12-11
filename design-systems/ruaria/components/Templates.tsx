@@ -1,0 +1,105 @@
+import React from "react";
+import { AbsoluteFill, Img } from "remotion";
+import { Papel } from "../efeitos/Papel";
+import { colors, typography } from "../tokens";
+import logo from "../assets/logo-vermelho-branco.svg";
+import hero from "../assets/hero.jpg";
+import heroRecorte from "../assets/hero-recorte.png";
+import noturna from "../assets/portfolio/skatepark-photo-04.jpg";
+import arvore from "../assets/portfolio/skatepark-photo-02.jpg";
+import pistaRampa from "../assets/portfolio/skatepark-photo-03.jpg";
+import solda from "../assets/portfolio/trinda-frame-02.jpg";
+import obra from "../assets/portfolio/trinda-frame-01.jpg";
+import grafite from "../assets/portfolio/trinda-frame-03.jpg";
+import renderOrla from "../assets/portfolio/waterfront-render-02.jpg";
+import "../fonts";
+
+export const TEMPLATE_W = 1080;
+export const TEMPLATE_H = 1350;
+
+const rotulo = (extra?: React.CSSProperties): React.CSSProperties => ({ fontFamily: typography.rotulo, fontSize: 20, letterSpacing: 5, fontWeight: 500, textTransform: "uppercase", ...extra });
+const bw: React.CSSProperties = { filter: "grayscale(1) contrast(1.25) brightness(0.92)" };
+
+/** T1 · Premium escuro (referência de site do dono): grafite fosco, foto grande com fade, rótulos finos, cartões e botão vermelho. */
+export const TemplatePremium: React.FC = () => (
+  <AbsoluteFill style={{ background: `radial-gradient(120% 80% at 50% 0%, #23262C 0%, ${colors.preto} 70%)`, color: colors.branco }}>
+    <div style={{ position: "absolute", left: 64, right: 64, top: 56, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <Img src={logo} style={{ height: 54 }} />
+      <div style={rotulo({ color: colors.concreto, fontSize: 17 })}>Projetos · 2026</div>
+    </div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 150, height: 560 }}>
+      <Img src={noturna} style={{ width: "100%", height: "100%", objectFit: "cover", ...bw, filter: "grayscale(0.85) contrast(1.15) brightness(0.8)" }} />
+      <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, ${colors.preto}99 0%, transparent 25%, transparent 55%, ${colors.preto} 100%)` }} />
+    </div>
+    <div style={{ position: "absolute", left: 64, right: 64, top: 585 }}>
+      <div style={rotulo({ color: colors.vermelho, marginBottom: 18 })}>Skatepark · Espaço público</div>
+      <div style={{ fontFamily: typography.titulo, fontSize: 150, lineHeight: 0.96, textTransform: "uppercase" }}>Do desenho<br />à pista</div>
+      <div style={{ width: 70, height: 5, background: colors.vermelho, margin: "26px 0 20px" }} />
+      <div style={{ fontFamily: typography.texto, fontSize: 28, lineHeight: 1.3, color: colors.concreto, maxWidth: 640 }}>Projeto, modelagem 3D e obra para espaços em que as pessoas querem ficar</div>
+    </div>
+    <div style={{ position: "absolute", left: 64, right: 64, bottom: 64, display: "flex", gap: 22 }}>
+      {[{ f: renderOrla, t: "Estudo" }, { f: obra, t: "Obra" }, { f: arvore, t: "Em uso" }].map((c) => (
+        <div key={c.t} style={{ flex: 1, background: colors.grafite, border: "1px solid #2B2E34", borderRadius: 4, overflow: "hidden" }}>
+          <Img src={c.f} style={{ width: "100%", height: 150, objectFit: "cover", ...bw, filter: "grayscale(1) brightness(0.85)" }} />
+          <div style={rotulo({ fontSize: 15, padding: "14px 18px", color: colors.branco })}>{c.t}</div>
+        </div>
+      ))}
+      <div style={{ background: colors.vermelho, width: 150, display: "flex", alignItems: "center", justifyContent: "center", ...rotulo({ fontSize: 16, color: colors.branco, textAlign: "center", lineHeight: 1.4 }) }}>Fale com<br />a Ruaria ↗</div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** T2 · Palavra vertical gigante (referência Istambul): palavra na lateral com foto dentro, pessoa por cima, papel de concreto. */
+export const TemplateVertical: React.FC = () => (
+  <AbsoluteFill>
+    <Papel />
+    <svg width="100%" height="100%" viewBox="0 0 1080 1350" style={{ position: "absolute", inset: 0 }}>
+      <defs>
+        <mask id="mv"><text transform="translate(800 1270) rotate(-90)" fontFamily={typography.titulo} fontSize={760} fill="white" letterSpacing={4}>RUA</text></mask>
+      </defs>
+      <g mask="url(#mv)"><image href={hero} x={-953} y={200} width={1760} height={1173} preserveAspectRatio="none" style={{ filter: "grayscale(1) contrast(1.3) brightness(0.78)" }} /></g>
+      <image href={heroRecorte} x={-953} y={200} width={1760} height={1173} preserveAspectRatio="none" style={{ filter: "grayscale(1) contrast(1.3) brightness(0.9)" }} />
+    </svg>
+    <div style={{ position: "absolute", right: 64, top: 64, background: colors.preto, padding: "18px 24px" }}><Img src={logo} style={{ height: 56 }} /></div>
+    <div style={{ position: "absolute", left: 64, bottom: 64, ...rotulo({ color: colors.vermelhoObra, fontSize: 19 }) }}>01 · Rua em movimento</div>
+    <div style={{ position: "absolute", right: 64, bottom: 64, textAlign: "right", fontFamily: typography.texto, fontSize: 30, lineHeight: 1.25, color: colors.tinta, width: 360, fontWeight: 500 }}>Um lugar<br />para ficar</div>
+  </AbsoluteFill>
+);
+
+/** T3 · Faixas diagonais (referência RECONNECT): duas faixas pretas cruzando a foto, texto fino ao longo delas. */
+export const TemplateFaixas: React.FC = () => (
+  <AbsoluteFill style={{ background: colors.branco }}>
+    <Papel />
+    <div style={{ position: "absolute", left: 120, right: 120, top: 180, bottom: 180, overflow: "hidden", background: colors.preto }}>
+      <Img src={solda} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "35% 50%", ...bw, filter: "grayscale(1) contrast(1.3) brightness(0.85)" }} />
+      <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, ${colors.preto}CC, transparent 40%, transparent 60%, ${colors.preto}CC)` }} />
+    </div>
+    {[{ top: 260, rot: -20, txt: "RUARIA SKATEPARKS · DO CONCEITO À OBRA", cor: colors.preto }, { top: 1175, rot: -20, txt: "PISTAS PÚBLICAS E PRIVADAS · MODELAGEM 3D E BIM", cor: colors.vermelho }].map((b) => (
+      <div key={b.top} style={{ position: "absolute", left: -200, width: 1480, top: b.top, height: 78, background: b.cor, transform: `rotate(${b.rot}deg)`, display: "flex", alignItems: "center", justifyContent: "center", ...rotulo({ color: colors.branco, fontSize: 24, letterSpacing: 8 }) }}>{b.txt}</div>
+    ))}
+    <div style={{ position: "absolute", left: 0, right: 0, top: 560, textAlign: "center", fontFamily: typography.titulo, fontSize: 190, lineHeight: 0.9, textTransform: "uppercase", color: colors.branco, mixBlendMode: "normal" }}>Obra<br />em movimento</div>
+    <div style={{ position: "absolute", left: "50%", top: 52, transform: "translateX(-50%)", background: colors.preto, padding: "12px 20px" }}><Img src={logo} style={{ height: 48 }} /></div>
+  </AbsoluteFill>
+);
+
+/** T4 · Colagem P&B com bloco vermelho (referência de colagem urbana): painéis, fios finos e um bloco de cor. */
+export const TemplateColagem: React.FC = () => {
+  const p = (f: string, s: React.CSSProperties, pos = "center") => <Img src={f} style={{ position: "absolute", objectFit: "cover", objectPosition: pos, ...bw, ...s }} />;
+  return (
+    <AbsoluteFill style={{ background: colors.branco }}>
+      <Papel />
+      {p(obra, { left: 64, top: 64, width: 520, height: 400 })}
+      {p(pistaRampa, { left: 600, top: 140, width: 416, height: 520 }, "50% 60%")}
+      {p(noturna, { left: 64, top: 480, width: 390, height: 300 })}
+      {p(grafite, { left: 470, top: 676, width: 546, height: 308 })}
+      <div style={{ position: "absolute", left: 64, top: 796, width: 390, height: 188, background: colors.vermelho, ...rotulo({ color: colors.branco, fontSize: 15, padding: 22, display: "flex", alignItems: "flex-end" }) }}>Ruaria Skateparks</div>
+      <div style={{ position: "absolute", left: 64, top: 1000, right: 64, height: 2, background: colors.tinta }} />
+      <div style={{ position: "absolute", left: 540, top: 40, width: 2, height: 960, background: colors.tinta, opacity: 0.35 }} />
+      <div style={{ position: "absolute", left: 64, top: 1030 }}>
+        <div style={{ fontFamily: typography.titulo, fontSize: 172, lineHeight: 0.88, textTransform: "uppercase", color: colors.preto }}>Da obra à rua</div>
+        <div style={{ ...rotulo({ color: colors.vermelhoObra, fontSize: 19 }), marginTop: 18 }}>Skate · Arquitetura · Cidade</div>
+      </div>
+      <div style={{ position: "absolute", right: 64, bottom: 64 }}><div style={{ background: colors.preto, padding: "14px 20px" }}><Img src={logo} style={{ height: 44 }} /></div></div>
+    </AbsoluteFill>
+  );
+};

@@ -18,6 +18,9 @@ Título: **Anton** (aprovado pelo dono em 11/12/2026). Texto: Outfit. Rótulos: 
 ## Movimento e capa (etapa 2, teste em aprovação)
 Referência do dono (11/12/2026): título gigante com a foto dentro das letras e a pessoa por cima, papel cinza de concreto com grão, pincelada vermelha. Movimento seco e rápido (`movimento.ts`): letras abrem da esquerda para a direita em ~14 quadros, pincelada em 12, varredura vermelha rugosa entre cenas. Componentes: `TituloFoto`, `Papel`, `Pincelada`, `Varredura`. Teste: `Ruaria-Etapa2-Teste` (9 s, 9:16). Recorte da pessoa por `rembg` (`hero-recorte.png`).
 
+## Templates de imagem 4:5 (etapa 2b, em aprovação)
+O dono pediu começar por **templates** (não vídeo). Referências dele (11/12/2026): título gigante com pessoa por cima, palavra vertical, faixas diagonais, colagem P&B e, **como padrão premium, um layout de site escuro** (grafite fosco, foto grande com fade, rótulos finos, cartões, botão de cor). Templates: `Ruaria-T1-Premium` (escuro, premium), `T2-Vertical`, `T3-Faixas`, `T4-Colagem` (1080×1350, `components/Templates.tsx`). Final em PNG `--scale=2.5`.
+
 ## Etapas seguintes (pendentes)
 Legendas (4 opções), números, terceiro (só se pedir), fecho final, site.
 
