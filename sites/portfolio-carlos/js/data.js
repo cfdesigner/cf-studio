@@ -40,6 +40,9 @@ window.PORTFOLIO = {
     { title: "Project Title 06", description: "One-line brief: what the film was and what it needed to do.", services: ["Social Content"], thumb: "", video: "", embed: "", link: "", placeholder: true },
   ],
 
+  // Band under the showreel (same idea as the Ruaria "faixa"): short facts, nothing invented.
+  strip: ["Video Editing", "Motion Graphics", "2D & 3D Animation", "Visual Effects", "Visual Storytelling", "Social Media Content", "Based in Brazil", "Open to remote work"],
+
   expertise: [
     { title: "Cinematic Video Editing", text: "Rhythm, pacing and structure that keep a story moving from the first frame to the last cut." },
     { title: "Motion Graphics", text: "Titles, data and graphic systems that animate with intent and sit cleanly on the picture." },
@@ -100,6 +103,7 @@ window.PORTFOLIO_PT = {
     { title: "Título do Projeto 05", description: "Resumo em uma linha: o que foi o filme e o que ele precisava cumprir.", services: ["Edição", "Som"] },
     { title: "Título do Projeto 06", description: "Resumo em uma linha: o que foi o filme e o que ele precisava cumprir.", services: ["Conteúdo para Redes"] },
   ],
+  strip: ["Edição de Vídeo", "Motion Graphics", "Animação 2D e 3D", "Efeitos Visuais", "Storytelling Visual", "Conteúdo para Redes", "Do Brasil", "Aberto a trabalho remoto"],
   expertise: [
     { title: "Edição Cinematográfica", text: "Ritmo, cadência e estrutura que mantêm a história em movimento do primeiro ao último corte." },
     { title: "Motion Graphics", text: "Títulos, dados e sistemas gráficos que animam com intenção e assentam limpos sobre a imagem." },

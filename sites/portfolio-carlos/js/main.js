@@ -56,6 +56,8 @@
     document.querySelectorAll("[data-i18n]").forEach(n => { if (n.id === "reel-tag" && !n.isConnected) return; n.innerHTML = ui(n.dataset.i18n); });
     document.querySelectorAll("[data-i18n-aria]").forEach(n => n.setAttribute("aria-label", ui(n.dataset.i18nAria)));
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    const items = lang === "pt" ? T.strip : D.strip, once = items.map(t => `<span>${esc(t)}</span>`).join("");
+    $("#strip-track").innerHTML = once + once + once + once; // 4 copies; the loop moves by exactly one half
     $("#works-grid").replaceChildren(...D.works.map((w, i) => Card(w, i)));
     $("#exp-list").replaceChildren(...D.expertise.map((x, i) => el("li", "reveal in", `<span class="n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(pick("expertise", i, "title"))}</h3><p>${esc(pick("expertise", i, "text"))}</p>`)));
     const ab = lang === "pt" ? T.about : D.about;

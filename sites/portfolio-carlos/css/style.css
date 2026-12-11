@@ -72,7 +72,7 @@ code{font:500 12px var(--f-mono);color:var(--accent-text)}
 /* hero is short; the showreel straddles its bottom edge: ~35% inside, the rest hangs over the next section */
 :root{--reel-w:min(760px,100vw - var(--gut)*2);--reel-drop:calc(var(--reel-w) / 2.39 * .66 + 34px)}
 .hero{padding:clamp(84px,8vw,100px) 0 0;position:relative;z-index:2;margin-bottom:calc(var(--reel-drop) * -1)}
-.hero + .section{padding-top:calc(clamp(64px,9vw,120px) + var(--reel-drop))}
+.hero + .section{padding-top:calc(var(--reel-drop) + 28px)}
 .hero-bg{position:absolute;inset:0 0 var(--reel-drop) 0;z-index:0;overflow:hidden;background:var(--void)}
 .hero-bg img,.hero-bg video{position:absolute;top:56px;right:0;left:auto;width:68%;height:calc(100% - 56px);object-fit:cover;object-position:60% 0%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%);filter:brightness(.62) contrast(1.12) saturate(.9)}
 .hero-bg img{animation:none}
@@ -222,3 +222,10 @@ figcaption{display:flex;justify-content:space-between;gap:var(--s4);margin-top:v
 .section>.wrap{position:relative;z-index:1}
 .hero-bg>.fundo{inset:0}
 .hero-bg>.fundo~img,.hero-bg>.fundo~video{z-index:1}
+
+/* band under the showreel */
+.strip{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:15px 0;margin-bottom:clamp(56px,7vw,96px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.strip-track{display:inline-flex;animation:strip 50s linear infinite;will-change:transform}
+.strip span{display:inline-flex;align-items:center;font:500 12px/1 var(--f-mono);letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.strip span::after{content:"";width:6px;height:6px;margin:0 28px;background:var(--accent);transform:rotate(45deg);opacity:.8}
+@keyframes strip{to{transform:translateX(-50%)}}
