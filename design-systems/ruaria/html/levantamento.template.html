@@ -10,6 +10,8 @@ body{background:var(--noite);color:var(--branco);font-family:'Outfit',sans-serif
 .rotulo{font-family:'Lexend',sans-serif;font-weight:500;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
 header.topo{padding:34px 0 0}header.topo img{height:44px}
 .capa{padding:90px 0 70px;border-bottom:1px solid var(--linha)}
+.sombra .l{display:block;position:relative;text-shadow:0 -12px 16px rgba(4,8,18,.72),0 -4px 5px rgba(4,8,18,.55),0 -1px 1px rgba(4,8,18,.4)}
+.sombra{line-height:.88}.capa h1.sombra{line-height:.97}
 .capa h1{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(54px,11vw,104px);line-height:.92;text-transform:uppercase;margin:18px 0 28px}
 .capa p{color:var(--apoio);font-weight:300;font-size:20px;max-width:560px}
 .dicas{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--gelo)}
@@ -57,7 +59,7 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--sinal)}
 <header class="topo"><div class="pg"><img src="{{LOGO}}" alt="Ruaria skateparks"></div></header>
 <div class="capa"><div class="pg">
 <div class="rotulo" style="color:var(--gelo)">Levantamento · plano de conteúdos</div>
-<h1>Mostrar o que<br>a Ruaria já fez</h1>
+<h1 class="sombra"><span class="l">Mostrar o que</span><span class="l">a Ruaria já fez</span></h1>
 <p>Com estas informações montamos o plano de conteúdos da marca: o que publicar, em que ordem e com que provas. Leva uns 20 minutos.</p>
 <div class="dicas"><div><b>Tudo é opcional</b><span>O que não souber ou não tiver, deixe em branco.</span></div><div><b>Salva sozinho</b><span>Pode fechar e voltar depois: as respostas ficam neste aparelho.</span></div><div><b>Só dados reais</b><span>Nada será inventado. Onde faltar informação, a peça espera.</span></div></div>
 </div></div>
