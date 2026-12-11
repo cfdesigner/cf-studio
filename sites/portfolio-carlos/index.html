@@ -38,7 +38,7 @@
   <main id="top">
     <!-- 1 · HERO / COVER -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-bg" id="hero-bg" aria-hidden="true"><img id="hero-bg-img" alt="" width="1344" height="768" fetchpriority="high"></div>
+      <div class="hero-bg" id="hero-bg" aria-hidden="true"><canvas class="fundo" data-variante="visor" data-foco=".72,.5" data-intensidade="1"></canvas><img id="hero-bg-img" alt="" width="1344" height="768" fetchpriority="high"></div>
       <span class="tag tag-bg" id="hero-bg-tag" data-i18n="hero_bg_tag">Placeholder · hero background (slow-motion loop goes here)</span>
       <div class="wrap">
         <p class="kicker reveal" data-fx="blur" data-i18n="hero_kicker">Carlos Felipe Moura · Brazil</p>
@@ -80,6 +80,7 @@
 
     <!-- 3 · EXPERTISE -->
     <section class="section alt" id="expertise" aria-labelledby="exp-title">
+      <canvas class="fundo" data-variante="grade" data-foco=".5,.45" data-intensidade=".55" aria-hidden="true"></canvas>
       <div class="wrap">
         <header class="sec-head">
           <p class="kicker reveal" data-fx="blur" data-i18n="exp_kicker">02 — Expertise</p>
@@ -107,6 +108,7 @@
 
     <!-- 5 · CONTACT -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <canvas class="fundo" data-variante="losangos" data-foco=".78,.5" data-intensidade=".7" aria-hidden="true"></canvas>
       <div class="wrap">
         <p class="kicker reveal" data-fx="blur" data-i18n="contact_kicker">04 — Contact</p>
         <h2 id="contact-title" class="display-xl">
@@ -138,5 +140,6 @@
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/fundo.js"></script>
 </body>
 </html>
