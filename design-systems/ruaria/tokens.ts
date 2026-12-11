@@ -1,0 +1,28 @@
+// Ruaria Skateparks: tokens (ETAPA 1, em aprovação).
+// "medida" = lida do material da marca; "proposta" = sugerida por mim, aguardando o dono.
+
+export const colors = {
+  // vermelho: base da marca, decisão do dono em 11/12/2026
+  vermelho: "#F80808", // medida: avatar do Instagram (símbolo)
+  vermelhoSite: "#E82020", // medida: --brand-red do CSS do site (tom do site atual)
+  vermelhoObra: "#C4151C", // proposta: vermelho mais fundo para áreas grandes e texto sobre claro
+  // preto
+  preto: "#0B0B0C", // proposta: fundo do Instagram da marca é preto quase puro
+  grafite: "#1B1B1D", // proposta: cartões e camadas sobre o preto
+  tinta: "#292A2F", // medida: --ink do site
+  // branco e concreto
+  branco: "#F4F4F1", // medida: --paper do site (#f3f3f1)
+  concreto: "#B9B9B3", // proposta: cinza do concreto das obras, apoio e legenda secundária
+  linha: "#D9D9D6", // medida: --line do site
+  // o que sai de protagonista (apoio pontual no máximo)
+  amareloSite: "#E5E33E",
+  azulSite: "#0E659C",
+} as const;
+
+export const typography = {
+  titulo: '"Anton", sans-serif', // proposta (opção A); opção B: Archivo Black
+  texto: '"Outfit", sans-serif', // já usada pelo site
+  rotulo: '"Lexend", sans-serif',
+} as const;
+
+export const spacing = { margem: 72, entrelinhaTitulo: 0.88, entrelinhaTexto: 1.22 } as const;

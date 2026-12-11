@@ -8,6 +8,7 @@ Cada design system é **independente e completo**: tem o seu jeito de fazer core
 | `certi/`      | CERTI: institucional, claro e tecnológico (completo: etapas 1 a 4 aprovadas) | `certi/DESIGN-SYSTEM.md`      |
 | `tiago-lemos-01/` | Fala direta em tela dividida, escuro e dourado, legenda palavra por palavra, elementos animados e sons leves (skill `video-tiago-lemos`) | `tiago-lemos-01/DESIGN-SYSTEM.md` |
 | `arrasta-ilha/` | Arrasta Ilha (maracatu, Florianópolis): quente e coletivo, creme com cor-tema por peça, letra de recorte manual (etapas de imagem e vídeo prontas; evolui por demanda) | `arrasta-ilha/DESIGN-SYSTEM.md` |
+| `ruaria/` | Ruaria Skateparks (skateparks e espaços públicos): vermelho, preto e branco, obra real e título pesado (etapa 1 em aprovação) | `ruaria/DESIGN-SYSTEM.md` |
 
 ## O que cada pasta tem
 
