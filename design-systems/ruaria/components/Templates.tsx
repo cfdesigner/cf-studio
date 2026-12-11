@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img } from "remotion";
 import { Papel } from "../efeitos/Papel";
-import { colors, typography } from "../tokens";
+import { colors, sombraTitulo, typography } from "../tokens";
 import logo from "../assets/logos/logo-fundo-escuro.png";
 import hero from "../assets/hero.jpg";
 import heroRecorte from "../assets/hero-recorte.png";
@@ -33,7 +33,10 @@ export const TemplatePremium: React.FC = () => (
     </div>
     <div style={{ position: "absolute", left: 64, right: 64, top: 585 }}>
       <div style={rotulo({ color: colors.vermelho, marginBottom: 18 })}>Skatepark · Espaço público</div>
-      <div style={{ fontFamily: typography.titulo, fontSize: 150, lineHeight: 0.96, textTransform: "uppercase" }}>Do desenho<br />à pista</div>
+      <div style={{ fontFamily: typography.titulo, fontSize: 150, lineHeight: 0.92, textTransform: "uppercase" }}>
+        <div style={{ position: "relative" }}>Do desenho</div>
+        <div style={{ position: "relative", textShadow: sombraTitulo("11,11,12", 16) }}>à pista</div>
+      </div>
       <div style={{ width: 70, height: 5, background: colors.vermelho, margin: "26px 0 20px" }} />
       <div style={{ fontFamily: typography.texto, fontSize: 28, lineHeight: 1.3, color: colors.concreto, maxWidth: 640 }}>Projeto, modelagem 3D e obra para espaços em que as pessoas querem ficar</div>
     </div>
@@ -77,7 +80,10 @@ export const TemplateFaixas: React.FC = () => (
     {[{ top: 260, rot: -20, txt: "RUARIA SKATEPARKS · DO CONCEITO À OBRA", cor: colors.preto }, { top: 1175, rot: -20, txt: "PISTAS PÚBLICAS E PRIVADAS · MODELAGEM 3D E BIM", cor: colors.vermelho }].map((b) => (
       <div key={b.top} style={{ position: "absolute", left: -200, width: 1480, top: b.top, height: 78, background: b.cor, transform: `rotate(${b.rot}deg)`, display: "flex", alignItems: "center", justifyContent: "center", ...rotulo({ color: colors.branco, fontSize: 24, letterSpacing: 8 }) }}>{b.txt}</div>
     ))}
-    <div style={{ position: "absolute", left: 0, right: 0, top: 560, textAlign: "center", fontFamily: typography.titulo, fontSize: 190, lineHeight: 0.9, textTransform: "uppercase", color: colors.branco, mixBlendMode: "normal" }}>Obra<br />em movimento</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 560, textAlign: "center", fontFamily: typography.titulo, fontSize: 190, lineHeight: 0.9, textTransform: "uppercase", color: colors.branco, mixBlendMode: "normal" }}>
+      <div style={{ position: "relative" }}>Obra</div>
+      <div style={{ position: "relative", textShadow: sombraTitulo("4,8,18", 18) }}>em movimento</div>
+    </div>
     <div style={{ position: "absolute", left: "50%", top: 52, transform: "translateX(-50%)", background: colors.preto, padding: "12px 20px" }}><Img src={logo} style={{ height: 48 }} /></div>
   </AbsoluteFill>
 );
@@ -142,7 +148,7 @@ export const TemplatePremium2: React.FC = () => (
     <div style={{ position: "absolute", left: 72, right: 72, bottom: 76 }}>
       <div style={{ fontFamily: typography.titulo, fontSize: 124, lineHeight: 0.94, textTransform: "uppercase" }}>
           <div style={{ position: "relative" }}>Do desenho</div>
-          <div style={{ position: "relative", textShadow: "0 -14px 18px rgba(11,11,12,.75), 0 -4px 5px rgba(11,11,12,.55), 0 -1px 1px rgba(11,11,12,.4)" }}>à pista</div>
+          <div style={{ position: "relative", textShadow: sombraTitulo("11,11,12") }}>à pista</div>
         </div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: 34, borderTop: `1px solid #2B2E34`, paddingTop: 26 }}>
         <div style={{ fontFamily: typography.texto, fontWeight: 300, fontSize: 28, lineHeight: 1.3, color: colors.concreto, maxWidth: 560 }}>Projeto, modelagem 3D e obra para espaços em que as pessoas querem ficar</div>
@@ -167,7 +173,7 @@ export const TemplatePremium3: React.FC = () => (
     <div style={{ position: "absolute", left: 72, right: 72, bottom: 76 }}>
       <div style={{ fontFamily: typography.titulo, fontSize: 124, lineHeight: 0.94, textTransform: "uppercase" }}>
           <div style={{ position: "relative" }}>Do desenho</div>
-          <div style={{ position: "relative", textShadow: "0 -14px 18px rgba(7,15,31,.75), 0 -4px 5px rgba(7,15,31,.55), 0 -1px 1px rgba(7,15,31,.4)" }}>à pista</div>
+          <div style={{ position: "relative", textShadow: sombraTitulo("7,15,31") }}>à pista</div>
         </div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: 34, borderTop: `1px solid ${colors.azulGelo}55`, paddingTop: 26 }}>
         <div style={{ fontFamily: typography.texto, fontWeight: 300, fontSize: 28, lineHeight: 1.3, color: "#AEB6C4", maxWidth: 560 }}>Estética, estrutura e utilidade em cada pista</div>

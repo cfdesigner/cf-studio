@@ -11,6 +11,9 @@
 - O site atual está genérico e o Instagram sem identidade: o design system serve aos dois.
 - Regras gerais do `CLAUDE.md` valem (entrelinha curta, legenda sem ponto final, limpo e premium).
 
+## Título em planos (sombra), regra do dono em 11/12/2026
+Títulos de Anton com mais de uma linha usam **sombra entre as linhas**: cada linha fica num plano mais perto de quem vê, e a de baixo projeta sombra para cima, sobre a base das letras da linha de cima. Entrelinha ~0,88 a 0,94. Em HTML: `class="sombra"` no título e `<span class="l">` por linha (regra em `ruaria.css`). Em Remotion: `textShadow: sombraTitulo(cor, profundidade)` de `tokens.ts` em cada linha a partir da segunda, com `position: "relative"`. Linha única não leva sombra.
+
 ## Cores e tipografia (etapa 1, a aprovar)
 Ver `tokens.ts`. Vermelho `#FF1A1A` (oficial, medido no arquivo de logo; o @ do Instagram usa `#E4231F` e o CSS do site `#E82020`: usar sempre `#FF1A1A`), preto `#0B0B0C`, branco `#F4F4F1`; apoio: vermelho obra `#C4151C`, grafite `#1B1B1D`, concreto `#B9B9B3`.
 **Azuis do briefing (11/12/2026, pedido do dono: mais cores na tabela, azul como quebra):** medidos no PDF `clientes/ruaria-skate-parks/BRIEFING.md`: noite `#070F1F`, marinho `#0D1A33`, ardósia `#3A4353`, pedra `#D0CBC9` / `#DFDBD7`. Propostas: azul sinal `#2E7BD6` (cadarço da capa) e azul gelo `#A9C4E8`. Regras: vermelho segue a assinatura (um ponto por peça); noite e marinho podem trocar o preto em peças técnicas e institucionais; azul sinal só em linha, ícone ou dado, nunca em bloco grande; pedra é o papel claro quente (texto em marinho ou ardósia). Vermelho e azul sinal não se tocam em bloco.

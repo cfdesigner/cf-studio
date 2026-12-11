@@ -34,3 +34,8 @@ export const typography = {
 } as const;
 
 export const spacing = { margem: 72, entrelinhaTitulo: 0.88, entrelinhaTexto: 1.22 } as const;
+
+/** Título em planos: a linha de baixo projeta sombra sobre a base da linha de cima (aprovado pelo dono em 11/12/2026).
+ * Usar em cada linha, a partir da segunda, de títulos de Anton com mais de uma linha. */
+export const sombraTitulo = (cor = "4,8,18", fundo = 14) =>
+  `0 -${fundo}px ${fundo + 4}px rgba(${cor},.75), 0 -${Math.round(fundo / 3)}px ${Math.round(fundo / 3)}px rgba(${cor},.55), 0 -1px 1px rgba(${cor},.4)`;

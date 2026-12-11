@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img } from "remotion";
 import hero from "../assets/hero.jpg";
 import logo from "../assets/logos/logo-fundo-escuro.png";
-import { colors, typography } from "../tokens";
+import { colors, typography, sombraTitulo } from "../tokens";
 import "../fonts";
 
 const Amostra: React.FC<{ cor: string; nome: string; hex: string; papel: string; escuro?: boolean; grande?: boolean }> = ({ cor, nome, hex, papel, escuro, grande }) => (
@@ -48,7 +48,10 @@ export const QuadroEtapa1: React.FC = () => (
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(11,11,12,0) 45%, rgba(11,11,12,0.92) 100%)" }} />
       <div style={{ position: "absolute", top: 36, left: 36, background: colors.vermelho, color: colors.branco, fontFamily: typography.rotulo, fontSize: 17, fontWeight: 500, letterSpacing: 3, padding: "10px 16px" }}>OBRA · TRINDA TIME'S</div>
       <div style={{ position: "absolute", left: 36, right: 36, bottom: 40 }}>
-        <div style={{ fontFamily: "Anton", fontSize: 112, lineHeight: 1.0, textTransform: "uppercase" }}>Do desenho<br />à pista</div>
+        <div style={{ fontFamily: "Anton", fontSize: 112, lineHeight: 0.94, textTransform: "uppercase" }}>
+          <div style={{ position: "relative" }}>Do desenho</div>
+          <div style={{ position: "relative", textShadow: sombraTitulo("11,11,12", 12) }}>à pista</div>
+        </div>
         <div style={{ width: 90, height: 6, background: colors.vermelho, margin: "20px 0 14px" }} />
         <div style={{ fontFamily: typography.texto, fontSize: 22, color: colors.concreto }}>Capa de Reel · exemplo de aplicação</div>
       </div>
