@@ -41,9 +41,21 @@ import { ... } from "../design-systems/<nome>";
 
 <tratamento de foto/vídeo: luz, cor, vinheta, enquadramento>
 
+## Regras do dono para esta marca
+
+<escolhas de fonte, cor, pontuação e movimento que o dono já definiu, e o que ele NÃO gosta. Registrar aqui desde a etapa 1: o que não está escrito aqui se perde entre sessões>
+
 ## Proibido neste design system
 
 <lista curta>
+
+### O que evita cara de template
+
+<o que denunciaria peça genérica nesta marca. Ponto de partida (adaptar à marca): tudo no mesmo peso; tudo centralizado por padrão; cartões idênticos no mesmo ritmo; ícone só para enfeitar; sombra e brilho padrão; entrada de título genérica; fonte ou cor sem aprovação; elemento sem função>
+
+## Auditoria de quadro
+
+Toda peça passa pela auditoria de quadro da skill `producao-de-video` (rosto livre, zona segura do 9:16, contraste, hierarquia, alinhamento, entrelinha, pontuação, proibido, inclinação) antes de ser mostrada. <acrescentar aqui critérios próprios desta marca, se houver>
 
 ## Exemplos que renderizam
 

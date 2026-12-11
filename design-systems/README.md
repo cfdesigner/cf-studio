@@ -29,7 +29,7 @@ Cada design system é **independente e completo**: tem o seu jeito de fazer core
 
 ## Criar um novo
 
-Use a skill `criar-design-system` (parte de imagens ou vídeos de referência). O ponto de partida é `_modelo/`.
+Use a skill `marca` (parte do material do cliente e/ou de imagens, vídeos e links de referência). O ponto de partida é `_modelo/`.
 
 ## O que NÃO fica aqui
 

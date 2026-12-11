@@ -20,7 +20,7 @@ Cada design system é **independente e completo**: tem o seu próprio jeito de f
 2. Leia, nesta ordem, na pasta dele: `README.md` (brand book) e `DESIGN-SYSTEM.md` (ficha de produção: movimento, transições, legendas...). **A ficha manda** sobre como produzir cada coisa.
 3. Importe do ponto de entrada: `import { ... } from "../design-systems/<nome>"` e use os componentes e efeitos dele. Não invente cores, fontes, logos nem animações.
 4. As regras do dono (`CLAUDE.md`) valem para todos.
-5. Fluxo completo de uma produção: skill `producao-de-video`. Criar um design system novo: skill `criar-design-system`.
+5. Fluxo completo de uma produção: skill `producao-de-video`. Criar um design system novo: skill `marca`.
 
 ## Contrato de cada pasta
 

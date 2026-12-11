@@ -13,7 +13,7 @@ Todas as skills do dono, prontas para instalar em outros lugares.
 
 ## Quais são
 
-**Do dono (produção audiovisual):** auditoria-de-marca, conteudo-viral, criar-design-system, design-systems, legendas, plano-de-edicao, producao-de-video, video-tiago-lemos, whisper, personagem-hiper-realista, seedance2-director.
+**Do dono (produção audiovisual):** marca (reúne as antigas auditoria-de-marca e criar-design-system), conteudo-viral, design-systems, legendas, plano-de-edicao, producao-de-video, video-tiago-lemos, whisper, personagem-hiper-realista, seedance2-director.
 
 **Remotion:** remotion-best-practices, -captions, -create, -docs, -interactivity, -license, -maps, -markup, -multimedia, -render, -saas, -studio, -upgrade.
 

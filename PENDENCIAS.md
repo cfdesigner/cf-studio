@@ -67,7 +67,7 @@
 ### Testes que ainda não foram feitos
 
 - [ ] **[dono + Claude]** Legendas com mais vídeos reais: vídeo longo e horizontal (música ao fundo já foi testada no C02) (o primeiro vídeo real, CERTI News, já foi feito: fala real, vertical, arquivo chegou por anexo) O C02 (vertical, fala real, sem música) foi feito e aprovado no CFDesigner; faltam música ao fundo, vídeo longo e horizontal
-- [ ] **[Claude]** Confirmar com mais uma referência real o processo `criar-design-system` (já usado no CERTI com prints, sem vídeo)
+- [ ] **[Claude]** Confirmar com mais uma referência real o processo de criar design system (skill `marca`, antes `criar-design-system`) (já usado no CERTI com prints, sem vídeo)
 
 ### C02 com b-roll
 
@@ -97,7 +97,7 @@
 - [x] **[Claude]** Primeira auditoria (CFDesigner) feita: Doc + página visual, base em `clientes/cfdesigner/` (provisória: só print da grade e Notion)
 - [ ] **[dono]** Mandar para completar a auditoria (o relatório está em `clientes/cfdesigner/AUDITORIA.md`, `BASE.md` e `auditoria.html`): print legível da bio e métricas, prints dos melhores e piores posts, 2 min de fala, texto do ChatGPT (o link não abre aqui), objetivo da autoridade
 - [ ] **[dono]** Aprovar promessa ("Produção completa de vídeo com IA, do roteiro ao fecho"), nome único e os 4 pilares
-- [ ] **[Claude]** Ajustar a skill `auditoria-de-marca` com o que o teste mostrou: Instagram e ChatGPT não abrem (pedir prints desde o início)
+- [ ] **[Claude]** Ajustar a skill `marca` (antes `auditoria-de-marca`) com o que o teste mostrou: Instagram e ChatGPT não abrem (pedir prints desde o início)
 - [x] Formato do relatório: **os dois**, documento editável + página visual (escolha do dono; já está na skill)
 
 ### Arrasta Ilha (grupo de maracatu de Florianópolis): auditoria e design system
