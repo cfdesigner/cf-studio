@@ -3,7 +3,7 @@
 
 export const colors = {
   // vermelho: base da marca, decisão do dono em 11/12/2026
-  vermelho: "#F80808", // medida: avatar do Instagram (símbolo)
+  vermelho: "#FF1A1A", // oficial: cor do símbolo no arquivo de logo enviado pelo dono (11/12/2026)
   vermelhoSite: "#E82020", // medida: --brand-red do CSS do site (tom do site atual)
   vermelhoObra: "#C4151C", // proposta: vermelho mais fundo para áreas grandes e texto sobre claro
   // preto

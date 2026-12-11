@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img } from "remotion";
 import { Papel } from "../efeitos/Papel";
 import { colors, typography } from "../tokens";
-import logo from "../assets/logo-vermelho-branco.svg";
+import logo from "../assets/logos/logo-fundo-escuro.png";
 import hero from "../assets/hero.jpg";
 import heroRecorte from "../assets/hero-recorte.png";
 import noturna from "../assets/portfolio/skatepark-photo-04.jpg";

@@ -26,6 +26,9 @@ Promessa: criar espaços em que as pessoas queiram ficar. "Sabe quando um lugar 
 - Estrutura do site: seções numeradas (01 / SOBRE...), rótulos em caixa alta com pontos médios (SKATE · CIDADE · ENCONTRO), setas ↗.
 - Arquivos: `entrada/` (ignorado pelo Git).
 
+## Logos oficiais (enviados pelo dono, 11/12/2026)
+Três arquivos PNG transparentes: logo completo para fundo escuro (símbolo vermelho `#FF1A1A` + nome branco), logo completo para fundo claro (nome `#202020`) e @ruariaskateparks em vermelho `#E4231F` com o ícone do Instagram. O símbolo isolado sai do primeiro. Em `design-systems/ruaria/assets/logos/`. O logo do SVG do site é azul `#0E659C` e fica descartado.
+
 ## Decisão do dono (11/12/2026)
 - **Base da marca: vermelho, preto e branco.** Amarelo e azul do site atual saem de protagonistas (no máximo apoio pontual). Confirmado pelo que se vê na prática: uniforme vermelho da equipe com o logo, corrimãos vermelhos nas pistas, avatar vermelho sobre preto.
 - Diagnóstico do dono: o site está genérico e com cores defasadas; o Instagram tem boa visibilidade mas **não tem identidade**. Trabalho previsto: nova base visual sólida, aplicada ao site e ao Instagram.

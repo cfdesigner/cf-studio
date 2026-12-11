@@ -8,7 +8,7 @@ import { curvas, duracoes } from "../movimento";
 import render from "../assets/render-orla.jpg";
 import hero from "../assets/hero.jpg";
 import heroRecorte from "../assets/hero-recorte.png";
-import logo from "../assets/logo-vermelho-branco.svg";
+import logo from "../assets/logos/logo-fundo-escuro.png";
 import "../fonts";
 
 export const ETAPA2_FRAMES = 270;

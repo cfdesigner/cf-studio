@@ -4,7 +4,7 @@
 
 ## Referências de origem
 - Site ruariaskateparks.com.br (CSS, imagens, textos) e prints do Instagram @ruariaskateparks (11/12/2026).
-- Logo: `assets/logo-vermelho-branco.svg` = logo do site com cores trocadas (símbolo vermelho, nome branco), como aparece no Instagram. Original em `clientes/ruaria-skate-parks/entrada/`. Não redesenhar.
+- **Logos oficiais, enviados pelo dono em 11/12/2026** (`assets/logos/`): `logo-fundo-escuro.png` (símbolo vermelho + nome branco), `logo-fundo-claro.png` (símbolo vermelho + nome `#202020`), `simbolo.png` (só o símbolo) e `instagram-arroba.png` (@ruariaskateparks em vermelho `#E4231F`). Não redesenhar nem recolorir.
 
 ## Regras do dono para esta marca
 - **Base: vermelho, preto e branco** (11/12/2026). Amarelo e azul do site atual saem de protagonistas.
@@ -12,7 +12,7 @@
 - Regras gerais do `CLAUDE.md` valem (entrelinha curta, legenda sem ponto final, limpo e premium).
 
 ## Cores e tipografia (etapa 1, a aprovar)
-Ver `tokens.ts`. Vermelho `#F80808` (medido no avatar), preto `#0B0B0C`, branco `#F4F4F1`; apoio: vermelho obra `#C4151C`, grafite `#1B1B1D`, concreto `#B9B9B3`.
+Ver `tokens.ts`. Vermelho `#FF1A1A` (oficial, medido no arquivo de logo; o @ do Instagram usa `#E4231F` e o CSS do site `#E82020`: usar sempre `#FF1A1A`), preto `#0B0B0C`, branco `#F4F4F1`; apoio: vermelho obra `#C4151C`, grafite `#1B1B1D`, concreto `#B9B9B3`.
 Título: **Anton** (aprovado pelo dono em 11/12/2026). Texto: Outfit. Rótulos: Lexend. A fonte "Ruaria Skateparks" do site só tem os caracteres da logo (1,3 KB).
 
 ## Movimento e capa (etapa 2, teste em aprovação)

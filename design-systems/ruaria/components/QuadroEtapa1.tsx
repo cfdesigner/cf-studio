@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img } from "remotion";
 import hero from "../assets/hero.jpg";
-import logo from "../assets/logo-vermelho-branco.svg";
+import logo from "../assets/logos/logo-fundo-escuro.png";
 import { colors, typography } from "../tokens";
 import "../fonts";
 
@@ -23,7 +23,7 @@ export const QuadroEtapa1: React.FC = () => (
         <div style={{ fontFamily: typography.rotulo, fontSize: 16, letterSpacing: 3, color: colors.concreto }}>DESIGN SYSTEM · ETAPA 1</div>
       </div>
       <div style={{ display: "flex", height: 330, gap: 0 }}>
-        <Amostra cor={colors.vermelho} nome="Vermelho Ruaria" hex="#F80808" papel="Protagonista" grande />
+        <Amostra cor={colors.vermelho} nome="Vermelho Ruaria" hex="#FF1A1A" papel="Protagonista" grande />
         <Amostra cor={colors.preto} nome="Preto" hex="#0B0B0C" papel="Fundo" />
         <Amostra cor={colors.branco} nome="Branco" hex="#F4F4F1" papel="Texto" escuro />
       </div>
