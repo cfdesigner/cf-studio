@@ -23,7 +23,7 @@
     li.dataset.fx = "blur"; li.classList.add("in"); li.style.transitionDelay = (i % 3) * 0.1 + "s";
     li.innerHTML = `
       <button class="thumb" type="button" aria-label="${esc(ui("play"))} ${esc(title)}">
-        ${w.thumb ? `<img src="${esc(w.thumb)}" alt="${esc(title)}" width="1280" height="720" loading="lazy" decoding="async">`
+        ${w.thumb ? `<img src="${esc(w.thumb)}" alt="${esc(title)}" width="1280" height="720" loading="lazy" decoding="async" style="object-position:${esc(w.thumbPos || "50% 50%")}">`
                   : `<div class="ph" aria-hidden="true"><b>${n}</b></div>`}
         ${w.placeholder ? `<span class="tag">${esc(ui("ph"))}</span>` : ""}
         <span class="mini-play">${PLAY}</span>

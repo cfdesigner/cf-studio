@@ -32,9 +32,9 @@ window.PORTFOLIO = {
   // Six project slots. Each supports: thumb, title, description, services, and
   // playback via `video` (self-hosted file), `embed` (YouTube/Vimeo URL) or `link` (external page).
   works: [
-    { title: "Ônibus Elétrico", description: "Institutional film — electric bus.", services: ["Institutional"], thumb: "", video: "", embed: "https://www.youtube.com/embed/OO3H7QyVMqA", link: "https://www.youtube.com/watch?v=OO3H7QyVMqA", placeholder: false },
-    { title: "Arena Celta", description: "Vignette — Arena Celta.", services: ["Vignette"], thumb: "", video: "", embed: "https://www.youtube.com/embed/ODoEnSbDQ8o", link: "https://www.youtube.com/watch?v=ODoEnSbDQ8o", placeholder: false },
-    { title: "O Segredo do Tempo", description: "Short film.", services: ["Short film"], thumb: "", video: "", embed: "https://www.youtube.com/embed/gDluGrMdqJc", link: "https://www.youtube.com/watch?v=gDluGrMdqJc", placeholder: false },
+    { title: "Ônibus Elétrico", description: "Institutional film — electric bus.", services: ["Institutional"], thumb: "assets/img/proj-onibus.webp", thumbPos: "50% 50%", video: "", embed: "https://www.youtube.com/embed/OO3H7QyVMqA", link: "https://www.youtube.com/watch?v=OO3H7QyVMqA", placeholder: false },
+    { title: "Arena Celta", description: "Vignette — Arena Celta.", services: ["Vignette"], thumb: "assets/img/proj-arena.webp", thumbPos: "50% 50%", video: "", embed: "https://www.youtube.com/embed/ODoEnSbDQ8o", link: "https://www.youtube.com/watch?v=ODoEnSbDQ8o", placeholder: false },
+    { title: "O Segredo do Tempo", description: "Short film.", services: ["Short film"], thumb: "assets/img/proj-segredo.webp", thumbPos: "50% 38%", video: "", embed: "https://www.youtube.com/embed/gDluGrMdqJc", link: "https://www.youtube.com/watch?v=gDluGrMdqJc", placeholder: false },
     { title: "Project Title 04", description: "One-line brief: what the film was and what it needed to do.", services: ["3D Animation", "VFX"], thumb: "", video: "", embed: "", link: "", placeholder: true },
     { title: "Project Title 05", description: "One-line brief: what the film was and what it needed to do.", services: ["Editing", "Sound"], thumb: "", video: "", embed: "", link: "", placeholder: true },
     { title: "Project Title 06", description: "One-line brief: what the film was and what it needed to do.", services: ["Social Content"], thumb: "", video: "", embed: "", link: "", placeholder: true },
