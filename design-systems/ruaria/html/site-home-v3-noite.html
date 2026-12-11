@@ -168,8 +168,15 @@ footer .pg{flex-direction:column;gap:18px;align-items:flex-start}
 .ac-card.is-open .ac-plus{opacity:0;transform:rotate(90deg)}
 .ac-vert{position:absolute;left:50%;bottom:28px;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);white-space:nowrap;color:var(--branco);font-size:15px;transition:opacity .35s}
 .ac-card.is-open .ac-vert{opacity:0}
-.ac-body{position:absolute;left:36px;right:36px;bottom:34px;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s var(--mo-ease),transform .3s var(--mo-ease)}
-.ac-card.is-open .ac-body{opacity:1;transform:none;pointer-events:auto;transition:opacity .6s var(--mo-ease) .35s,transform .7s var(--mo-ease) .35s}
+.ac-body{position:absolute;left:36px;right:36px;bottom:34px;pointer-events:none}
+.ac-card.is-open .ac-body{pointer-events:auto}
+.mo-js .ac-t .mo-c{opacity:.001;filter:blur(var(--b,8px));transform:translateY(var(--y,20px));transition:opacity .25s,transform .25s,filter .25s}
+.mo-js .ac-card.is-open .ac-t .mo-c{opacity:1;filter:none;transform:none;transition:opacity 1s var(--mo-ease),transform 1s var(--mo-ease),filter 1s var(--mo-ease);transition-delay:calc(var(--d0,.3s) + var(--i)*var(--st,.03s))}
+.ac-body .rotulo.ac-t{--b:4px;--y:8px;--st:.02s;--d0:.3s}
+.ac-body h3 .ac-t{--b:8px;--y:20px;--st:.03s}
+.ac-body h3 .l:nth-child(1).ac-t{--d0:.4s}.ac-body h3 .l:nth-child(2).ac-t{--d0:.6s}
+.mo-js .ac-body .ficha>div{opacity:0;filter:blur(6px);transform:translateY(12px);transition:opacity .25s,transform .25s,filter .25s}
+.mo-js .ac-card.is-open .ac-body .ficha>div{opacity:1;filter:none;transform:none;transition:opacity .9s var(--mo-ease),transform .9s var(--mo-ease),filter .9s var(--mo-ease);transition-delay:calc(.9s + var(--k,0)*.08s)}
 .ac-body h3{font-family:var(--titulo);font-weight:400;font-size:70px;text-transform:uppercase;line-height:.9;margin:14px 0 24px}
 .ac-body h3 .l{display:block}
 .ac-body .ficha{max-width:460px}
@@ -254,5 +261,7 @@ v.addEventListener('timeupdate',function(){if(v.duration)pb.style.width=(v.curre
 </script>
 <script>(function(){var l=document.querySelector("[data-ac]");if(!l)return;var c=[].slice.call(l.children);function open(x){c.forEach(function(k){var o=k===x;k.classList.toggle("is-open",o);k.setAttribute("aria-expanded",o)})}c.forEach(function(k){k.addEventListener("click",function(){open(k)});k.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(k)}})})})()</script>
 <script src="motion/motion.config.js"></script><script src="motion/motion.js"></script>
+<script>(function(){if(!window.Motion)return;document.querySelectorAll(".ac-body .rotulo,.ac-body h3 .l").forEach(function(e){Motion.split(e);e.classList.add("ac-t")});document.querySelectorAll(".ac-body .ficha").forEach(function(f){[].forEach.call(f.children,function(r,i){r.style.setProperty("--k",i)})})})()</script>
+
 <script>(function(){var p=document.querySelector(".afirma .foto-p");if(!p||matchMedia("(prefers-reduced-motion:reduce)").matches)return;var t=0;function u(){t=0;var w=p.parentNode.getBoundingClientRect(),vh=innerHeight,k=(w.top+w.height/2-vh/2)/vh;k=Math.max(-1,Math.min(1,k));p.style.transform="translate3d("+(k*-5).toFixed(2)+"%,0,0)"}addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(u)},{passive:true});addEventListener("resize",u);u()})()</script>
 <script>var A='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>';document.querySelectorAll('.mo-arrow .mo-ico').forEach(function(e){e.innerHTML=A+A});</script></body></html>
