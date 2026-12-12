@@ -27,4 +27,4 @@ Voz em estúdio + dono na câmera no começo, no meio e no fim. Falas completas 
 - **Claude:** gráficos e textos que aparecem na tela (palavras-chave, etiquetas, lista animada, palavra riscada, fecho CFDESIGNER), entregues para ele colocar na edição. Formato da entrega: a definir conforme o editor dele.
 - **Ferramentas:** skills `efeitos`, `motion-graphics` e os gráficos de visor/HUD do design system (`CantosVisor`, `FundoCF`). Os bancos atuais estão em 9:16; o showreel é 16:9, então os efeitos precisam de versão horizontal.
 - **Entrega para o Premiere:** ProRes 4444 com transparência (.mov), no tamanho e fps do projeto dele.
-- **Fecho:** não é o texto subindo; é um fecho do design system (A simples, B metálico, C com cantos de visor), a escolher.
+- **Fecho (escolhido em 12/12):** opção A do design system, o logo horizontal branco, pequeno, no centro, sem texto, sobre preto. A animação ainda será definida com o dono.
