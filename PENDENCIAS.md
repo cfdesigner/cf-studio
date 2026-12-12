@@ -38,6 +38,16 @@
 
 ## Próximos passos
 
+### Portfólio do Carlos e showreel (site em `sites/portfolio-carlos/`, roteiro em `producoes/showreel-carlos/ROTEIRO.md`)
+
+- [x] Site no ar em prévia: capa, faixa, expertise com carrossel e imagens, contato só com e-mail, sequência CFDESIGNER no scroll
+- [ ] **[dono]** Garimpar 2 ou 3 dos melhores trabalhos de cada categoria e mandar (arquivo ou link aberto): aerografia e artes antigas; 3D e animação 2D; vinhetas e motion; institucionais para empresas; cinematográficos; trabalhos com IA
+- [ ] **[dono]** Confirmar o tamanho do showreel (2:00) e o roteiro
+- [ ] **[dono]** Gravar: locações em Florianópolis (você na câmera nos blocos 1, 3 e 4) e a voz em estúdio dos outros blocos
+- [ ] **[Claude]** Storyboard visual do showreel com o material (mostrar e esperar aprovação antes de montar)
+- [ ] **[dono]** Mandar os links reais dos projetos 04 a 06 do site (título e uma frase de cada)
+- [ ] **[Claude]** Trocar o showreel placeholder do site pelo vídeo final (MP4 fora do Git)
+
 ### Ruaria Skateparks: design system, site, proposta e plano de conteúdos
 
 - [x] **[Claude]** Base do cliente (`clientes/ruaria-skate-parks/`: BASE, VOZ, PILARES, AUDITORIA, BRIEFING, POSICIONAMENTO, PRECIFICACAO-INTERNA) e design system `ruaria` (paleta com azuis do briefing, Anton, linha técnica, sombra nos títulos, fotos de apoio, templates T1 a T4 em duas versões, home v0.2 e Noite com versão para celular)
