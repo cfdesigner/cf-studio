@@ -9,7 +9,6 @@ window.PORTFOLIO = {
     name: "Carlos Felipe Moura",
     role: "Video Editor · Motion Designer",
     email: "carlosfelipemoura@gmail.com",
-    phone: "+55 48 99633-0054",
     emailIsPlaceholder: false,
     socials: [
       { label: "Instagram", href: "https://www.instagram.com/cfdesigner.oficial/" },

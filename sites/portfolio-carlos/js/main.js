@@ -48,7 +48,7 @@
   if (!D.hero.placeholder) $("#hero-bg-tag").remove();
   const mail = `mailto:${P.email}?subject=${encodeURIComponent("Project inquiry")}`;
   $("#mail-cta").href = mail; $("#mail-text").href = mail; $("#mail-text").textContent = P.email;
-  if (P.phone) { $("#tel-text").href = "tel:" + P.phone.replace(/[^+\d]/g, ""); $("#tel-text").textContent = P.phone; } else $("#tel-text").remove();
+
   $("#year").textContent = new Date().getFullYear();
   if (!D.showreel.placeholder) $("#reel-tag").remove();
 
