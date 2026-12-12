@@ -44,13 +44,14 @@ window.PORTFOLIO = {
 
   // Card backgrounds (stills from your own material). pos = CSS background-position.
   expertiseImages: [
-    { src: "assets/img/hero.webp", pos: "62% 50%" },
-    { src: "assets/img/timeline.webp", pos: "50% 50%" },
-    { src: "assets/img/exp-draw.webp", pos: "50% 40%" },
-    { src: "assets/img/studio.webp", pos: "45% 50%" },
-    { src: "assets/img/exp-book.webp", pos: "48% 20%" },
-    { src: "assets/img/exp-laptop.webp", pos: "42% 30%" },
+    { src: "assets/img/exp-edicao.webp", pos: "50% 35%" },
+    { src: "assets/img/exp-motion.webp", pos: "50% 35%" },
+    { src: "assets/img/exp-animacao.webp", pos: "50% 45%" },
+    { src: "assets/img/exp-vfx.webp", pos: "50% 40%" },
+    { src: "assets/img/exp-narrativa.webp", pos: "50% 40%" },
+    { src: "assets/img/exp-social.webp", pos: "50% 35%" },
   ],
+
 
   expertise: [
     { title: "Cinematic Video Editing", text: "Rhythm, pacing and structure that keep a story moving from the first frame to the last cut." },
