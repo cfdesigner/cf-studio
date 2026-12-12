@@ -87,7 +87,7 @@ window.PORTFOLIO_PT = {
     skip: "Pular para os trabalhos",
     nav_works: "Trabalhos", nav_exp: "Expertise", nav_about: "Sobre", nav_contact: "Contato",
     hero_kicker: "Carlos Felipe Moura · Brasil",
-    h1: "Histórias visuais", h2: "Movimento", h3: "Impacto",
+    h1: "Histórias visuais", h2: "Movimento e", h3: "impacto",
     hero_bg_tag: "Marcador · fundo da capa (aqui entra o loop em câmera lenta)",
     lead: "Sou Carlos Felipe Moura — Editor de Vídeo e Motion Designer, criando experiências visuais cinematográficas por meio de edição, animação e storytelling visual",
     cta_works: "Ver trabalhos selecionados", cta_project: "Iniciar um projeto",
