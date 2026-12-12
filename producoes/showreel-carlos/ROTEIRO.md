@@ -21,3 +21,7 @@ Voz em estúdio + dono na câmera no começo, no meio e no fim. Falas completas 
 ## Pendências do dono
 - Aprovar a versão 2 e o tamanho.
 - Selecionar os melhores trabalhos por categoria e gravar (começo, meio e fim na câmera; voz em estúdio).
+
+## Divisão do trabalho (combinado com o dono em 12/12/2026)
+- **Dono:** edita o vídeo todo na mão (cortes, transições, dinâmica).
+- **Claude:** gráficos e textos que aparecem na tela (palavras-chave, etiquetas, lista animada, palavra riscada, fecho CFDESIGNER), entregues para ele colocar na edição. Formato da entrega: a definir conforme o editor dele.
