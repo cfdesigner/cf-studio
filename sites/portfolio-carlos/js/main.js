@@ -152,7 +152,7 @@
     const frames = new Array(N); let loaded = false, shown = -1, target = 0, cur2 = 0;
     const load = () => { if (loaded) return; loaded = true; for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = "async"; im.src = `assets/seq/f${String(i + 1).padStart(3, "0")}.webp`; im.onload = () => { if (i === 0 || i === Math.round(cur2)) draw(true); }; frames[i] = im; } };
     const draw = (force) => { let i = Math.round(cur2); while (i > 0 && !(frames[i] && frames[i].complete && frames[i].naturalWidth)) i--; if (i === shown && !force) return; const im = frames[i]; if (!im || !im.naturalWidth) return; shown = i; g.drawImage(im, 0, 0, cv.width, cv.height); };
-    const progress = () => { const r = sec.getBoundingClientRect(), span = r.height - innerHeight; return Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * 1.25))); };
+    const progress = () => { const r = sec.getBoundingClientRect(), span = r.height - innerHeight; return Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * 1.32))); };
     new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); }, { rootMargin: "100% 0px" }).observe(sec);
     if (calm) { load(); cur2 = N - 1; setTimeout(() => draw(true), 300); return; }
     const tick = () => { cv.style.transform = `translateY(${-Math.max(0, sec.getBoundingClientRect().top)}px)`; target = progress() * (N - 1); cur2 += (target - cur2) * 0.18; if (Math.abs(target - cur2) < 0.01) cur2 = target; draw(); hint.style.opacity = sec.getBoundingClientRect().top > -20 ? 1 : 0; requestAnimationFrame(tick); };

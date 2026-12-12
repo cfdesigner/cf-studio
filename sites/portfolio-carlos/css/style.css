@@ -265,7 +265,7 @@ figcaption{display:flex;justify-content:space-between;gap:var(--s4);margin-top:v
 @media(prefers-reduced-motion:reduce){.cs-slide{transition:none}}
 
 /* ---------- scroll sequence (CFDesigner wordmark, plays as you scroll) ---------- */
-.seq{position:relative;height:200vh;background:#000;border-top:1px solid var(--line)}
+.seq{position:relative;height:150vh;background:#000;border-top:1px solid var(--line)}
 .seq-stick{position:sticky;top:0;height:100vh;display:grid;place-items:end center;overflow:hidden}
 #seq-canvas{width:100%;height:auto;aspect-ratio:1600/742;display:block}
 .seq-hint{position:absolute;left:50%;bottom:clamp(20px,4vh,40px);translate:-50% 0;font:500 11px var(--f-mono);letter-spacing:.3em;text-transform:uppercase;color:var(--muted);transition:opacity .5s}
