@@ -50,6 +50,12 @@ h1,h2,h3{font-family:var(--head);margin:0}
 .fr{margin:0}
 .fr .q{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000 center/cover no-repeat}
 .fr .q.ct{background-size:contain}
+.fr .q.blk0{background-color:#000;background-position:center;background-repeat:no-repeat}
+.fr .q.hud i{position:absolute;width:26px;height:26px;border:0 solid var(--amber);opacity:.9}
+.fr .q.hud i:nth-of-type(1){left:22%;top:26%;border-left-width:2px;border-top-width:2px}
+.fr .q.hud i:nth-of-type(2){right:22%;top:26%;border-right-width:2px;border-top-width:2px}
+.fr .q.hud i:nth-of-type(3){left:22%;bottom:26%;border-left-width:2px;border-bottom-width:2px}
+.fr .q.hud i:nth-of-type(4){right:22%;bottom:26%;border-right-width:2px;border-bottom-width:2px}
 .fr .q.ph{background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 10px,transparent 10px 20px),var(--surf);border:2px dashed rgba(217,164,65,.55);display:grid;place-items:center;text-align:center;padding:10px}
 .fr .q.ph span{font:600 11px/1.35 var(--head);color:#e6c98a;max-width:22ch}
 .fr .q.ph small{display:block;font:700 8.5px var(--head);letter-spacing:.2em;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
@@ -167,13 +173,13 @@ h1,h2,h3{font-family:var(--head);margin:0}
 <div class="head"><span class="num">06</span><h3>Fecho</h3><span class="time">2:55 A 3:15</span><span class="tag cam">Você na câmera</span></div>
 <blockquote class="say"><p>“Desde a arte manual até a inteligência artificial, tudo foi uma continuação natural da mesma paixão: transformar ideias em experiências visuais”</p></blockquote>
 <div class="frames">
-<figure class="fr"><div class="q ct" style="background-image:url(img/seq1.webp)"><span class="ok">JÁ TEMOS</span></div><figcaption>Você diz a frase final. Em seguida, a palavra começa baixa e larga</figcaption></figure>
-<figure class="fr"><div class="q ct" style="background-image:url(img/seq2.webp)"><span class="ok">JÁ TEMOS</span></div><figcaption>Estica para cima</figcaption></figure>
-<figure class="fr"><div class="q ct" style="background-image:url(img/seq3.webp)"><span class="ok">JÁ TEMOS</span></div><figcaption>Ocupa a tela e fica</figcaption></figure>
+<figure class="fr"><div class="q ct blk0" style="background-image:url(img/logo-horizontal-white.png);background-size:36%"><span class="ok">OPÇÃO A</span></div><figcaption>Fecho simples: preto e o logo horizontal branco no centro, entrada e saída em fade. É o mais discreto</figcaption></figure>
+<figure class="fr"><div class="q ct blk0" style="background-image:url(img/logo-stacked-metal.png);background-size:auto 56%"><span class="ok">OPÇÃO B</span></div><figcaption>Logo metálico grande com uma assinatura bem pequena embaixo</figcaption></figure>
+<figure class="fr"><div class="q ct blk0 hud" style="background-image:url(img/logo-horizontal-white.png);background-size:32%"><i></i><i></i><i></i><i></i><span class="ok">OPÇÃO C</span></div><figcaption>Fecho A com cantos finos de visor (HUD) se desenhando em volta do logo</figcaption></figure>
 </div>
-<div class="info"><div><span class="lab">Gráficos na tela · meu lado</span><p>A palavra CFDESIGNER crescendo e, depois, nome, função e e-mail. Sem telefone.</p></div>
-<div><span class="lab">Som</span><p>Silêncio curto depois da frase, depois a música chega ao final e some em fade. Um único efeito suave quando a palavra termina de crescer.</p></div>
-<div><span class="lab">Falta</span><ul class="need"><li>Gravar a frase final, de preferência no mesmo lugar da abertura</li></ul></div></div>
+<div class="info"><div><span class="lab">Gráficos na tela · meu lado</span><p>Um dos fechos do design system CFDesigner, depois da sua frase final. Nome, função e e-mail aparecem só se você quiser, bem pequenos. Sem telefone.</p></div>
+<div><span class="lab">Som</span><p>Silêncio curto depois da frase, a música chega ao final e some em fade. Um único efeito suave.</p></div>
+<div><span class="lab">Falta</span><ul class="need"><li>Gravar a frase final, de preferência no mesmo lugar da abertura</li><li>Escolher A, B ou C</li></ul></div></div>
 </section>
 
 <section class="sound glass">
@@ -183,6 +189,7 @@ h1,h2,h3{font-family:var(--head);margin:0}
 <li>Efeitos sonoros sempre bem baixos (uns 12 dB abaixo da sua voz) e sem cliques. Só sons suaves.</li>
 <li>Sua voz em estúdio com som limpo, mesma sensação nos trechos em que você aparece na câmera.</li>
 <li>Legenda palavra por palavra, sem ponto final, se você quiser que eu faça.</li>
+<li>Entrega para o Premiere: cada gráfico em vídeo com fundo transparente (ProRes 4444, .mov), no tamanho e nos quadros por segundo do seu projeto. Ficam prontos para soltar na linha do tempo.</li>
 <li>Cortes, transições e a dinâmica do vídeo ficam com você, na sua edição. Eu entrego só os gráficos e textos que entram na tela.</li>
 </ul>
 </section>
