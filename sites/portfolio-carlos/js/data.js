@@ -24,7 +24,7 @@ window.PORTFOLIO = {
     // Set src to an .mp4/.webm (or a YouTube/Vimeo embed URL in `embed`) to go live.
     src: "",
     embed: "",
-    poster: "assets/img/hero.webp",
+    poster: "assets/img/showreel-cover.webp",
     placeholder: true,
   },
 

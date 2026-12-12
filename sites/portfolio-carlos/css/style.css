@@ -99,12 +99,14 @@ code{font:500 12px var(--f-mono);color:var(--accent-text)}
 .reel-frame>img{transition:transform 1.6s var(--out-expo),filter .6s}
 .reel-frame:hover>img{transform:scale(1.04)}
 .reel-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,14,.35),transparent 30%,transparent 55%,rgba(11,12,14,.7));pointer-events:none}
+.reel-frame .play{left:66%}
 .play{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;width:clamp(64px,9vw,104px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(238,242,245,.5);background:rgba(11,12,14,.45);backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;transition:background .4s,box-shadow .4s,scale .4s var(--out-expo)}
 .play svg{width:34%;fill:var(--ink);margin-left:6%}
 .play:hover{background:var(--accent);box-shadow:var(--shadow-flare);scale:1.08}
 .play:hover svg{fill:var(--on-accent)}
 .tag{position:absolute;z-index:2;font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:var(--r-sm);background:rgba(11,12,14,.7);backdrop-filter:blur(6px);color:var(--muted);border:1px solid var(--line)}
 .tag-ph{left:14px;bottom:14px}
+.reel-frame .tag-ph{left:auto;right:14px;top:14px;bottom:auto}
 figcaption{display:flex;justify-content:space-between;gap:var(--s4);margin-top:var(--s3);font:500 11px var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
 
 /* ---------- works grid ---------- */
