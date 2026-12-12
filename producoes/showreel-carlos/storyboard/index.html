@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyboard · Showreel Carlos Felipe Moura</title>
+<meta name="claude:search" content="Storyboard visual de um showreel horizontal de 2 minutos de um editor de vídeo e motion designer. Mostra a linha do tempo em seis blocos, a fala de cada trecho, os quadros, o que entra por cima e o som. Tema preto e âmbar. Quadros marcadores indicam o material que ainda falta.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@400;700&family=Montserrat:wght@500;600;700;800&display=swap">
+<style>
+:root{--void:#0b0c0e;--surf:#14161a;--raised:#1b1e23;--line:#2a2e35;--ink:#f2f3f4;--muted:#9aa3ad;--amber:#d9a441;--bronze:#b8924a;
+--head:"Montserrat",system-ui,sans-serif;--body:"Lato",system-ui,sans-serif;--disp:"Bebas Neue",Impact,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--void);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--head);margin:0}
+.eyebrow{display:flex;align-items:center;gap:12px;font:600 10px var(--head);letter-spacing:.24em;text-transform:uppercase;color:var(--amber);margin:0}
+.eyebrow i{display:block;height:1px;width:44px;background:currentColor;opacity:.55}
+.glass{background:linear-gradient(135deg,rgba(11,12,14,.62),rgba(217,164,65,.22));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(217,164,65,.45);border-radius:16px}
+/* capa */
+.hero{padding:72px 0 36px;border-bottom:1px solid var(--line)}
+.hero h1{font-weight:800;font-size:clamp(40px,7vw,84px);line-height:.95;letter-spacing:-.025em;margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.lead{max-width:56ch;color:#c4cbd2;margin:18px 0 0;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font:600 11px var(--head);padding:7px 14px;border-radius:99px;display:flex;gap:8px;align-items:center}
+.chips span::before{content:"";width:6px;height:6px;background:var(--amber);transform:rotate(45deg)}
+/* linha do tempo */
+.tl{padding:44px 0 8px}
+.tl h2{font:800 13px var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.bar{display:flex;gap:4px;margin-top:16px;height:64px}
+.bar a{flex:var(--d) 1 0;min-width:0;border-radius:10px;padding:9px 11px;text-decoration:none;color:#fff;display:flex;flex-direction:column;justify-content:space-between;background:var(--raised);border:1px solid var(--line);overflow:hidden}
+.bar a.cam{background:linear-gradient(135deg,rgba(217,164,65,.45),rgba(217,164,65,.14));border-color:rgba(217,164,65,.6)}
+.bar a b{font:400 18px/1 var(--disp);letter-spacing:.08em}
+.bar a span{font:600 9.5px var(--head);letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticks{display:flex;justify-content:space-between;font:600 10px var(--head);color:var(--muted);margin-top:8px;letter-spacing:.1em}
+.leg{display:flex;gap:20px;margin-top:14px;font:600 11px var(--head);color:var(--muted)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+/* blocos */
+.blk{margin-top:56px;scroll-margin-top:20px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.num{font:400 54px/1 var(--disp);color:var(--amber);letter-spacing:.04em}
+.blk h3{font-weight:800;font-size:clamp(22px,3vw,32px);letter-spacing:-.015em}
+.time{font:600 11px var(--head);letter-spacing:.16em;color:var(--muted)}
+.tag{display:inline-block;font:700 9.5px var(--head);letter-spacing:.18em;text-transform:uppercase;padding:5px 12px;border-radius:99px;margin-left:auto}
+.tag.cam{background:var(--amber);color:var(--void)}.tag.voz{border:1px solid var(--line);color:#c4cbd2}
+.say{border-left:4px solid var(--amber);padding:2px 0 2px 16px;margin:18px 0 0;max-width:74ch}
+.say p{margin:0;font:600 clamp(16px,1.8vw,20px)/1.4 var(--head)}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.fr{margin:0}
+.fr .q{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000 center/cover no-repeat}
+.fr .q.ct{background-size:contain}
+.fr .q.ph{background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 10px,transparent 10px 20px),var(--surf);border:2px dashed rgba(217,164,65,.55);display:grid;place-items:center;text-align:center;padding:10px}
+.fr .q.ph span{font:600 11px/1.35 var(--head);color:#e6c98a;max-width:22ch}
+.fr .q.ph small{display:block;font:700 8.5px var(--head);letter-spacing:.2em;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
+.fr .q .ok{position:absolute;left:8px;top:8px;font:700 8.5px var(--head);letter-spacing:.16em;padding:4px 9px;border-radius:99px;background:rgba(11,12,14,.8);color:var(--amber);border:1px solid rgba(217,164,65,.5)}
+.fr figcaption{font:500 12px/1.4 var(--head);color:#c4cbd2;padding:8px 2px 0}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.info div{border-radius:14px;padding:14px 16px;background:var(--surf);border:1px solid var(--line)}
+.lab{display:block;font:700 9px var(--head);letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+.info p{margin:0;font-size:13.5px;line-height:1.5;color:#d4d9de}
+.need{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.need li{position:relative;padding-left:22px;font-size:13.5px;color:#d4d9de}
+.need li::before{content:"";position:absolute;left:2px;top:.45em;width:9px;height:9px;border:1.5px solid var(--amber);border-radius:2px}
+/* som e perguntas */
+.sound{margin-top:64px;padding:26px 28px}
+.sound h2,.ask h2{font:800 clamp(20px,2.4vw,26px)/1.2 var(--head)}
+.sound ul{margin:14px 0 0;padding-left:20px;color:#d4d9de;display:grid;gap:8px;font-size:14.5px}
+.ask{margin:40px 0 80px;padding:26px 28px;background:var(--surf);border:1px solid var(--line);border-radius:18px}
+.ask ol{margin:14px 0 0;padding-left:22px;display:grid;gap:8px;font-size:14.5px;color:#d4d9de}
+@media(max-width:820px){.frames,.info{grid-template-columns:1fr}.bar{height:auto;flex-wrap:wrap}.bar a{flex:1 1 30%;min-height:56px}.tag{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">Storyboard · versão 1 <i></i></p>
+<h1>Showreel<br><em>Carlos Felipe Moura</em></h1>
+<p class="lead">Um filme horizontal de 2 minutos: você conta a trajetória, da arte manual à inteligência artificial, e a cada área que cita entram os trabalhos daquela área. Foco em empresas e na sua evolução.</p>
+<div class="chips"><span class="glass">16:9 horizontal</span><span class="glass">cerca de 2:00</span><span class="glass">Florianópolis</span><span class="glass">você na câmera + voz em estúdio</span></div>
+</div></header>
+
+<main class="wrap">
+<section class="tl" aria-label="Linha do tempo">
+<h2>Linha do tempo</h2>
+<div class="bar">
+<a class="cam" style="--d:12" href="#b1"><b>01</b><span>ABERTURA</span></a>
+<a style="--d:15" href="#b2"><b>02</b><span>ORIGEM</span></a>
+<a class="cam" style="--d:23" href="#b3"><b>03</b><span>ANIMAÇÃO E 3D</span></a>
+<a class="cam" style="--d:32" href="#b4"><b>04</b><span>EMPRESAS</span></a>
+<a style="--d:25" href="#b5"><b>05</b><span>IA</span></a>
+<a style="--d:13" href="#b6"><b>06</b><span>FECHO</span></a>
+</div>
+<div class="ticks"><span>0:00</span><span>0:30</span><span>1:00</span><span>1:30</span><span>2:00</span></div>
+<div class="leg"><span><i style="background:var(--amber)"></i>você na câmera</span><span><i style="background:var(--raised);border:1px solid var(--line)"></i>voz em estúdio</span></div>
+</section>
+
+<section class="blk" id="b1">
+<div class="head"><span class="num">01</span><h3>Abertura</h3><span class="time">0:00 A 0:12</span><span class="tag cam">Você na câmera</span></div>
+<blockquote class="say"><p>“Minha trajetória sempre foi guiada por curiosidade, criatividade e vontade de evoluir. Da arte manual até a inteligência artificial, tudo foi a mesma paixão: transformar ideias em experiências visuais”</p></blockquote>
+<div class="frames">
+<figure class="fr"><div class="q ph"><span><small>Quadro a gravar</small>Plano aberto na praia ao amanhecer, você de três quartos, de costas para o sol</span></div><figcaption>Começa em silêncio, só o mar e a música</figcaption></figure>
+<figure class="fr"><div class="q" style="background-image:url(img/hero-loop-poster.webp)"><span class="ok">REFERÊNCIA SUA</span></div><figcaption>Close falando para a câmera. Aqui, uma foto sua da capa do site, só como referência de luz e cor</figcaption></figure>
+<figure class="fr"><div class="q ph"><span><small>Quadro a gravar</small>Detalhe: mão na areia ou água, luz âmbar do nascer do sol</span></div><figcaption>Corte de respiro antes do bloco 2</figcaption></figure>
+</div>
+<div class="info"><div><span class="lab">Entra por cima</span><p>Nada de texto no início. A legenda palavra por palavra entra só quando você fala, sem ponto final.</p></div>
+<div><span class="lab">Som</span><p>Mar baixinho, música cinematográfica sobe devagar. Voz em primeiro plano.</p></div>
+<div><span class="lab">Falta gravar</span><ul class="need"><li>Praia de Florianópolis, de manhã cedo</li><li>Fala de 12 s, com 2 ou 3 repetições</li></ul></div></div>
+</section>
+
+<section class="blk" id="b2">
+<div class="head"><span class="num">02</span><h3>Origem</h3><span class="time">0:12 A 0:27</span><span class="tag voz">Voz em estúdio</span></div>
+<blockquote class="say"><p>“Comecei de forma muito manual, com aerografia e peças artesanais, e fui me aprimorando: Design Gráfico, Photoshop e Corel Draw”</p></blockquote>
+<div class="frames">
+<figure class="fr"><div class="q ph"><span><small>Material que falta</small>Foto de uma peça de aerografia</span></div><figcaption>Câmera lenta sobre a pintura, textura em destaque</figcaption></figure>
+<figure class="fr"><div class="q ph"><span><small>Material que falta</small>Desenho ou arte antiga, da época do início no design</span></div><figcaption>Vira a página, passa de manual para digital</figcaption></figure>
+<figure class="fr"><div class="q ph"><span><small>Material que falta</small>Arte gráfica feita em Photoshop ou Corel</span></div><figcaption>Mesma peça, agora na tela</figcaption></figure>
+</div>
+<div class="info"><div><span class="lab">Entra por cima</span><p>Troca de quadro suave (clarão âmbar curto) quando passa do manual para o digital.</p></div>
+<div><span class="lab">Som</span><p>Sua voz em estúdio, limpa. Música segue. Efeito de passagem bem baixo, sem cliques.</p></div>
+<div><span class="lab">Preciso de você</span><ul class="need"><li>2 ou 3 fotos de aerografia</li><li>1 ou 2 artes gráficas antigas</li></ul></div></div>
+</section>
+
+<section class="blk" id="b3">
+<div class="head"><span class="num">03</span><h3>Animação e 3D</h3><span class="time">0:27 A 0:50</span><span class="tag cam">Você na câmera, depois voz</span></div>
+<blockquote class="say"><p>“Descobri o 3D e a animação e mergulhei de vez: ambientes, personagens e criaturas. Sempre fui autodidata e generalista”</p></blockquote>
+<div class="frames">
+<figure class="fr"><div class="q ph"><span><small>Quadro a gravar</small>Você falando, num lugar diferente da praia (trilha, dunas ou Lagoa)</span></div><figcaption>Primeiras palavras na câmera, depois a voz segue por cima dos trabalhos</figcaption></figure>
+<figure class="fr"><div class="q ph"><span><small>Material que falta</small>Projeto 3D: personagem, criatura ou ambiente</span></div><figcaption>Giro ou movimento de câmera, o melhor render</figcaption></figure>
+<figure class="fr"><div class="q ph"><span><small>Material que falta</small>Animação 2D quadro a quadro</span></div><figcaption>Um trecho curto, em loop</figcaption></figure>
+</div>
+<div class="info"><div><span class="lab">Entra por cima</span><p>Os trabalhos entram em tela cheia, com entrada suave. Sem terceiro de nome.</p></div>
+<div><span class="lab">Som</span><p>Voz primeiro, depois música sobe um pouco nos trabalhos. Efeitos suaves e baixos.</p></div>
+<div><span class="lab">Preciso de você</span><ul class="need"><li>2 ou 3 trabalhos em 3D</li><li>1 trecho de animação 2D</li></ul></div></div>
+</section>
+
+<section class="blk" id="b4">
+<div class="head"><span class="num">04</span><h3>Empresas</h3><span class="time">0:50 A 1:22</span><span class="tag cam">Você na câmera, depois voz</span></div>
+<blockquote class="say"><p>“Passei a criar vinhetas, animações e vídeos para empresas e me tornei uma peça importante no setor de vídeo. Vídeo não é só corte: é design sonoro, trilha, ritmo, cor, narrativa e composição cinematográfica”</p></blockquote>
+<div class="frames">
+<figure class="fr"><div class="q" style="background-image:url(img/proj-onibus.webp)"><span class="ok">JÁ TEMOS</span></div><figcaption>Ônibus Elétrico, vídeo seu do YouTube</figcaption></figure>
+<figure class="fr"><div class="q" style="background-image:url(img/proj-arena.webp)"><span class="ok">JÁ TEMOS</span></div><figcaption>Arena Celta, vídeo seu do YouTube</figcaption></figure>
+<figure class="fr"><div class="q" style="background-image:url(img/proj-segredo.webp)"><span class="ok">JÁ TEMOS</span></div><figcaption>O Segredo do Tempo, vídeo seu do YouTube</figcaption></figure>
+<figure class="fr"><div class="q ph"><span><small>Material que falta</small>Vinheta ou motion para empresa</span></div><figcaption>Abre o bloco com ritmo</figcaption></figure>
+<figure class="fr"><div class="q ph"><span><small>Material que falta</small>Vídeo cinematográfico seu</span></div><figcaption>Cor e composição, para a fala de "composição cinematográfica"</figcaption></figure>
+<figure class="fr"><div class="q ph"><span><small>Quadro a gravar</small>Você falando, plano médio, local diferente</span></div><figcaption>Primeiras palavras na câmera, depois a voz</figcaption></figure>
+</div>
+<div class="info"><div><span class="lab">Entra por cima</span><p>Cortes mais rápidos, no ritmo da fala. Na lista (som, trilha, ritmo, cor, narrativa) as palavras-chave aparecem em ouro na legenda.</p></div>
+<div><span class="lab">Som</span><p>Voz forte. Música com mais batida. Efeitos de entrada bem baixos, sem cliques.</p></div>
+<div><span class="lab">Preciso de você</span><ul class="need"><li>2 ou 3 institucionais para empresas</li><li>1 ou 2 vinhetas</li><li>1 ou 2 cinematográficos</li></ul></div></div>
+</section>
+
+<section class="blk" id="b5">
+<div class="head"><span class="num">05</span><h3>Inteligência artificial</h3><span class="time">1:22 A 1:47</span><span class="tag voz">Voz em estúdio</span></div>
+<blockquote class="say"><p>“Hoje aplico minha bagagem de 3D e computação gráfica com inteligência artificial, de um jeito mais prático e rápido, para empresas, publicidade e conteúdo digital”</p></blockquote>
+<div class="frames">
+<figure class="fr"><div class="q ph"><span><small>Material que falta</small>Trabalho seu com IA: imagem ou vídeo</span></div><figcaption>O melhor, ocupando a tela</figcaption></figure>
+<figure class="fr"><div class="q ph"><span><small>Material que falta</small>Segundo trabalho com IA, de outro tipo</span></div><figcaption>Para empresa ou publicidade, se tiver</figcaption></figure>
+<figure class="fr"><div class="q ph"><span><small>Material que falta</small>Antes e depois: 3D tradicional e IA</span></div><figcaption>Se existir, mostra a bagagem somada</figcaption></figure>
+</div>
+<div class="info"><div><span class="lab">Entra por cima</span><p>Entrada mais limpa e moderna. Sem exagero de efeito.</p></div>
+<div><span class="lab">Som</span><p>Voz em estúdio e música crescendo para o fecho.</p></div>
+<div><span class="lab">Preciso de você</span><ul class="need"><li>2 ou 3 trabalhos com IA</li></ul></div></div>
+</section>
+
+<section class="blk" id="b6">
+<div class="head"><span class="num">06</span><h3>Fecho</h3><span class="time">1:47 A 2:00</span><span class="tag voz">Sem fala, só música</span></div>
+<blockquote class="say"><p>A palavra CFDESIGNER nasce baixa e larga e cresce até ocupar a tela, como no fim do seu site. Depois entram nome, função e contato</p></blockquote>
+<div class="frames">
+<figure class="fr"><div class="q ct" style="background-image:url(img/seq1.webp)"><span class="ok">JÁ TEMOS</span></div><figcaption>Começa baixa e larga</figcaption></figure>
+<figure class="fr"><div class="q ct" style="background-image:url(img/seq2.webp)"><span class="ok">JÁ TEMOS</span></div><figcaption>Estica para cima</figcaption></figure>
+<figure class="fr"><div class="q ct" style="background-image:url(img/seq3.webp)"><span class="ok">JÁ TEMOS</span></div><figcaption>Ocupa a tela e fica</figcaption></figure>
+</div>
+<div class="info"><div><span class="lab">Entra por cima</span><p>Carlos Felipe Moura, Video Editor · Motion Designer, e o e-mail. Sem telefone.</p></div>
+<div><span class="lab">Som</span><p>A música chega ao final e some em fade. Um único efeito suave quando a palavra termina de crescer.</p></div>
+<div><span class="lab">Falta</span><ul class="need"><li>Nada de você, usamos a animação que já existe</li></ul></div></div>
+</section>
+
+<section class="sound glass">
+<h2>Som do filme inteiro</h2>
+<ul>
+<li>Música instrumental cinematográfica, uma só faixa, crescendo ao longo dos 2 minutos. Se não tiver uma boa, você me manda sugestões ou pede para eu procurar.</li>
+<li>Efeitos sonoros sempre bem baixos (uns 12 dB abaixo da sua voz) e sem cliques. Só sons suaves.</li>
+<li>Sua voz em estúdio com som limpo, mesma sensação nos trechos em que você aparece na câmera.</li>
+<li>Legenda palavra por palavra, sem ponto final.</li>
+</ul>
+</section>
+
+<section class="ask">
+<h2>Para você decidir</h2>
+<ol>
+<li>A ordem e o tamanho de 2 minutos estão bons?</li>
+<li>Você aparece na câmera em três momentos (blocos 1, 3 e 4). Está bom assim?</li>
+<li>Posso mostrar os projetos que já temos (Ônibus Elétrico, Arena Celta, O Segredo do Tempo) no bloco de empresas?</li>
+<li>Os quadros marcados com borda tracejada são o material que falta: vou trocando conforme você manda.</li>
+</ol>
+</section>
+</main>
+</body>
+</html>
