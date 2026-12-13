@@ -213,6 +213,13 @@ footer .pg{flex-direction:column;gap:18px;align-items:flex-start}
 .cs-body p.cs-t{--b:6px;--y:12px;--st:.008s;--d0:.9s}
 @media(max-width:820px){.servicos{padding:70px 0}.cs-grid{grid-template-columns:1fr;gap:36px}.servicos h2{font-size:32px}.cs-ctrl{margin-top:30px}.cs-vp{height:520px}.cs-slide{width:270px;height:480px;margin-left:-135px;transform:translateX(calc(var(--d,0)*80%)) translateZ(calc(var(--a,0)*-150px)) rotateY(calc(var(--d,0)*-28deg)) scale(calc(1 - var(--a,0)*.05))}.cs-body h3{font-size:26px}.cs-body p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.cs-slide{transition:none}}
+.pin{position:relative}
+.pin .dupla{position:sticky;top:0;z-index:0}
+.pin .processo{position:relative;z-index:2;background:var(--preto)}
+.mo-js .dupla .a,.mo-js .dupla .b{transform:scale(1.12);transition:transform 1.4s var(--mo-ease)}
+.mo-js .dupla.is-in .a,.mo-js .dupla.is-in .b{transform:none}
+.mo-js .dupla svg{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.76,0,.24,1) .3s}
+.mo-js .dupla.is-in svg{clip-path:inset(0)}
 .obra h3 .l{display:block}
 .afirma .foto-w{position:relative;overflow:hidden;aspect-ratio:4/5}
 .afirma .foto-p{position:absolute;inset:0 -7%;will-change:transform}
@@ -253,11 +260,11 @@ footer .pg{flex-direction:column;gap:18px;align-items:flex-start}
 <div class="foto-c" data-reveal="fade" data-delay=".1"><div class="foto-w"><div class="foto-p"><div class="foto"></div></div></div></div></div></div>
 </section>
 
-<div class="dupla" id="atuacao">
+<div class="pin"><div class="dupla" id="atuacao" data-reveal="fade" data-duration="0.3">
 <div class="a"><i></i></div><div class="b"></div>
 <svg viewBox="0 0 1440 860" preserveAspectRatio="none"><line x1="835" y1="0" x2="576" y2="860" stroke="#FF1A1A" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
-<div class="r e"><span class="rotulo">Planta</span><h3>Do desenho</h3></div>
-<div class="r d"><span class="rotulo">Pista pronta</span><h3>à pista</h3></div></div>
+<div class="r e"><span class="rotulo" data-reveal="left" data-delay=".5">Planta</span><h3 data-split="letter" data-delay=".6" style="--mo-stagger:.04s">Do desenho</h3></div>
+<div class="r d"><span class="rotulo" data-reveal="right" data-delay=".8">Pista pronta</span><h3 data-split="letter" data-delay=".9" style="--mo-stagger:.04s">à pista</h3></div></div>
 
 <section class="processo"><div class="pg"><div class="grade">
 <div class="rev"><div class="rotulo" style="color:var(--concreto)">Obra em movimento</div>
@@ -265,7 +272,7 @@ footer .pg{flex-direction:column;gap:18px;align-items:flex-start}
 <p>Escavação, formas, concretagem e a primeira linha na pista pronta: o processo inteiro, registrado na obra.</p></div>
 <div class="tela rev"><video id="vobra" src="../../../clientes/ruaria-skate-parks/entrada/obra-web.mp4" poster="../assets/portfolio/obra-poster.jpg" muted loop playsinline preload="metadata"></video>
 <span class="cant c1"></span><span class="cant c2"></span><span class="cant c3"></span><span class="cant c4"></span><span class="tag rotulo">Obra · 00:30</span><div class="barra"><i id="pobra"></i></div></div>
-</div></div></section>
+</div></div></section></div>
 <section class="tria"><div class="pg"><div class="cab"><div class="rotulo" style="color:var(--azul-gelo)" data-reveal="left">Como projetamos</div><h2 data-split="letter" data-delay=".15" style="--mo-stagger:.014s">Estética, estrutura e utilidade. E uma pista com flow, na medida certa entre cada obstáculo.</h2></div>
 <div class="grade3" data-reveal="fade" data-duration="0.2"><div class="item" data-reveal="up" data-group><span class="n rotulo">01</span><h3 data-split="letter" style="--mo-stagger:.04s" data-delay=".2">Estética</h3><p>Linhas que pertencem ao lugar e à cidade onde a pista será implantada.</p></div><div class="item" data-reveal="up" data-group><span class="n rotulo">02</span><h3 data-split="letter" style="--mo-stagger:.04s" data-delay=".2">Estrutura</h3><p>Planejamento e concepção primeiro; obra executada conforme o projeto.</p></div><div class="item" data-reveal="up" data-group><span class="n rotulo">03</span><h3 data-split="letter" style="--mo-stagger:.04s" data-delay=".2">Utilidade</h3><p>Distâncias adequadas e fluidez para quem anda, do iniciante ao avançado.</p></div></div></div></section>
 <section class="servicos"><div class="pg"><div class="cs-grid"><div class="cs-txt"><div class="rotulo" style="color:var(--concreto);margin-bottom:30px" data-reveal="left">O que fazemos</div><h2 data-split="letter" data-delay=".15" style="--mo-stagger:.015s">Da primeira ideia à entrega da obra, unimos vivência do skate, arquitetura e tecnologia.</h2>
