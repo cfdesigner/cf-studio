@@ -1,0 +1,41 @@
+<!doctype html><meta charset=utf-8>
+<style>html,body{margin:0;background:#080808;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const W=720,H=1280;
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(1);renderer.setSize(W,H);document.body.appendChild(renderer.domElement);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x080808);scene.fog=new THREE.Fog(0x080808,6,18);
+const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(38,W/H,0.1,50);
+// objeto principal: nó em bronze
+const bronze=new THREE.MeshStandardMaterial({color:0xb8924a,metalness:1,roughness:0.22});
+const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1,0.3,320,48,2,3),bronze);scene.add(knot);
+// anel fino em volta
+const ring=new THREE.Mesh(new THREE.TorusGeometry(2.1,0.012,16,200),new THREE.MeshBasicMaterial({color:0xb8924a}));ring.rotation.x=Math.PI/2.4;scene.add(ring);
+const ring2=ring.clone();ring2.scale.setScalar(1.25);ring2.rotation.set(Math.PI/2.9,0.5,0);scene.add(ring2);
+// chão espelhado escuro
+const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({color:0x111111,metalness:0.9,roughness:0.35}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.9;scene.add(floor);
+// partículas
+const N=500,pos=new Float32Array(N*3);let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
+for(let i=0;i<N;i++){const r=2.5+rnd()*5,a=rnd()*6.283;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=-1.5+rnd()*6;pos[i*3+2]=Math.sin(a)*r}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xd9b46a,size:0.035,transparent:true,opacity:0.8}));scene.add(pts);
+const key=new THREE.SpotLight(0xffe2b0,60,20,0.5,0.6);key.position.set(3,5,4);scene.add(key);
+const rim=new THREE.PointLight(0x6a8cff,18,14);rim.position.set(-4,1,-3);scene.add(rim);
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+window.renderAt=(t)=>{
+  const D=10,u=t/D;
+  knot.rotation.y=t*0.55;knot.rotation.x=0.25+Math.sin(t*0.6)*0.18;
+  knot.position.y=Math.sin(t*1.1)*0.12+0.25;
+  ring.rotation.z=t*0.35;ring2.rotation.z=-t*0.25;
+  pts.rotation.y=t*0.06;
+  const a=-0.9+ease(u)*2.4,r=12.5-ease(Math.min(1,u*1.2))*2.2;
+  cam.position.set(Math.sin(a)*r,1.2+ease(u)*0.9,Math.cos(a)*r);cam.lookAt(0,0.2,0);
+  renderer.render(scene,cam);return true;
+};
+window.ready=true;
+</script>
