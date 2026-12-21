@@ -114,6 +114,8 @@
 
 - [ ] **[dono]** Trazer os nomes das próximas skills
 - [ ] **[Claude]** Para cada uma: achar, ver se é gratuita, ler antes de instalar, checar conflito com Remotion/design systems
+- [x] **[Claude]** `remocn` (github.com/Remocn/remocn, MIT, gratuita) instalada em 21/12/2026 como 4 skills: `remocn`, `remocn-video`, `remocn-add`, `remocn-setup` (sem plugin, sem MCP, sem agentes). Aviso de conflito no topo da skill: não misturar com design systems, caixa alta do repositório vale, 60 fps/1280x720 a adaptar
+- [ ] **[dono]** Aprovar a liberação do host `remocn.dev` no ambiente (o catálogo e o `shadcn add` vêm de lá); sem isso a skill não consegue buscar componentes
 
 ### Skill de auditoria de marca
 
