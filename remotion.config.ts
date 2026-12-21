@@ -5,6 +5,7 @@
  * All configuration options: https://remotion.dev/docs/config
  */
 
+import path from "node:path";
 import { Config } from "@remotion/cli/config";
 
 Config.setRspack(true);
@@ -14,3 +15,20 @@ Config.setCrf(14);
 Config.setX264Preset("slow");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+
+// remocn components import each other through the "@/" alias in components.json.
+// Bundlers don't read tsconfig paths, so the alias is resolved here as well.
+const withRemocnAlias = <C extends { resolve?: object }>(config: C): C => ({
+  ...config,
+  resolve: {
+    ...config.resolve,
+    alias: {
+      ...((config.resolve as { alias?: object } | undefined)?.alias ?? {}),
+      "@": path.join(process.cwd(), "src"),
+    },
+  },
+});
+if (typeof Config.overrideBundlerConfig === "function") {
+  Config.overrideBundlerConfig(withRemocnAlias);
+}
+Config.overrideWebpackConfig(withRemocnAlias);

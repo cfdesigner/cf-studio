@@ -116,6 +116,7 @@
 - [ ] **[Claude]** Para cada uma: achar, ver se é gratuita, ler antes de instalar, checar conflito com Remotion/design systems
 - [x] **[Claude]** `remocn` (github.com/Remocn/remocn, MIT, gratuita) instalada em 21/12/2026 como 4 skills: `remocn`, `remocn-video`, `remocn-add`, `remocn-setup` (sem plugin, sem MCP, sem agentes). Aviso de conflito no topo da skill: não misturar com design systems, caixa alta do repositório vale, 60 fps/1280x720 a adaptar
 - [x] Host `remocn.dev` liberado no ambiente `cf-studio` (dono aprovou em 21/12/2026; catálogo responde 200)
+- [x] **[Claude]** Remocn preparado no projeto (alias `@/` em `tsconfig.json` e `remotion.config.ts`, `components.json`) e 3 componentes instalados em `src/components/remocn/` (`kinetic-center-build`, `stat-sequence`, `impact-shake`). Exemplo de referência em `tecnicas/remocn-exemplo/` (MP4 e quadros enviados ao dono). Observações: `ui.shadcn.com` está bloqueado, então os componentes são copiados de `remocn.dev/r/<nome>.json`; `kinetic-center-build` precisa de `color` em fundo escuro e da fonte Geist em `--font-geist-sans`
 
 ### Skill de auditoria de marca
 
