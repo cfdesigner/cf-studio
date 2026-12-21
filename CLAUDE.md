@@ -37,6 +37,7 @@ Leia `PENDENCIAS.md` no começo da sessão e **lembre o dono das pendências abe
 - **Salvar no `main`** (autorizado pelo dono, sem perguntar). Sessões novas podem começar numa branch própria (ex.: `claude/...`): ao concluir o trabalho, mesclar no `main` e dar push, senão ele fica fora do `main` e pode se perder. Ao mesclar, buscar antes o histórico (`git fetch --depth=10 origin main`).
 - **Carrossel e imagens estáticas: sempre a melhor qualidade, em PNG** (`--scale=2.5 --image-format=png`, 2700×3375 para o 4:5 (escala 3 ou maior dá timeout neste ambiente); nunca JPG nem escala menor). Fotos recortadas pelo `scripts/recortar-foto.py`.
 - **Storyboard e guia de produção visuais:** use a receita em `design-systems/cfdesigner/docs/storyboard-visual.md` (linguagem A, tema preto, vidro esfumaçado, quadros desenhados com a folha de personagem do dono). Modelo pronto em `producoes/serie-conteudos-cfdesigner/ep05-ia-vs-tradicional/`.
+- **Ao instalar uma skill, sempre mandar ao dono uma referência visual do que ela produz** (pedido do dono em 21/12/2026): imagem ou vídeo curto (quadro renderizado por mim, ou da galeria oficial), junto do resumo da instalação.
 - **Nunca versionar vídeos** (`out/`, `public/entrada/` são ignorados). Entregar o MP4 na conversa.
 - **Nunca misturar elementos de design systems diferentes** numa peça, a menos que ele peça.
 
