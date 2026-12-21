@@ -1,0 +1,21 @@
+[
+ {"type":"updateFxComposition","compositionId":"main","startTimeMs":0,"durationMs":5000},
+ {"type":"createFxRectLayer","compositionId":"main","layerId":1,"name":"Fundo","insertIndex":0,
+  "activeRange":{"start":0,"duration":5000},
+  "transform":{"anchorPoint":[0,0],"position":[0,0],"scale":[100,100],"rotation":0,"opacity":100},
+  "rect":{"size":[1080,1920],"fillColor":[0.04,0.04,0.05,1]}},
+ {"type":"createFxRectLayer","compositionId":"main","layerId":2,"name":"Linha ambar","insertIndex":0,
+  "activeRange":{"start":0,"duration":5000},
+  "transform":{"anchorPoint":[0,0],"position":[90,930],"scale":[100,100],"rotation":0,"opacity":100},
+  "rect":{"size":[900,6],"fillColor":[0.9,0.62,0.2,1]}},
+ {"type":"createFxTextLayer","compositionId":"main","layerId":3,"name":"Titulo","insertIndex":0,
+  "activeRange":{"start":0,"duration":5000},
+  "transform":{"anchorPoint":[0,0],"position":[90,860],"scale":[100,100],"rotation":0,"opacity":100},
+  "sourceText":{"text":"Skill testada","fontFamily":"Inter","fontStyle":"Bold","fontSize":150,
+   "fillColor":[0.96,0.94,0.9,1],"justification":"left"}},
+ {"type":"createFxTextLayer","compositionId":"main","layerId":4,"name":"Subtitulo","insertIndex":0,
+  "activeRange":{"start":0,"duration":5000},
+  "transform":{"anchorPoint":[0,0],"position":[90,1010],"scale":[100,100],"rotation":0,"opacity":100},
+  "sourceText":{"text":"Tesseract rodando no cf studio","fontFamily":"Inter","fontStyle":"Bold","fontSize":48,
+   "fillColor":[0.9,0.62,0.2,1],"justification":"left"}}
+]

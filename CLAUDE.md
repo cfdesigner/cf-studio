@@ -38,6 +38,8 @@ Leia `PENDENCIAS.md` no começo da sessão e **lembre o dono das pendências abe
 - **Carrossel e imagens estáticas: sempre a melhor qualidade, em PNG** (`--scale=2.5 --image-format=png`, 2700×3375 para o 4:5 (escala 3 ou maior dá timeout neste ambiente); nunca JPG nem escala menor). Fotos recortadas pelo `scripts/recortar-foto.py`.
 - **Storyboard e guia de produção visuais:** use a receita em `design-systems/cfdesigner/docs/storyboard-visual.md` (linguagem A, tema preto, vidro esfumaçado, quadros desenhados com a folha de personagem do dono). Modelo pronto em `producoes/serie-conteudos-cfdesigner/ep05-ia-vs-tradicional/`.
 - **Ao instalar uma skill, sempre gerar e mandar ao dono um VÍDEO curto de referência do que ela produz** (pedido do dono em 21/12/2026; antes bastava imagem): render curto (~8 a 15 s, MP4 leve) feito por mim, com quadros-resumo junto, e o resumo da instalação. Se a skill não gera vídeo, mandar imagem.
+- **Tudo que eu instalar ou criar vai para o repositório `cf-studio` (e para o `main`)**, para o dono usar depois só pedindo (pedido dele em 21/12/2026): skills em `.claude/skills/`, scripts em `scripts/`, projetos de teste em `producoes/`. Binários grandes (ex.: `tsrct`, 165 MB) não entram no Git: guardar um script de instalação em `scripts/` (ex.: `scripts/instalar-tsrct.sh`) e dizer como rodar.
+- **Tesseract (`tsrct`):** numa sessão nova, rodar `bash scripts/instalar-tsrct.sh` antes de usar as skills `tesseract-*`; telemetria sempre desligada.
 - **Nunca versionar vídeos** (`out/`, `public/entrada/` são ignorados). Entregar o MP4 na conversa.
 - **Nunca misturar elementos de design systems diferentes** numa peça, a menos que ele peça.
 
