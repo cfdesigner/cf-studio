@@ -6,6 +6,7 @@ import { GRAFICO_FROTA_FRAMES, GraficoFrota, GraficoFrotaAlpha } from "./eletrop
 import { CarrosselImpacto } from "./carrossel-video-ia/CarrosselImpacto";
 import { CarrosselGeradores3 } from "./carrossel-video-ia/CarrosselGeradores3";
 import { CarrosselClaudeCode, CARROSSEL_H, CARROSSEL_W } from "./carrossel-video-ia/CarrosselClaudeCode";
+import { TESTE_BUEIRO_FRAMES, TesteBueiro } from "./logica-torta-teste/TesteBueiro";
 import { C02_FRAMES, C02Legendas } from "./c02-legendas/C02Legendas";
 import { C02_BROLL_FRAMES, C02Broll } from "./c02-broll/C02Broll";
 import { C02Cena1Teste } from "./c02-broll/TextoAtras";
@@ -183,5 +184,6 @@ export const Producoes: React.FC = () => (
       width={1080}
       height={1920}
     />
+    <Composition id="LogicaTortaTesteBueiro" component={TesteBueiro} durationInFrames={TESTE_BUEIRO_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );

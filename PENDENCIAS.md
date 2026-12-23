@@ -291,3 +291,7 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 ## Regras que valem para tudo
 
 Estão no `CLAUDE.md`: sem ponto final nas legendas, sem barras de REC, visual limpo e premium, aprovar escolhas de estilo antes de renderizar, nunca versionar vídeos.
+
+## Lógica Torta (Shorts 3D)
+
+- [ ] **[dono]** Aprovar o teste de 12 s no visual CFDesigner (`producoes/logica-torta-teste/`) ou dizer o que muda (ex.: mais claro como o vídeo original)
