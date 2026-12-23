@@ -133,3 +133,7 @@ Peça genérica nasce de padrão aplicado sem decisão. Antes de mostrar, confir
 ## Exemplos que renderizam
 
 `CFDesigner-Componentes` (quadro com tudo), `CFDesigner-Legendas-Exemplo`, `CFDesigner-Efeitos-Exemplo`, `CFDesigner-Graficos-Exemplo` (os 5 gráficos, usa imagens de apoio de `public/entrada/`), `CFDesigner-Fundos-Exemplo` (as 6 telas de fundo) e `CFDesigner-Icone-Inclinacao` (amostra da inclinação).
+
+## Shorts 3D com personagem palito
+
+Guia completo (roteiro, câmera, Three.js, personagem 2D, luz e som no visual CFDesigner): `docs/guia-short-3d.md`. Ainda não tem vídeo de exemplo renderizado.
