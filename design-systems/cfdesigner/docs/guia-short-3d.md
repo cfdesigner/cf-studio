@@ -4,7 +4,7 @@
 
 **Como ler**
 - A direção (roteiro, planos, câmera, rig do personagem) vem do guia original. Legendas, transições, som, fecho e ferramenta vêm do CFDesigner e das regras do repositório `cf-studio`.
-- **Quando houver conflito, a ordem é:** 1) seção 10 (regras consolidadas), 2) `design-systems/cfdesigner/DESIGN-SYSTEM.md`, 3) o resto deste guia.
+- **Quando houver conflito, a ordem é:** 1) seção 10 (regras consolidadas), 2) a seção 11 (o que foi testado), 3) `design-systems/cfdesigner/DESIGN-SYSTEM.md`, 4) o resto deste guia.
 - A seção 2 é estudo dos vídeos de referência: serve para câmera, ritmo e encenação. **As cores e transições citadas lá são as das referências, não as nossas.**
 
 ---
@@ -578,7 +578,7 @@ Não usar `tick.wav`, `tick_final.wav` nem `relogio.wav`. Se faltar um som (expl
 - **Master:** `-14 LUFS`, True Peak `≤ -1.5 dBTP`, AAC.
 
 ### 7.4 Motor e render (padrão do repositório: Remotion)
-1. O vídeo é uma composição Remotion em `producoes/<nome>/`, com o 3D dentro de `<ThreeCanvas>` (`@remotion/three`, **a instalar**, na mesma versão do `remotion` do projeto).
+1. O vídeo é uma composição Remotion em `producoes/<nome>/`, com o 3D dentro de `<ThreeCanvas>` (`@remotion/three`, já instalado, na mesma versão do `remotion` do projeto).
 2. **Todo movimento sai de `useCurrentFrame()`**. Não usar `useFrame`, `THREE.Clock`, `THREE.Timer` nem `Math.random()` (usar `random()` do Remotion).
 3. Legendas, gráficos e transições são os componentes React do CFDesigner, por cima do canvas.
 4. Motion blur, se precisar, só `HtmlInCanvasMotionBlur`.
@@ -710,7 +710,7 @@ Antes de considerar qualquer Short finalizado, passar rigorosamente por todos os
 ### C. Visual, Iluminação e Híbrido 3D + 2D
 - [ ] **Cores vivas** nos cenários (seção 5.1); âmbar do CFDesigner só em legendas e transições.
 - [ ] **Fonte prática visível** ou motivada em cada cenário (janela com god ray, arandela, tocha, disco solar).
-- [ ] **Contornos pretos `#050607` consistentes** no cenário 3D (Inverted Hull + `LineSegments2` de espessura real) e nos personagens 2D.
+- [ ] **Contornos pretos `#050607` consistentes** no cenário 3D (casca invertida, seção 11.3) e nos personagens 2D.
 - [ ] **Personagens 2D perfeitamente ancorados no 3D:** `alphaTest: 0.5` (sem artefatos de transparência atrás de móveis), `customDepthMaterial` (sombra projetada fiel) e `ContactShadow` sob os pés.
 - [ ] **Trocas de expressão em passo discreto** (`step`) com micro *squash & stretch* de 4 frames + animação corporal 2D "em dois" (`15 fps`).
 
@@ -724,7 +724,7 @@ Antes de considerar qualquer Short finalizado, passar rigorosamente por todos os
 - [ ] Definir `texture.colorSpace = THREE.SRGBColorSpace` em toda textura de cor (incluindo `CanvasTexture`), e manter linear em `gradientMap` / mapas escalares.
 - [ ] Intensidades de `PointLight` e `SpotLight` em **candelas** (`80–600`), nunca `1–3`.
 - [ ] `EffectComposer` criado com `WebGLRenderTarget` `HalfFloatType` + `samples: 4` (MSAA) e `OutputPass` sempre como último pass.
-- [ ] Usar `Line2` / `LineSegments2` de `three/addons/lines/` para contornos grossos (nunca `LineBasicMaterial({ linewidth })`).
+- [ ] Contornos por casca invertida; nunca `LineBasicMaterial({ linewidth })`.
 - [ ] Chamar `dispose()` em geometrias, materiais e texturas ao descarregar cenas entre atos para não vazar memória GPU durante a renderização de 1.950 frames.
 - [ ] Testar frames-chave visualmente via Playwright (`webapp-testing`) antes do render completo (`npx remotion still`).
 
@@ -742,3 +742,172 @@ Juntam as versões v2, v3 e o resumo do guia original. **Valem sobre qualquer n�
 6. **Mascote v2 de corpo inteiro, nas cores originais:** cabeça branco-gelo, cabelo castanho-escuro com topete, olho esquerdo semicerrado e direito aberto com brilho, sorriso torto com covinha, **camisa azul royal com gola V, gravata azul-marinho, cinto escuro com fivela dourada**, perninhas de palito, luvas e sapatos escuros, mais um acessório por cenário. Referência: `producoes/logica-torta-teste/referencia-mascote.jpg`.
 7. **Zonas:** ação entre 15% e 68% da altura, sem tampar o rosto; legendas até 75%; topo, rodapé e margem direita livres para a interface do app.
 8. **Visual, legendas, transições e som:** seções 4.4, 5.1 e 7.
+
+---
+
+## 11. Padrão validado no teste (usar como ponto de partida)
+
+Testado e renderizado em 12,4 s: `producoes/logica-torta-teste/`. **Onde esta seção divergir dos exemplos das seções 6 e 7.1, vale esta.**
+
+### 11.1 Aparência
+- **Cenários em cores vivas** (seção 5.1). Do CFDesigner: legendas, `VarreduraAmbar` e som.
+- **Vinheta leve** por cima do canvas (camada CSS, até 30% nas bordas). Sem `EffectComposer`, bloom ou desfoque: não foram precisos.
+- **Contorno** `#050607` em tudo; anel âmbar no chão destaca o objeto-chave.
+- **Legendas:** componente `Legendas` sem alteração (2 linhas, palavra falada em âmbar, base em 24% do rodapé). O personagem e o objeto-chave ficam acima desse bloco.
+
+### 11.2 Ritmo e câmera
+- Takes de **1,7 a 2,3 s**, um movimento por take (ponto A → ponto B), ângulo diferente do anterior.
+- Sequência que funcionou: plano aberto com o mascote → visão de cima do objeto → frente com a reação → `VarreduraAmbar` → sala (aberto, close, afastando).
+- Objeto citado aparece **no instante da palavra** (a tampa quadrada entra em "quadrada?").
+- Conferir um quadro de cada take antes do render: cabeça cortada e legenda sobre o objeto foram os dois erros do primeiro corte.
+
+### 11.3 Peças 3D (toon, contorno e câmera)
+```tsx
+const degraus = (() => {
+  const t = new THREE.DataTexture(
+    new Uint8Array([95, 165, 225, 255]),
+    4,
+    1,
+    THREE.RedFormat,
+  );
+  t.minFilter = THREE.NearestFilter;
+  t.magFilter = THREE.NearestFilter;
+  t.needsUpdate = true;
+  return t;
+})();
+
+type V3 = [number, number, number];
+
+const Toon: React.FC<{ cor: string }> = ({ cor }) => (
+  <meshToonMaterial color={cor} gradientMap={degraus} />
+);
+
+/** Caixa com contorno escuro (casca invertida). */
+const Bloco: React.FC<{
+  t: V3;
+  p: V3;
+  cor: string;
+  r?: V3;
+  traco?: number;
+}> = ({ t, p, cor, r, traco = 0.018 }) => (
+  <group position={p} rotation={r}>
+    <mesh castShadow receiveShadow>
+      <boxGeometry args={t} />
+      <Toon cor={cor} />
+    </mesh>
+    {traco > 0 ? (
+      <mesh>
+        <boxGeometry
+          args={[t[0] + traco * 2, t[1] + traco * 2, t[2] + traco * 2]}
+        />
+        <meshBasicMaterial color={TRACO} side={THREE.BackSide} />
+      </mesh>
+    ) : null}
+  </group>
+);
+
+const Cilindro: React.FC<{
+  raio: number;
+  alt: number;
+  p: V3;
+  cor: string;
+  r?: V3;
+  traco?: number;
+}> = ({ raio, alt, p, cor, r, traco = 0.02 }) => (
+  <group position={p} rotation={r}>
+    <mesh castShadow receiveShadow>
+      <cylinderGeometry args={[raio, raio, alt, 64]} />
+      <Toon cor={cor} />
+    </mesh>
+    <mesh>
+      <cylinderGeometry
+        args={[raio + traco, raio + traco, alt + traco * 2, 64]}
+      />
+      <meshBasicMaterial color={TRACO} side={THREE.BackSide} />
+    </mesh>
+  </group>
+);
+
+/** Um movimento de câmera por take, sempre andando (ponto A até ponto B). */
+const Camera: React.FC<{
+  frame: number;
+  dur: number;
+  de: V3;
+  ate: V3;
+  alvoDe: V3;
+  alvoAte?: V3;
+  fov?: number;
+}> = ({ frame, dur, de, ate, alvoDe, alvoAte = alvoDe, fov = 42 }) => {
+  const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
+  useLayoutEffect(() => {
+    const k = interpolate(frame, [0, dur], [0, 1], {
+      easing: Easing.bezier(0.3, 0.1, 0.4, 1),
+      extrapolateRight: "clamp",
+    });
+    const mix = (a: V3, b: V3) => a.map((v, i) => v + (b[i] - v) * k) as V3;
+    camera.fov = fov;
+    camera.position.set(...mix(de, ate));
+    camera.lookAt(...mix(alvoDe, alvoAte));
+    camera.updateProjectionMatrix();
+  });
+  return null;
+};
+```
+
+### 11.4 Palco, transição e áudio
+```tsx
+const Palco: React.FC<{ Cena: React.FC<{ frame: number }> }> = ({ Cena }) => {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  return (
+    <AbsoluteFill>
+      <ThreeCanvas
+        width={width}
+        height={height}
+        shadows="percentage"
+        gl={{ antialias: true }}
+        camera={{ fov: 42, near: 0.1, far: 80 }}
+      >
+        <Cena frame={frame} />
+      </ThreeCanvas>
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 45%, rgba(11,12,14,0) 68%, rgba(11,12,14,.3) 100%)",
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+const TesteBueiro: React.FC = () => (
+  <AbsoluteFill style={{ background: c.void }}>
+    <Sequence durationInFrames={CORTE + 20}>
+      <Palco Cena={Rua} />
+    </Sequence>
+    <Sequence from={CORTE}>
+      <VarreduraAmbar>
+        <Palco Cena={Sala} />
+      </VarreduraAmbar>
+    </Sequence>
+    <Legendas captions={fala} />
+    <Html5Audio src={staticFile("entrada/bueiro/voz.wav")} />
+  </AbsoluteFill>
+);
+```
+
+### 11.5 Mascote
+- Desenhado em `<canvas>` 512×1024 e usado como textura num plano 1:2, pivô nos pés. Código completo: `producoes/logica-torta-teste/mascote.tsx`.
+- Material `meshBasicMaterial` com `toneMapped={false}` (as cores saem iguais à referência), `alphaTest` e `customDepthMaterial` para a sombra.
+- Braços e pernas pretos com um filete branco por fora, para não sumirem em fundo escuro.
+- Animação em 15 fps e um pulinho de entrada nos primeiros 8 frames de cada take.
+- Poses prontas: `cintura`, `duvida`, `lampada`, `queixo`. Caras: `maroto`, `preocupado`, `feliz`.
+
+### 11.6 Legendas e render
+- Transcrever a narração, **revisar a grafia** ("bueiro", "por que") e tirar pontos finais.
+- Áudio final medido: −14,4 LUFS, pico −1,5 dBFS.
+- Cada produção tem um `entrada.tsx` próprio, para renderizar sem depender da mídia das outras:
+```bash
+npx remotion render producoes/<nome>/entrada.tsx <id> out/<nome>.mp4 --gl=angle --browser-executable=/opt/pw-browsers/chromium
+```
+
