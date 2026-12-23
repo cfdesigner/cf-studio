@@ -1,4 +1,4 @@
-# Teste Lógica Torta (visual CFDesigner)
+# Teste Lógica Torta (cores vivas, acabamento CFDesigner)
 
 Abertura de 12,4 s do vídeo do bueiro, refeita em Remotion + Three.js. Guia: `design-systems/cfdesigner/docs/guia-short-3d.md`.
 

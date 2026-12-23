@@ -1,9 +1,9 @@
-# Guia Mestre: Shorts 3D + Personagens Palito 2D, visual CFDesigner
+# Guia Mestre: Shorts 3D + Personagens Palito 2D (cores vivas, acabamento CFDesigner)
 
-> Shorts verticais (9:16, 30 fps) com cenário 3D estilizado, personagem palito 2D e o visual do design system **CFDesigner**: cinema escuro, contido, com um único ponto de luz dourada.
+> Shorts verticais (9:16, 30 fps) com cenário 3D estilizado em **cores vivas** e personagem palito 2D. Do design system **CFDesigner** vêm as legendas, as transições, o som e o acabamento.
 
 **Como ler**
-- A direção (roteiro, planos, câmera, rig do personagem) vem do guia original. Visual, legendas, transições, som, fecho e ferramenta vêm do CFDesigner e das regras do repositório `cf-studio`.
+- A direção (roteiro, planos, câmera, rig do personagem) vem do guia original. Legendas, transições, som, fecho e ferramenta vêm do CFDesigner e das regras do repositório `cf-studio`.
 - **Quando houver conflito, a ordem é:** 1) seção 10 (regras consolidadas), 2) `design-systems/cfdesigner/DESIGN-SYSTEM.md`, 3) o resto deste guia.
 - A seção 2 é estudo dos vídeos de referência: serve para câmera, ritmo e encenação. **As cores e transições citadas lá são as das referências, não as nossas.**
 
@@ -13,8 +13,8 @@
 
 ### 1.1 O que define esse estilo visual e narrativo
 Híbrido `cg_3d` + `anim_2d` + legendas:
-- **Cenário 3D estilizado (toon / low-poly):** geometria limpa, 3 a 4 faixas de luz, contornos quase pretos. **Escuro: 70% ou mais do quadro em sombra**, com a luz desenhando o assunto.
-- **Personagem palito 2D dentro do espaço 3D:** cabeça oval branco-gelo, roupa em petróleo, braços e pernas finos, expressões em troca instantânea, com profundidade, oclusão e sombra projetada.
+- **Cenário 3D estilizado (toon / low-poly):** geometria limpa, 3 a 4 faixas de luz, contornos quase pretos, **cores vivas e saturadas**, cena bem iluminada.
+- **Personagem palito 2D dentro do espaço 3D:** cabeça oval branco-gelo, camisa azul royal, braços e pernas finos, expressões em troca instantânea, com profundidade, oclusão e sombra projetada.
 - **Câmera de cinema:** trilho e grua dentro do cenário, paralaxe em 3 camadas.
 - **Edição seca:** corte seco como padrão, fade curto e os efeitos aprovados do CFDesigner nas mudanças de etapa.
 
@@ -178,34 +178,19 @@ Nunca usar transição luminosa atrás de texto, nem empilhar efeito âmbar com 
 
 ## 5. Direção de Arte, Iluminação e Paleta de Cores
 
-### 5.1 Cor e luz (CFDesigner)
+### 5.1 Cor e luz (cores vivas)
 
-**Paleta única**
-| Token | Hex | Onde entra no 3D |
-|---|---|---|
-| `void` | `#0b0c0e` | fundo, céu noturno, neblina |
-| `surface` | `#16181c` | paredes e piso em sombra |
-| `surfaceRaised` | `#202329` | móveis e volumes |
-| `line` | `#2e3238` | arestas secundárias, rejuntes |
-| `ink` | `#eef2f5` | cabeça do personagem, papéis, texto |
-| `inkMuted` | `#9aa3ad` | metal e texto de apoio |
-| `petrol` | `#0f4c5c` | roupa, paredes de destaque, luz de preenchimento |
-| `petrolText` | `#7cbccb` | recorte frio de borda |
-| `bronze` | `#8a6a2a` | madeira, molduras, fios |
-| `amber` | `#d9a441` | **a luz da cena** e o objeto-chave |
+A paleta dos cenários **não** segue o CFDesigner (decisão do dono): é viva e muda com o lugar. O âmbar do CFDesigner fica nas legendas e nas transições.
 
-Proporção por quadro: 80% `void`/`surface`, 15% `petrol`, 5% `amber`. Sem roxo, neon ou gradiente colorido na interface e nos objetos. `#ff5a5f` só em alerta ou erro.
-
-**Cada cena tem 1 fonte prática âmbar visível** (janela, arandela, abajur, tela, fogo, sol baixo).
-
-| Preset | Uso | Luz principal | Ambiente | Prática / fundo |
+| Cenário | Céu / fundo | Volumes | Destaques | Luz |
 |---|---|---|---|---|
-| **1. Sala com feixe** | escritório, explicação | `#eef2f5`, 1.2, lateral alta | Sky `#1b3a44`, Ground `#0b0c0e`, 0.7 | feixe âmbar `#d9a441` (opacidade 0.22) |
-| **2. Noite com 1 fonte** | suspense, solidão | `#7cbccb`, 0.7 | Sky `#0f4c5c`, Ground `#0b0c0e`, 0.5 | `PointLight` `#e2b45a`, 180–320 cd; `FogExp2(#0b0c0e, 0.015)` |
-| **3. Contraluz dourada** | clímax, grandiosidade | `#d9a441`, 3.0, baixa no horizonte | Sky `#8a6a2a`, Ground `#0d2a31`, 0.7 | disco solar `#e2b45a`; céu `#0b0c0e` → `#0d2a31` → `#8a6a2a` |
-| **4. Dia contido** | rua, obra, externa | `#eef2f5`, 2.0, 45° | Sky `#7cbccb`, Ground `#2a2112`, 0.8 | céu `#0f4c5c` → `#9aa3ad`, detalhes em bronze |
+| **Rua de dia** | `#5cc8ff` | asfalto `#454b55`, calçada `#d9dee6` | prédios `#e8437a` `#1fb574` `#2f6fe0` `#f08a2c` `#7a52d6`; carros `#e0232f` `#f5c518`; faixa `#ffd21f` | hemisférica `#dff3ff` 1.7 + sol `#fff4dc` 2.2 |
+| **Escritório / sala** | `#8fd9ff` | piso `#c9a06a`, mesa `#b86a2c`, parede `#f2f4f8` | telas `#4fc3f0`, abajur `#ffc93c` | hemisférica `#eaf6ff` 1.6 + principal `#fff4dc` 1.6 |
+| **Noite** | azul índigo `#14245a` → laranja no horizonte | prédios escuros com janelas amarelas | placas e objetos saturados | 1 fonte quente forte |
+| **Subsolo / interior de mecanismo** | vermelho ou âmbar intenso | tijolo saturado | linhas de medida claras | luz vinda de baixo |
 
-**Legibilidade no escuro:** contorno preto some contra `void`. Dar ao personagem e ao objeto-chave uma **luz de recorte** (atrás e de lado, âmbar ou `petrolText`) e manter o rosto sempre como o ponto mais claro do quadro, junto com o objeto-chave.
+- Contraste alto entre personagem e fundo; o objeto-chave tem a cor mais forte do quadro ou um anel amarelo em volta.
+- Vinheta leve (até 30% nas bordas), sem escurecer a cena.
 
 ### 5.2 Regras Técnicas de Iluminação em Three.js r186
 1. **Unidades Físicas Reais (r186):**
@@ -216,7 +201,7 @@ Proporção por quadro: 80% `void`/`surface`, 15% `petrol`, 5% `amber`. Sem roxo
    - Ajuste o frustum da `DirectionalLight` bem justo ao cenário (`left/right/top/bottom` entre `-12` e `12` em interiores; para paisagens grandes como a ponte/exército, use `SunLight` de `three/addons/lights/SunLight.js` com sombras em cascata automáticas!).
    - `dirLight.shadow.mapSize.set(2048, 2048);`
    - `dirLight.shadow.normalBias = 0.02; dirLight.shadow.bias = -0.0001;`
-   - `dirLight.shadow.intensity = 0.65;` — **truque fundamental do estilo:** sombras nunca ficam pretas chapadas, deixando a cor da `HemisphereLight` tingir a sombra de petróleo!
+   - `dirLight.shadow.intensity = 0.65;` — **truque fundamental do estilo:** sombras nunca ficam pretas chapadas, deixando a cor da `HemisphereLight` tingir a sombra com a cor do céu do cenário!
 3. **Feixe de Luz Volumétrica Falsa (Fake God Rays):**
    - Crie uma geometria de prisma/cone trapezoidal partindo da janela/sol com `ShaderMaterial` customizado:
      - Atenuação suave ao longo da distância (`smoothstep(1.0, 0.0, vUv.y)`),
@@ -253,7 +238,7 @@ Para alcançar o visual de ilustração 3D dos vídeos sem pesar na GPU nem perd
    }
    ```
    - **Texturas Procedurais de Canvas 2D (o segredo da riqueza visual!):** Em vez de cores chapadas sem vida, gere texturas 512×512 em Canvas 2D com leve variação tonal e linhas desenhadas à mão:
-     - Parede de blocos petróleo com rejuntes `#2e3238` levemente irregulares,
+     - Parede de blocos coloridos com rejuntes escuros levemente irregulares,
      - Madeira com veios desenhados (mesa do chefe, carroça medieval),
      - Pedra de castelo com blocos e ranhuras sutis,
      - Asfalto/terra com grãos estilizados,
@@ -364,7 +349,7 @@ Todas as expressões trocam em **1 frame** (interpolação `step`), acompanhadas
 | `smug` | Semicerrados confiantes | Uma erguida, outra baixa | Sorriso torto lateral | — | Arrogância (imperador, engenheiro) |
 | `crying_laugh` | Arcos `> <` espremidos | Inclinadas | Boca aberta rindo | **Gotas de lágrima em `#7cbccb` voando** | Zombaria da corte |
 | `chill_shades` | **Óculos escuros pretos com reflexo diagonal branco** | Relaxadas | Sorriso sereno | Guarda-chuvinha de drink | "Férias no trabalho" |
-| `dead_inside` | Pontinhos minúsculos sem brilho | Retas baixas | Traço reto | Sombra vertical petróleo no topo da testa | Desespero silencioso (final de `Japan`) |
+| `dead_inside` | Pontinhos minúsculos sem brilho | Retas baixas | Traço reto | Sombra vertical azulada no topo da testa | Desespero silencioso (final de `Japan`) |
 
 #### Código Base da Classe `StickCharacter2D` (Three.js r186)
 
@@ -376,8 +361,8 @@ export class StickCharacter2D extends THREE.Group {
     super();
     this.config = {
       height: 1.75,
-      shirtColor: "#0f4c5c",
-      tieColor: "#8a6a2a",
+      shirtColor: "#3d8bf2",
+      tieColor: "#1e3a78",
       hairStyle: "parted", // "parted" | "slick_gray" | "bun" | "emperor_hat" | "cap"
       hairColor: "#16181c",
       headColor: "#eef2f5",
@@ -549,7 +534,7 @@ composer.setSize(width, height);
 
 composer.addPass(new RenderPass(scene, camera));
 
-// 1. Bloom seletivo suave (só as fontes âmbar; acabamento com vinheta preta e granulado ~6%, nunca sobre texto pequeno)
+// 1. Bloom seletivo suave (só sol, lâmpadas e telas; vinheta leve)
 const bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 0.32, 0.35, 0.88);
 composer.addPass(bloomPass);
 
@@ -558,7 +543,7 @@ const bokehPass = new BokehPass(scene, camera, { focus: 3.0, aperture: 0.0018, m
 bokehPass.enabled = false;
 composer.addPass(bokehPass);
 
-// 3. Pass customizado de acabamento: Vinheta sutil + Grade Âmbar/Petróleo + fade entre cenas
+// 3. Pass customizado de acabamento: Vinheta sutil + cor viva + fade entre cenas
 const finishPass = new ShaderPass(FinishGradeShader);
 composer.addPass(finishPass);
 
@@ -723,7 +708,7 @@ Antes de considerar qualquer Short finalizado, passar rigorosamente por todos os
 - [ ] **Regra dos 180° preservada** em todas as sequências de deslocamento.
 
 ### C. Visual, Iluminação e Híbrido 3D + 2D
-- [ ] **Paleta CFDesigner:** 80% escuro, 15% petróleo, 5% âmbar, sem roxo nem neon.
+- [ ] **Cores vivas** nos cenários (seção 5.1); âmbar do CFDesigner só em legendas e transições.
 - [ ] **Fonte prática visível** ou motivada em cada cenário (janela com god ray, arandela, tocha, disco solar).
 - [ ] **Contornos pretos `#050607` consistentes** no cenário 3D (Inverted Hull + `LineSegments2` de espessura real) e nos personagens 2D.
 - [ ] **Personagens 2D perfeitamente ancorados no 3D:** `alphaTest: 0.5` (sem artefatos de transparência atrás de móveis), `customDepthMaterial` (sombra projetada fiel) e `ContactShadow` sob os pés.
@@ -754,6 +739,6 @@ Juntam as versões v2, v3 e o resumo do guia original. **Valem sobre qualquer n�
 3. **Takes:** nenhum passa de 3 s (ideal 1,8 a 2,4 s; closes e impactos até 2 s); 28 a 35 cortes. Nunca repetir enquadramento em takes seguidos.
 4. **Sempre em movimento:** câmera, objetos ligados à fala e o mascote atuando (parado só em pausa dramática).
 5. **Cenário 3D real e distinto a cada ideia.** Proibido "corredor + placa + boneco de frente". O estudo da seção 2 mostra planos longos; aqui eles são quebrados em takes curtos.
-6. **Mascote v2 de corpo inteiro, nas cores CFDesigner:** cabeça branco-gelo, cabelo castanho-escuro com topete, olho esquerdo semicerrado e direito aberto com brilho, sorriso torto com covinha, **camisa petróleo com gola V, gravata bronze, cinto escuro com fivela âmbar**, perninhas de palito, luvas e sapatos escuros, mais um acessório por cenário.
+6. **Mascote v2 de corpo inteiro, nas cores originais:** cabeça branco-gelo, cabelo castanho-escuro com topete, olho esquerdo semicerrado e direito aberto com brilho, sorriso torto com covinha, **camisa azul royal com gola V, gravata azul-marinho, cinto escuro com fivela dourada**, perninhas de palito, luvas e sapatos escuros, mais um acessório por cenário. Referência: `producoes/logica-torta-teste/referencia-mascote.jpg`.
 7. **Zonas:** ação entre 15% e 68% da altura, sem tampar o rosto; legendas até 75%; topo, rodapé e margem direita livres para a interface do app.
 8. **Visual, legendas, transições e som:** seções 4.4, 5.1 e 7.

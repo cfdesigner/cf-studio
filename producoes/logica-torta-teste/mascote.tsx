@@ -1,4 +1,4 @@
-// Mascote Lógica Torta (personagem palito 2D) nas cores CFDesigner, desenhado em canvas e posto na cena 3D.
+// Mascote Lógica Torta (personagem palito 2D) nas cores da referência do dono, desenhado em canvas e posto na cena 3D.
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { c, TRACO } from "./motor";
@@ -48,7 +48,7 @@ function desenha(
   ) => forma(fill, () => g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2), w);
   // filete claro por fora do traço, para o palito não sumir no fundo escuro
   const membro = (pts: number[]) => {
-    linha(pts, 34, "rgba(226,180,90,.55)");
+    linha(pts, 34, "rgba(255,255,255,.35)");
     linha(pts, 24);
   };
 
@@ -84,11 +84,11 @@ function desenha(
   if (pose !== "queixo") membro(dir);
 
   // tronco
-  forma("#0f4c5c", () =>
+  forma("#3d8bf2", () =>
     g.roundRect(180, 480 + y, 152, 300 - y, [66, 66, 40, 40]),
   );
   forma(
-    "#165e70",
+    "#5aa0ff",
     () => {
       g.moveTo(204, 488 + y);
       g.lineTo(256, 540 + y);
@@ -98,7 +98,7 @@ function desenha(
     8,
   );
   forma(
-    "#165e70",
+    "#5aa0ff",
     () => {
       g.moveTo(308, 488 + y);
       g.lineTo(256, 540 + y);
@@ -108,7 +108,7 @@ function desenha(
     8,
   );
   forma(
-    "#8a6a2a",
+    "#1e3a78",
     () => {
       g.moveTo(242, 534 + y);
       g.lineTo(270, 534 + y);
@@ -119,7 +119,7 @@ function desenha(
     8,
   );
   forma("#16181c", () => g.rect(182, 726, 148, 30), 7);
-  forma(c.amber, () => g.roundRect(238, 723, 36, 36, 6), 7);
+  forma("#f5b921", () => g.roundRect(238, 723, 36, 36, 6), 7);
 
   // cabeça
   const hy = 310 + y;

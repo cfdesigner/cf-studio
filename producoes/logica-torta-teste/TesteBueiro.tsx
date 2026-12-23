@@ -1,4 +1,4 @@
-// Teste de estilo (Short 3D Lógica Torta no visual CFDesigner): a abertura do vídeo do bueiro, com a narração original.
+// Teste de estilo (Short 3D Lógica Torta: cores vivas, legendas e transições do CFDesigner): a abertura do vídeo do bueiro, com a narração original.
 import React from "react";
 import {
   AbsoluteFill,
@@ -35,7 +35,7 @@ const Palco: React.FC<{ Cena: React.FC<{ frame: number }> }> = ({ Cena }) => {
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(ellipse at 50% 45%, rgba(11,12,14,0) 52%, rgba(11,12,14,.7) 100%)",
+            "radial-gradient(ellipse at 50% 45%, rgba(11,12,14,0) 68%, rgba(11,12,14,.3) 100%)",
         }}
       />
     </AbsoluteFill>

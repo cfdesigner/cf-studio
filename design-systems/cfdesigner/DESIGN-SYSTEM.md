@@ -136,4 +136,4 @@ Peça genérica nasce de padrão aplicado sem decisão. Antes de mostrar, confir
 
 ## Shorts 3D com personagem palito
 
-Guia completo (roteiro, câmera, Three.js, personagem 2D, luz e som no visual CFDesigner): `docs/guia-short-3d.md`. Exemplo que renderiza: `producoes/logica-torta-teste/`.
+Guia completo (roteiro, câmera, Three.js, personagem 2D; cenários em cores vivas, com legendas, transições e som do CFDesigner): `docs/guia-short-3d.md`. Exemplo que renderiza: `producoes/logica-torta-teste/`.
