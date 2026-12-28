@@ -66,7 +66,7 @@ Ficha `sombra-e-lampada` (rascunho) e três prompts em `PROMPTS-TESTE.md`. Leitu
 
 ### Resultado dos testes (28/12/2026)
 Imagens do dono em `referencias/`. As três parecem do mesmo filme; a ficha funciona. Aguardando o "aprovado" do dono.
-- **01 mão e peça:** serve de primeiro quadro. Estava mais clara que as outras (mediana de luz 68, contra 30 e 22): escurecer na edição (gama ~1,28, bordas mais escuras, foco na mão; mediana cai para 29). Espaço livre acima da ranhura para "2026"
+- **01 mão e peça (versão final, trocada pelo dono em 28/12/2026):** primeiro quadro. Terno e gravata vermelha comprida aparecem inteiros, sem rosto; a peça tem cara de pedra antiga e rachada, e as próximas peças gigantes seguem esse material. Mais clara que as outras (mediana 92): na edição, gama ~1,4 e bordas escuras (cai para 34) e apagar a luz branca acesa atrás do ombro. Espaço livre acima da ranhura para "2026"
 - **02 mesa:** apagar a luz acesa no fim da rua (contradiz o apagão) e pôr a xícara do teste 03 na mesa. Clarear de leve (gama ~0,86)
 - **03 café:** pronta. É a mesma xícara que deve aparecer na 02
 - **Continuidade:** a senhora de cabelo prateado preso e vestido florido é a protagonista; a partir da 02 aprovada, gerar o plano próximo dela para as cenas 14–19 s
