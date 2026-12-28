@@ -117,3 +117,8 @@ Passou em 7 de 8. Ponto mais fraco: a 8 ("só o dono poderia ter feito?"). Quem 
 - Anos, mapa e frase: `trechos.py` + `rastro.py`. Som: `mixar_final.py`. Montagem: `montar_final.sh` (cenas 1, 4 e 5 vêm de `abertura_mapa.py`, `vapor.py` e `sombra_mesa.py`)
 - Batida da pedra em 21,69 s, junto com a palavra CUBA. Na cena 6, o som dos dedos é o original do vídeo, por estar em sincronia
 - Falta: aprovação do dono
+
+## Versão 2, dinâmica (28/12/2026)
+- O dono reprovou a edição da v1: "faltou muita dinâmica, tá muito paradão" e "faltou som, tá muito sem graça". **Aprendizado: planos curtos, câmera sempre em movimento e som do primeiro ao último quadro; nada de plano de 3 s travado com fusão**
+- 16,4 s, 27 planos, cortes na batida (0,595 s). Lista de planos em `ritmo.py`, imagem em `montar_ritmo.py`, som em `som_ritmo.py` (graves, passagens de ar e subidas sintetizados, sem gastar crédito)
+- Falta: aprovação do dono
