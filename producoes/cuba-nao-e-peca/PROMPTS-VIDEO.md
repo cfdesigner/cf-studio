@@ -15,7 +15,7 @@ Low angle, locked-off camera with only a very slight tremor. From the very first
 Imagem: `partidas/cena-2-fila.png` · 5 s
 
 ```
-The colossal stone tiles fall like dominoes toward the right, one pushing the next, slow and extremely heavy, each impact raising a thick wave of dust from the floor. The camera slides slowly to the right at floor level, following the fall, with a small shake on each impact. Each giant stone tile is one solid, rigid, unbreakable block that moves as a single piece and keeps its exact shape and surface from the first to the last frame. Photorealistic, cinematic, real weight and physics. The stone surfaces stay completely blank: no text, no numbers, no symbols, no dots. No new people or objects appear. No cuts, no music.
+Locked-off camera at floor level. Exactly three colossal stone domino tiles, and there are exactly three from the first to the last frame. The fall is already happening in the first frame. The tile on the right drops first and slams flat on the floor. Then the middle tile falls the same way and lands on top of it. Then the left tile follows and lands on the other two. Each fall is heavy and continuous, toward the right, and each impact raises a low wave of dust and a small camera shake. The shot ends with the three tiles lying down, overlapped, and the dust hanging in the light. Each giant stone tile is one solid, rigid, unbreakable block that moves as a single piece and keeps its exact shape and surface from the first to the last frame. Photorealistic, cinematic, real weight and physics. The stone surfaces stay completely blank: no text, no numbers, no symbols, no dots. No new people or objects appear. No cuts, no music.
 ```
 
 ## Cena 3: A mesa
