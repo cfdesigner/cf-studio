@@ -53,10 +53,13 @@ def peca(bg,quad,lado,t,cor,b,il=False):
     s=warp(s,quad); bg.paste(s,(0,0),s)
 # abertura: fila atras da peca principal (recorta a peca da frente por cima)
 f0=f1.copy()
-for x,yt,l,b in ((1085,900,70,.22),(1030,760,95,.3),(950,590,130,.4)):
-    peca(f0,[(x-l,yt+40),(x+l*.6,yt),(x+l*1.1,1950),(x-l*.2,1950)],[(x+l*.6,yt),(x+l*.85,yt+30),(x+l*1.35,1950),(x+l*1.1,1950)],None,GELO,b)
+fila=Image.open(R/'05-fila-teste.webp').convert('RGB').crop((729,560,1091,1500)); k=1.62; fila=fila.resize((round(362*k),round(940*k)),Image.LANCZOS) # fila real, da imagem gerada pelo dono
+fa=np.asarray(fila,float)/255; fa=np.clip(fa**1.5*np.array([.95,.98,.95])*.62,0,1); fila=Image.fromarray((fa*255).astype('uint8'))
+fm=Image.new('L',fila.size,0); ImageDraw.Draw(fm).polygon([(0,55*k),(65*k,54*k),(80*k,72*k),(80*k,122*k),(118*k,122*k),(130*k,140*k),(130*k,176*k),(168*k,180*k),(168*k,215*k),(196*k,218*k),(218*k,250*k),(238*k,275*k),(262*k,310*k),(300*k,350*k),(361*k,420*k),(361*k,560*k),(80*k,900*k),(0,905*k)],fill=255)
+f0.paste(fila,(805,560),fm.filter(ImageFilter.GaussianBlur(1.2)))
 ms=Image.new('L',(W,H),0); ImageDraw.Draw(ms).polygon([(0,0),(740,176),(808,262),(1112,2000),(0,2000)],fill=255); f0.paste(f1,(0,0),ms.filter(ImageFilter.GaussianBlur(1)))
-f0=mapa(f0,(548,580),-28,97,480,.45,.6,1.4); q['01']=grava(f0,placa('2026',MARF,900,430,260),[(300,985),(785,735),(800,960),(275,1225)],.92)
+f0.save(R/'06-abertura-limpa.webp',quality=94) # sem mapa nem ano: base para gerar o video da cena 1
+f0=mapa(f0,(556,578),-28,97,345,.45,.6,1.4); q['01']=grava(f0,placa('2026',MARF,900,430,260),[(300,985),(785,735),(800,960),(275,1225)],.92)
 bg=luz(mao.crop((0,0,300,533)).resize((W,H)).filter(ImageFilter.GaussianBlur(26)),1.7,.5,.4,base=.25)
 peca(bg,[(800,150),(1050,120),(1075,760),(830,800)],[(1050,120),(1095,150),(1118,770),(1075,760)],'1898',GELO,.42)
 peca(bg,[(420,330),(750,265),(850,1150),(525,1225)],[(750,265),(810,310),(910,1165),(850,1150)],'1961',GELO,.6)
@@ -71,8 +74,8 @@ a=np.asarray(mesa2,float); s=1-np.exp(-(((x-530)/230)**2+((y-1195)/150)**2))
 q['05']=Image.fromarray(np.clip(a*(1-.8*s)[...,None]*1.15,0,255).astype('uint8'))
 q['06']=cobre(base1,(330,1130,330+400,1130+711))
 v=luz(Image.open(R/'04-senhora-segura-a-peca.webp').convert('RGB'),1.08,.45,.5,.6,.55,.6)
-q['07']=mapa(v,(574,675),-20,81,300,.6,.8,1.4)
-q['08']=luz(cobre(mapa(mao,(548,580),-28,97,480,.45,.6,1.4),(300,0,947,1150)),1.4,.45,.45,base=.32,t=(.96,1,1))
+q['07']=mapa(v,(567,682),-18,81,198,.6,.8,1.4)
+q['08']=luz(cobre(mapa(mao,(556,578),-28,97,345,.45,.6,1.4),(300,0,947,1150)),1.4,.45,.45,base=.32,t=(.96,1,1))
 f=luz(cobre(cafe,(452,720,1112,1893)),1.0,.45,.68,.6,.3,.2); f=brilho(f,[(40,560,30)]); d=ImageDraw.Draw(f)
 d.text((W/2,470),'CUBA',font=F(560),fill=AMB,anchor='mm'); d.text((W/2,745),'NÃO É PEÇA',font=F(150),fill=GELO,anchor='mm'); q['09']=f
 k=Image.new('RGB',(W,H),(11,12,14)); l=Image.open(A.parent.parent/'design-systems/cfdesigner/assets/logos/cfdesigner-stacked-white.png').convert('RGBA'); l.thumbnail((330,330)); k.paste(l,((W-l.width)//2,(H-l.height)//2),l); q['10']=k

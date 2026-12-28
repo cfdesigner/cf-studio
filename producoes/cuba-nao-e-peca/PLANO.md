@@ -73,6 +73,8 @@ Imagens do dono em `referencias/`. As três parecem do mesmo filme; a ficha func
 - **04 senhora segura a peça (versão oficial, segunda do dia 28/12/2026):** braço de paletó à direita, senhora com o corpo todo, vizinhos atrás com a mão no ombro dela. O rosto e a pele batem com a senhora da 02, então **a mesa não precisa ser refeita**. Na edição: cortar o sapato no canto direito e baixar a luz da lamparina da parede
 - **05 fila, teste (28/12/2026):** a fila funciona, lê-se dominó na hora; **não usar como abertura** (rosto do homem à mostra, peça com o dobro da altura dele, sem a ranhura, luz clara). Serve de referência para a fila. Pedir versão de baixo, atrás do ombro, sem cabeça
 - **Cena 7, ideia do dono (28/12/2026):** à direita, só o braço de paletó empurrando; à esquerda, a senhora segurando com o corpo todo
+- **06 abertura limpa (28/12/2026):** o dono decidiu manter a imagem da mão; a fila da 05 foi montada atrás. Sem mapa nem ano, já com a cor: é a base do vídeo da cena 1
+- **Mapa com respiro:** a ilha ocupa cerca de 70% da largura da peça e nunca encosta nas laterais (pedido do dono)
 - **Continuidade:** a senhora de cabelo prateado preso e vestido florido é a protagonista; a partir da 02 aprovada, gerar o plano próximo dela para as cenas 14–19 s
 
 ### Abertura aprovada pelo dono (28/12/2026)
