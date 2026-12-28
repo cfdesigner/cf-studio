@@ -1,6 +1,6 @@
 # Sons e músicas de "Três segundos"
 
-Preços consultados em 28/12/2026 no Magnific (5 créditos por segundo de efeito). **Nada foi gerado: esperar o ok do dono.** Efeitos bem baixos em relação à música, exceto o caça e o estrondo; sem tique de relógio.
+Preços consultados em 28/12/2026 no Magnific (5 créditos por segundo de efeito). **Aprovado pelo dono e gerado em 28/12/2026 (440 créditos).** Arquivos `sons/ts-*.mp3`. Efeitos bem baixos em relação à música, exceto o caça e o estrondo; sem tique de relógio.
 
 | Som | Planos | Duração | Versões | Créditos | Prompt |
 |---|---|---|---|---|---|
@@ -23,3 +23,9 @@ Preços consultados em 28/12/2026 no Magnific (5 créditos por segundo de efeito
 - **Intensa** (caça e chegada do som): Raw Afro-Cuban percussion ensemble, congas, bata drums, deep bass drum, cajon, urgent and driving, A minor low cello ostinato, 100 bpm, starts at full intensity from the first beat, cinematic, dry and close, no vocals, no electronic sounds
 
 **Total: 440 créditos.** Alternativa ElevenLabs v2: 400 créditos por música de 20 s.
+
+## O que foi usado (simulação 3, `som_desenho.py`)
+- Caça e estrondo: versão 2 de cada. **O som do quarto veio quase mudo (sem respiração) e foi descartado**; entraram os grilos de `noite-na-rua.mp3`
+- Música intensa: 100 bpm; os cortes da chegada do som caem na batida. Ela abafa e some junto com a tinta que escorre
+- Música calma: corta seca no clarão; no amanhecer, o último acorde cai em CUBA (quadro 449)
+- Volume final −13,6 LUFS, pico −2,5 dB
