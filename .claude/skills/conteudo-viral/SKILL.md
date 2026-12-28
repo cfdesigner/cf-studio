@@ -1,13 +1,27 @@
 ---
 name: conteudo-viral
-description: Use SEMPRE que o dono pedir conteúdo para viralizar, reter, engajar ou "gancho", ou quando for planejar o roteiro e o visual de um vídeo curto (Reels, Shorts, TikTok, Stories) para alcance. Estrutura "momentum" (alcance, retenção, maratona de perfil) com gancho visual, abertura em lacuna de curiosidade, quebras de padrão e fecho. Também define o território do dono (pilares viral com IA, dia a dia e bastidores) ao sugerir ideias de vídeo. Entra ANTES do storyboard; não substitui o plano de edição nem o design system escolhido.
+description: Use SEMPRE que o dono trouxer uma ideia de produção nova e quiser o passo a passo, pedir conteúdo para viralizar, reter, engajar, "gancho", "conceito", "moodboard" ou "DNA visual", ou quando for planejar o roteiro e o visual de um vídeo curto (Reels, Shorts, TikTok, Stories) para alcance. Leva da ideia ao storyboard, com filtro do assunto, conceito em uma linha, estranheza com significado, DNA visual e primeiro quadro; depois a estrutura "momentum" (alcance, retenção, maratona de perfil) com gancho visual, abertura em lacuna de curiosidade, quebras de padrão e fecho. Também define o território do dono (pilares viral com IA, dia a dia e bastidores) ao sugerir ideias de vídeo. Entra ANTES do storyboard; não substitui o plano de edição nem o design system escolhido.
 ---
 
-# Conteúdo viral: estrutura "momentum"
+# Conteúdo viral: da ideia ao storyboard
 
-Base: análise de um anúncio de curso (agência Yotto, "VDA") que vende "o truque do momentum" sem revelar, mais pesquisa de práticas atuais. Detalhes e fontes em `referencia.md`. **Tudo aqui é heurística de mercado, não regra confirmada de algoritmo.** Meça sempre (retenção aos 3 s, tempo médio, envios) e ajuste.
+Duas fases: **1. ideia e visual** (o que mostrar) e **2. momentum** (como prender). Base da fase 1: aulas e PDFs do curso Protocolo Viral, enviados pelo dono. Base da fase 2: análise de um anúncio de curso (agência Yotto, "VDA") que vende "o truque do momentum" sem revelar, mais pesquisa de práticas atuais. Detalhes e fontes em `referencia.md`. **Tudo aqui é heurística de mercado, não regra confirmada de algoritmo.** Meça sempre (retenção aos 3 s, tempo médio, envios) e ajuste.
 
-## A ideia central
+## Fase 1: ideia e visual
+
+Quando o dono trouxer uma ideia, devolver o **passo a passo preenchido** (`modelo-passo-a-passo.md`), não uma lista de perguntas.
+
+| Etapa | Saída | Detalhe |
+|---|---|---|
+| 1. Filtro | Segue, ajusta ou troca | 3 perguntas: imagem forte? janela aberta? mensagem? (`conceito.md`) |
+| 2. Conceito | Uma linha: "E se ___?" | 2 ou 3 versões para o dono escolher (`conceito.md`) |
+| 3. Estranheza | Contraste, contradição ou simbolismo, com significado | Se o detalhe não acrescenta, sai (`conceito.md`) |
+| 4. DNA visual | Ficha de estilo reutilizável | Moodboard de 4 a 6 imagens → ficha em `dna/` (`dna-visual.md`) |
+| 5. Primeiro quadro | Um quadro que para o dedo sozinho | Aprovar antes de pensar no resto (`conceito.md`) |
+
+A estranheza é **uma opção forte, não obrigação**: vídeo de dia a dia pode parar o dedo com uma situação verdadeira. As etapas 1, 2 e 5 valem sempre.
+
+## Fase 2: a ideia central do momentum
 
 Todo vídeo precisa ativar **três botões**. Antes de escrever, diga qual é a função de cada trecho:
 
@@ -95,14 +109,17 @@ Regras:
 ## Como usar (fluxo)
 
 1. Entender objetivo, público e plataforma. Perguntar só o que faltar.
-2. Dizer a qual **pilar do território** o vídeo pertence (viral com IA, dia a dia ou bastidores) e qual é a ligação com o olhar do dono. Preencher o **mapa de momentum** (`modelo-mapa-momentum.md`): o botão de cada trecho, o gancho visual, o gancho de fala, o laço aberto e o fecho.
-3. Passar para o storyboard e o plano de edição (skills `plano-de-edicao`, `producao-de-video`), com o design system escolhido (`design-systems`).
-4. Mostrar ao dono e esperar aprovação (frases e escolhas de estilo novas também). Só depois montar.
-5. Depois de postar: registrar retenção aos 3 s, tempo médio, envios e salvamentos, e anotar o que funcionou em `referencia.md`.
+2. **Fase 1:** entregar o passo a passo preenchido e aprovar o conceito e o primeiro quadro com o dono.
+3. Dizer a qual **pilar do território** o vídeo pertence (viral com IA, dia a dia ou bastidores) e qual é a ligação com o olhar do dono. Preencher o **mapa de momentum** (`modelo-mapa-momentum.md`): o botão de cada trecho, o gancho visual, o gancho de fala, o laço aberto, a pergunta aberta de cada cena e o fecho.
+4. Passar para o storyboard e o plano de edição (skills `plano-de-edicao`, `producao-de-video`), com o design system escolhido (`design-systems`).
+5. Mostrar ao dono e esperar aprovação (frases e escolhas de estilo novas também). Só depois montar.
+6. Depois de postar: registrar retenção aos 3 s, tempo médio, envios e salvamentos, e anotar o que funcionou em `referencia.md`.
 
 ## Cuidados
 
 - O anúncio analisado **nunca revela os três gatilhos**: a leitura deles é inferência. Não apresente como conteúdo do curso.
+- **Nada de pessoa real reconhecível gerada por IA** (político, famoso, "parecido com") para pegar carona em assunto quente.
+- Material de curso é **referência para o método**: escrever com palavras próprias, sem copiar texto, imagem ou o assistente do curso.
 - Prova social só com fatos do dono. **Nunca inventar** números, clientes ou prazos.
 - Gancho enganoso (promete e não entrega) derruba retenção e confiança.
 - IA paga (Magnific etc.) só quando o dono pedir, com custo mostrado antes (regra do `CLAUDE.md`).

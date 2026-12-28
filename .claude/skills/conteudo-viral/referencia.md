@@ -23,6 +23,21 @@
 - Contrapontos dos comentários (usar como cuidado): exemplos são de canais grandes; em canal pequeno, mudar de assunto sem fio condutor confunde o algoritmo; vídeos serializados e organizados em playlist tendem a ir melhor; um comentarista relatou mais views em vídeo sem edição e conversado do que em vídeo editado (relato isolado).
 - Tudo isso é opinião de criador, não dado verificado de plataforma.
 
+## Protocolo Viral (abrahub.studio), analisado em 28/12/2026
+
+Lido até agora: vídeo 1 "A Psicologia Viral" (22 min), vídeo 2 "Estética que prende" (12 min), PDF da aula 2 (3 de 4 páginas) e PDF da aula 3 (3 de 8 páginas). Faltam as aulas seguintes (gerar, animar, publicar).
+
+- **Aula 1:** o cérebro prevê o que vem; o vídeo ganha quando quebra a previsão. Primeiro quadro, corrente de perguntas, estranheza com significado (contraste, contradição, simbolismo), símbolo emprestado.
+- **Aula 2:** bonito virou padrão; o que conta é ser reconhecível. Pinterest → imagens parecidas → ficha de estilo em JSON → testes.
+- **Aula 3 (PDF):** aproveitar assunto que já está quente, com três perguntas de filtro e seis tipos de mensagem.
+- **Exemplos do autor:** jogo famoso refeito como fita VHS (~954 mil impressões no X, na tela) e porcos no poder, com símbolo de Orwell (~1 milhão de views e 31 mil compartilhamentos, na tela). Números dele, não verificados; só mostra os que deram certo.
+
+Ressalvas:
+- "1,5 s para decidir, segundo estudos internos das plataformas": o texto mostrado na tela trata de **lembrança de anúncios** com elementos de marca marcantes, não de decisão de rolar o feed. Usar só como "muito rápido".
+- "O primeiro quadro é 70% do resultado" é estimativa dele.
+- A ficha JSON não "trava" a estética em qualquer IA; orienta.
+- Os exemplos com pessoas reais não servem para o dono (risco jurídico e de imagem).
+
 ## Registro de desempenho do dono (@cfdesigner.oficial)
 
 Views dos Reels lidos no perfil em 10/12/2026 (sem retenção nem envios, só o número exibido):
