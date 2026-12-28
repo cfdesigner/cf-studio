@@ -79,6 +79,8 @@ Imagens do dono em `referencias/`. As três parecem do mesmo filme; a ficha func
 - **08 pedra na mesa:** muito boa, topo livre para a frase. Ajuste: manga curta, como na 04
 - **Cena 5 (sombra):** a versão gerada virou uma rua de Nova York, descartada. A sombra é feita na edição, sobre o vídeo da cena 3
 - **Cena 8 (peça de pé):** a versão gerada virou uma igreja e perdeu a ranhura, descartada. Usar `09-peca-de-pe-limpa.webp`, recorte da imagem da mão
+- **Som (28/12/2026):** 10 arquivos gerados no Magnific, com ok do dono (265 créditos), em `sons/`. A percussão veio com volume constante: o crescendo é feito na mixagem, e a pausa natural perto de 21,5 s do arquivo serve de corte seco
+- **Vídeos:** prompts em `PROMPTS-VIDEO.md`, quadros de partida em `partidas/`. A cena 5 é um segundo vídeo da mesa; a sombra entra na edição
 - **Continuidade:** a senhora de cabelo prateado preso e vestido florido é a protagonista; a partir da 02 aprovada, gerar o plano próximo dela para as cenas 14–19 s
 
 ### Abertura aprovada pelo dono (28/12/2026)
