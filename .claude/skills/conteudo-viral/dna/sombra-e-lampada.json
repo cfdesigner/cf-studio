@@ -1,0 +1,72 @@
+{
+  "nome": "sombra-e-lampada",
+  "status": "rascunho",
+  "origem": "6 referencias do Pinterest escolhidas pelo dono em 28/12/2026 (nao versionadas); cores medidas nas imagens",
+  "estilo": "Cinematic low key realism, film noir in color",
+  "realismo": "Photorealistic, 35mm film still",
+  "paleta": [
+    {
+      "papel": "fundo",
+      "nome": "Green black",
+      "hex": "#20221f",
+      "medida": true
+    },
+    {
+      "papel": "sombra",
+      "nome": "Warm black",
+      "hex": "#16100c",
+      "medida": true
+    },
+    {
+      "papel": "principal",
+      "nome": "Lamp amber",
+      "hex": "#9c6e3e",
+      "medida": true
+    },
+    {
+      "papel": "secundaria",
+      "nome": "Dusty teal",
+      "hex": "#44706d",
+      "medida": true
+    },
+    {
+      "papel": "luz",
+      "nome": "Pale ivory",
+      "hex": "#e3e4d5",
+      "medida": true
+    },
+    {
+      "papel": "acento desta peca",
+      "nome": "Dark red (tie)",
+      "hex": "#7a1f1c",
+      "medida": false
+    }
+  ],
+  "luz": {
+    "tipo": "Single hard motivated source from the side: slatted window or one lamp",
+    "comportamento": "Thin warm rim on the subject, visible beam in dusty air, teal fill far behind, most of the frame in shadow"
+  },
+  "texturas": [
+    "fine 35mm grain",
+    "soft halation",
+    "floating dust in light beams",
+    "worn leather, wood and patterned rugs",
+    "creased cotton"
+  ],
+  "camera": {
+    "lente": "50mm to 85mm for hands and people, 28mm for places",
+    "enquadramento": "Subject in profile or three-quarter view, generous dark negative space; places always in three-quarter view",
+    "profundidade": "Shallow on people and objects, deeper on places",
+    "foco": "Tack sharp on the lit edge, background dissolving"
+  },
+  "clima": [
+    "tense",
+    "quiet",
+    "intimate",
+    "nocturnal",
+    "dignified"
+  ],
+  "marca_pessoal": "Um unico ponto de luz quente que resiste no escuro, a mesma ideia do ambar do design system cfdesigner",
+  "prompt_base": "Cinematic 35mm film still, low key lighting, deep near-black shadows with a slight green-black tint. One hard motivated light source from the side, cut into stripes by window slats or narrowed to a single lamp, drawing a thin warm rim on skin, fabric and edges. Cool teal light in the background, warm amber light on the subject. Fine floating dust making the light beam visible. Soft halation around highlights, fine film grain, muted colors, shallow depth of field, quiet and tense.",
+  "evitar": "flat lighting, bright daylight, high key, oversaturated colors, neon, HDR look, plastic skin, text, letters, numbers, logos, watermark, QR code, flags, explosions, fire, missiles, aircraft, smoke plumes, rubble, blood"
+}

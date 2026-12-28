@@ -254,9 +254,9 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 - [x] **[Claude]** Skill `conteudo-viral` criada a partir da análise do anúncio da Yotto (VDA) e de pesquisa: 3 botões, linha do tempo, ganchos visuais e de fala, série, mapa de momentum
 - [x] **[Claude]** Fase 1 acrescentada à skill (28/12/2026) com as aulas 1 e 2 e os PDFs do Protocolo Viral: filtro, conceito, estranheza, DNA visual, primeiro quadro e passo a passo
 - [x] **[Claude]** Aula 3 acrescentada (28/12/2026): implícito, tipos de onda, roteiro em batidas ou corrente; e 3 a 5 buscas prontas para o Pinterest
-- [ ] **[dono]** Mandar 4 a 6 imagens de referência (cor, textura e luz parecidas) para a ficha do DNA visual
+- [x] **[dono]** Mandar 4 a 6 imagens de referência (cor, textura e luz parecidas) para a ficha do DNA visual
 - [x] **[Claude]** Skill `conteudo-viral` fechada na parte estratégica (28/12/2026), por decisão do dono; aulas técnicas ficaram de fora
-- [ ] **[dono + Claude]** Primeiro teste da skill: **"Cuba não é peça"** (`producoes/cuba-nao-e-peca/PLANO.md`), postar até 30 ou 31/12. Conceito aprovado; tudo gerado por IA, nada filmado; falta o dono mandar 4 a 6 imagens do Pinterest para o DNA visual e aprovar o roteiro
+- [ ] **[dono + Claude]** Primeiro teste da skill: **"Cuba não é peça"** (`producoes/cuba-nao-e-peca/PLANO.md`), postar até 30 ou 31/12. Conceito aprovado; tudo gerado por IA, nada filmado; DNA visual `sombra-e-lampada` em rascunho; falta o dono gerar os 3 testes de `PROMPTS-TESTE.md` e aprovar a mudança da cena da calçada para noite
 - [ ] **[dono]** Escolher o primeiro assunto para aplicar a estrutura (preencher o mapa de momentum, storyboard e aprovação antes de montar)
 - [ ] **[dono + Claude]** Depois de postar, anotar retenção aos 3 s, tempo médio e envios para calibrar a skill
 - [x] **[Claude]** Seção "Território do dono" na skill (10/12/2026): fio condutor = olhar de diretor, três pilares (viral com IA, dia a dia, bastidores) que se alternam, ponto de partida em situação vivida; views dos Reels registradas em `referencia.md`

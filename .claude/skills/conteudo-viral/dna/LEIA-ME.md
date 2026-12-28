@@ -1,1 +1,1 @@
-Fichas de DNA visual aprovadas pelo dono, uma por arquivo (`<nome>.json`). Modelo e passo a passo em `../dna-visual.md`. Ainda não há nenhuma: falta o dono mandar as imagens de referência.
+Fichas de DNA visual, uma por arquivo (`<nome>.json`). Modelo e passo a passo em `../dna-visual.md`. O campo `status` diz se já foi aprovada. Primeira ficha: `sombra-e-lampada` (rascunho, 28/12/2026).

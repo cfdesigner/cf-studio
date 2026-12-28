@@ -57,10 +57,12 @@ Um só destaque âmbar por vez: 2026 no começo, Cuba no fim. Sem contador, sem 
 | 7 | Mãos segurando a peça | IA |
 | 8 | Pedra batendo na mesa | IA, a partir do clipe 3: mesma mão, mesma mesa, mesma luz |
 
-## Prompt do primeiro quadro (rascunho, até haver DNA visual)
-> Vertical 9:16 cinematic still. Extreme low angle, three-quarter view. A colossal ivory domino tile, tall as a building, stands upright on worn asphalt. In the foreground, a man's hand in a dark suit sleeve and white cuff rests flat against the tile, a moment before pushing. The end of a long red tie enters the edge of the frame. Head and face completely out of frame. Low key lighting, hard warm side light, deep shadows, dust in the air, 35mm film grain, muted colors with red as the only saturated accent. Allegorical, quiet, tense.
->
-> Evitar: face, head, hair, flags, logos, text, numbers, explosions, missiles, aircraft, smoke, blood, crowd
+## DNA visual e testes
+Ficha `sombra-e-lampada` (rascunho) e três prompts em `PROMPTS-TESTE.md`. Leitura das 6 referências: preto esverdeado, luz dura lateral, feixe visível, azul-petróleo no fundo e âmbar na pessoa. A nº 2 (quarto todo amarelo) destoa; a nº 6 (abajur e persiana) resume o filme.
+
+**Dois mundos na mesma ficha:** o poder é frio (persiana, petróleo); a mesa é quente (uma lamparina).
+
+**Ajuste proposto, aprovar no storyboard:** a cena da calçada passa de tarde quente para **noite de apagão, com uma só lamparina**. A sombra da peça ameaça apagar a única luz; no fim ela continua acesa.
 
 ## Legenda do post
 > Mudam o ano e a desculpa, a mão é a mesma
