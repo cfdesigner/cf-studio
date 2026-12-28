@@ -71,6 +71,8 @@ Imagens do dono em `referencias/`. As três parecem do mesmo filme; a ficha func
 - **02 mesa (versão nova do dono, 28/12/2026):** a senhora ficou em primeiro plano, a xícara está na mesa e a rua, apagada. Na edição: apagar o reflexo laranja no fim da rua e clarear de leve (gama ~0,86)
 - **03 café:** pronta. É a mesma xícara da 02
 - **04 senhora segura a peça (primeira versão, 28/12/2026):** luz, rosto e velas nas janelas bons; o mapa cabe na metade de cima. Pedir ajuste: peça com cantos e faces lisas como a da imagem 01 (parece rocha), mãos dos vizinhos do lado dela (à direita empurram a peça para cima dela), corpo com esforço, sem o poste branco aceso
+- **05 fila, teste (28/12/2026):** a fila funciona, lê-se dominó na hora; **não usar como abertura** (rosto do homem à mostra, peça com o dobro da altura dele, sem a ranhura, luz clara). Serve de referência para a fila. Pedir versão de baixo, atrás do ombro, sem cabeça
+- **Cena 7, ideia do dono (28/12/2026):** à direita, só o braço de paletó empurrando; à esquerda, a senhora segurando com o corpo todo
 - **Continuidade:** a senhora de cabelo prateado preso e vestido florido é a protagonista; a partir da 02 aprovada, gerar o plano próximo dela para as cenas 14–19 s
 
 ### Abertura aprovada pelo dono (28/12/2026)
