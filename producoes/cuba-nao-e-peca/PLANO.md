@@ -25,22 +25,24 @@ Primeiro vídeo feito com a skill `conteudo-viral`. **Conceito e primeiro quadro
 | 10–14 s | 2 | A sombra da peça gigante cobre a mesa. Corte para a mão de terno batucando os dedos | nenhum | Vão ser esmagados? | Tudo some, só os dedos |
 | 14–19 s | 2 | A senhora levanta e segura a peça com uma mão. Outra mão, outra, a rua inteira | nenhum | Vão aguentar? | Entra percussão, crescendo |
 | 19–21 s | 2 → 3 | A peça volta a ficar de pé. A mão de terno recua para a sombra | nenhum | resolve | Percussão corta seca |
-| 21–23 s | 3 | Plano fechado, real: mão bate uma pedra de dominó na mesa | **Cuba não é peça** | fecho | A batida da pedra é o último som |
+| 21–23 s | 3 | Plano fechado: a mão da senhora bate uma pedra de dominó na mesa | **Cuba não é peça** | fecho | A batida da pedra é o último som |
 
 - **Laço aberto:** a peça vai esmagar a mesa? Resolve aos 19 s
 - **Quem mandaria para quem:** quem ficou indignado, para o amigo que acha normal
 
 ## Clipes
+**Tudo gerado por IA (decisão do dono, 28/12/2026): nada filmado.**
+
 | # | Clipe | Como |
 |---|---|---|
 | 1 | Mão e peça 2026 | IA |
 | 2 | Fila caindo | IA; os números entram na edição, para saírem certos |
 | 3 | Mesa na calçada (três quartos, ampla, ~28mm) | IA |
-| 4 | Café tremendo | Gravar de verdade ou IA |
+| 4 | Café tremendo | IA, a partir do clipe 3 |
 | 5 | Sombra cobrindo a mesa | IA, a partir do clipe 3 |
 | 6 | Dedos batucando | IA, a partir do clipe 1 |
 | 7 | Mãos segurando a peça | IA |
-| 8 | Pedra batendo na mesa | **Gravar de verdade: a mão do dono** |
+| 8 | Pedra batendo na mesa | IA, a partir do clipe 3: mesma mão, mesma mesa, mesma luz |
 
 ## Prompt do primeiro quadro (rascunho, até haver DNA visual)
 > Vertical 9:16 cinematic still. Extreme low angle, three-quarter view. A colossal ivory domino tile, tall as a building, stands upright on worn asphalt. In the foreground, a man's hand in a dark suit sleeve and white cuff rests flat against the tile, a moment before pushing. The end of a long red tie enters the edge of the frame. Head and face completely out of frame. Low key lighting, hard warm side light, deep shadows, dust in the air, 35mm film grain, muted colors with red as the only saturated accent. Allegorical, quiet, tense.
@@ -58,4 +60,4 @@ Marcar também o rótulo de conteúdo de IA da plataforma. Sem convite de servi�
 Nenhum rosto, cabelo ou voz que imite pessoa real; sem bandeira queimada ou pisada; crítica ao ato e ao poder, não ao povo americano; não citar vítimas além do confirmado.
 
 ## Revisão final (skill)
-Passou em 7 de 8. Fraco na 8 ("só o dono poderia ter feito?"): por isso o último plano é gravado com a mão dele.
+Passou em 7 de 8. Ponto mais fraco: a 8 ("só o dono poderia ter feito?"). Quem carrega a assinatura é a posição, o DNA visual e a edição do dono.
