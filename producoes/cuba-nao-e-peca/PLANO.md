@@ -132,6 +132,7 @@ Passou em 7 de 8. Ponto mais fraco: a 8 ("só o dono poderia ter feito?"). Quem 
 ## Nova direção (28/12/2026, pedido do dono)
 - Ele quer trocar a história: conceitual, mas **com peso de realidade** ("um avião passando, de repente, de longe, uma explosão"), nada de senhorinha nem alegoria de dominó, e sem reconstituir o ataque. O ritmo, o som e as transições da v3 servem de base
 - **Estilo pedido pelo dono (28/12/2026):** desenhado, como o storyboard do Eletroposto (lápis com aquarela). Dispensa a preocupação com vídeo falso; teste de estilo em `PROMPTS-DESENHO.md`
-- Propostas enviadas, esperando a escolha: **1. "Três segundos"** (a luz da explosão chega antes do som; recomendada) · 2. "Alvo e cidade" (visto de cima e de baixo) · 3. "A sombra" (a sombra do avião atravessa a vida comum)
+- **Escolhida pelo dono em 28/12/2026: "Três segundos", em lápis com aquarela COLORIDO** (o importante em cor viva, o resto lavado; nada de preto e branco)
+- Propostas enviadas: **1. "Três segundos"** (a luz da explosão chega antes do som; recomendada) · 2. "Alvo e cidade" (visto de cima e de baixo) · 3. "A sombra" (a sombra do avião atravessa a vida comum)
 - Cuidado: circulam vídeos falsos do ataque. Cara de cinema (nada de celular tremido, câmera de segurança, tarja de jornal ou porto reconhecível) e aviso "cenas criadas com IA" na tela, além do rótulo da plataforma
 - Fatos conferidos: ataque às 3h de Havana, no porto; EUA chamam de "ataque de precisão"; testemunhas ouviram de duas a seis explosões; Cuba fala em um ferido
