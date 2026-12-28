@@ -29,3 +29,5 @@ O dono pediu para gerar tudo por aqui (28/12/2026), começando por 3 imagens par
 - **Sem aviso de IA na tela** (dono: é animação)
 - **Duas músicas** (dono): uma calma nos momentos calmos, uma intensa nos intensos. Na simulação, violão sintetizado (provisório) e a percussão que já existia; silêncio total entre o clarão e o som
 - **Duas frases:** "Precisão para quem?" na fumaça e, no fim, "Cuba não está só / o mundo ouviu". "O mundo ouviu" foi ideia do dono; "Cuba não está só" espera a aprovação dele
+- **Letras com movimento** (`letras.py`, pedido do dono): PRECISÃO chega alinhada; QUEM? bate em vermelho e entorta as letras; CUBA é carimbada letra a letra; NÃO e SÓ vêm de lados opostos e se juntam a ESTÁ; "o mundo ouviu" abre uma onda que atravessa a tela
+- **Sons realistas e músicas:** lista, prompts e preços em `SONS-TRES-SEGUNDOS.md`, esperando o ok do dono

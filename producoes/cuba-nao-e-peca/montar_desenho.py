@@ -1,6 +1,7 @@
 # "Tres segundos": simulacao inteira com as imagens. python montar_desenho.py <Bebas.ttf> <som.wav> <saida.mp4>
 import sys,cv2,subprocess,numpy as np
 from multiprocessing import Pool
+import letras
 from PIL import Image,ImageDraw,ImageFont
 D='../../out/tres-segundos/'; W,H,FPS=1080,1920,24; cv2.setNumThreads(1)
 # imagem, inicio, fim (quadros), camera de, ate (x,y,zoom), tremor na entrada, efeito
@@ -29,11 +30,6 @@ def reveste(f,d,ef): # a luz da explosao chega: antes, o mesmo desenho sem o lar
     if ef=='acende': r=np.hypot(xx-.40*w,(yy-.40*h)*1.15)/w; a=suave(((d+2.5)/11)**.6*1.4-r)[...,None]
     else: a=suave((d/6)*1.7-(1-xx/w))[...,None]
     fora=f*(1-m)+frio*m; return (fora+(f-fora)*a)*(1+.10*a*(ef=='acende')*np.exp(-d/8))
-def tinta(t,linhas): # texto em RGBA
-    i=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(i)
-    for s,tam,y,c in linhas: d.text((W/2,y),s,font=ImageFont.truetype(sys.argv[1],tam),fill=c,anchor='mm')
-    a=np.asarray(i).astype('f4'); return a[...,[2,1,0]],a[...,3:]/255
-GRAF,VERM=(34,38,44,255),(196,32,30,255)
 def cam(j,d):
     n,a,b,A,Z,s,e=P[j]; u=np.clip(d/(b-a),0,1); u=1-(1-u)**(1.7 if A[2]>Z[2] else 1.2); x,y,z=[p+(q-p)*u for p,q in zip(A,Z)]; w=s*np.exp(-d/5)+(.1 if n[0] in '15' else .03); v=liso(d+100*j if s else d/8+100*j)
     return x+v[0]*32*w,y+v[1]*40*w,z*(1+.03*w)
@@ -50,8 +46,6 @@ def plano(j):
     f=abre(n,e); ant=abre(P[j-1][0],P[j-1][6]) if e=='entra' else None; aurora=abre('6A-fumaca','') if e=='escorre' else None
     if e=='escorre':
         rg=np.random.RandomState(9); X=np.arange(W); vel=.55+.5*np.interp(X,np.linspace(0,W,9),rg.rand(9))+.55*np.interp(X,np.linspace(0,W,46),rg.rand(46)**2)+.12*np.interp(X,np.linspace(0,W,190),rg.rand(190))
-    T1=tinta(0,[('PRECISÃO',190,400,GRAF),('PARA QUEM?',190,568,GRAF)]) if e=='f1' else None
-    T2=[tinta(0,[('CUBA',420,330,VERM)]),tinta(0,[('NÃO ESTÁ SÓ',172,590,GRAF)]),tinta(0,[('O MUNDO OUVIU',92,718,(70,76,84,255))])] if e=='f2' else None
     for t in range(a,b):
         d=t-a; g=f if e not in('acende','parede') else reveste(f,d,e) if d<14 else f; o=tira(g,j,d)
         if s>=1: o=o*(1+.35*np.exp(-d/1.5)*(j>0))
@@ -59,9 +53,7 @@ def plano(j):
             q=(d-25)/(b-a-25); off=(vel*q**1.7*H*1.75).astype('f4'); yy,xx=np.mgrid[0:H,0:W].astype('f4'); sy=yy-off[None]; o=cv2.remap(o.astype('f4'),xx,np.clip(sy*(1-.35*q),0,H-1),cv2.INTER_LINEAR)
             m=np.clip((sy+26)/52,0,1)[...,None]; o=tira(aurora,j+1,0)*(1-m)+o*m
         if e=='entra' and d<10: m=suave((d+1)/11); o=tira(ant,j-1,50+d)*(1-m)+o*m
-        def cola(o,T,q): c,al=T; al=al*suave(q); return o*(1-al)+c*al
-        if T1: o=cola(o,T1,(d-6)/7)
-        if T2: o=cola(cola(cola(o,T2[0],(d+1)/3),T2[1],(d-13)/3),T2[2],(d-28)/8)
+        if e in('f1','f2'): o=letras.anima(o,d,e)
         r.append(cv2.imencode('.png',np.clip(o,0,255).astype('u1'),[cv2.IMWRITE_PNG_COMPRESSION,1])[1].tobytes())
     return r
 if __name__=='__main__':

@@ -27,7 +27,7 @@ def violao(q,notas,dur,pk,fo):
 A2,E3,A3,C4,E4,B3,F2,C3,F3,D4,G3,A4,G4=110,164.8,220,261.6,329.6,246.9,87.3,130.8,174.6,293.7,196,440,392
 m=.2975
 violao(71,[(0,A2,1),(m,E3,.6),(2*m,A3,.6),(3*m,C4,.8),(4*m,E4,.9),(6*m,C4,.6),(7*m,F2,1),(8*m,C3,.6),(9*m,F3,.6),(10*m,A3,.7),(11*m,D4,.8),(12*m,C4,.7)],100/F,-11,.03)
-violao(356,[(0,A2,1),(2*m,E3,.6),(3*m,A3,.6),(4*m,C4,.8),(6*m,E4,.9),(8*m,F2,1),(10*m,C3,.6),(11*m,A3,.7),(12*m,D4,.8),(84/F,A2,1.1),(84/F+.03,E3,.9),(84/F+.06,A3,.9),(84/F+.09,E4,1),(84/F+5*m,A4,.6)],7.6,-11,1.8)
+violao(356,[(0,A2,1),(2*m,E3,.6),(3*m,A3,.6),(4*m,C4,.8),(6*m,E4,.9),(8*m,F2,1),(10*m,C3,.6),(11*m,A3,.7),(12*m,D4,.8),(93/F,A2,1.1),(93/F+.03,E3,.9),(93/F+.06,A3,.9),(93/F+.09,E4,1),(93/F+5*m,A4,.6)],7.6,-11,1.8)
 # 3 e 4: silencio. Um fio de ar, quase nada
 put(ruido(3.0,80,400),171,-52,.3,.02)
 # 5: o som chega
@@ -42,6 +42,9 @@ put(ruido(1.3,250,1600)*np.sin(np.linspace(0,np.pi,int(1.3*SR)))[:,None]**2,312,
 # 6: amanhecer: vento e um acorde baixo que cresce
 u=np.arange(int(7.6*SR))/SR; x=sum(np.sin(2*np.pi*h*u+i)*w for i,(h,w) in enumerate(((110,1),(110.4,.8),(164.8,.7),(220,.6),(261.6,.4),(329.6,.3)))); put((x*np.clip(u/3.5,0,1)**1.3)[:,None]*np.ones(2),345,-15,.5,1.6)
 put(ruido(7.5,150,700)*(.6+.4*np.sin(u[:int(7.5*SR)]*1.3))[:,None],340,-31,1,1.5)
-r=L('pedra-na-mesa-3'); k=abs(r).max(1).argmax(); put(r[max(0,k-240):],440,-8,.002,.4); put(grave(1.6),440,-3); put(grave(1.0),453,-6)
+r=L('pedra-na-mesa-3'); k=abs(r).max(1).argmax(); put(r[max(0,k-240):],446,-8,.002,.4); put(grave(1.6),449,-3); put(grave(1.0),461,-7)
+for a_ in (443,445,447): put(grave(.35),a_,-15)
+put(grave(1.2),372,-4); put(r[max(0,k-240):],371,-12,.002,.3) # QUEM? bate
+put(ruido(1.6,60,260)*np.exp(-np.arange(int(1.6*SR))/SR/.5)[:,None],468,-19,.12,.4) # onda de "o mundo ouviu"
 o=np.tanh(o*1.4)/1.4; o*=.84/abs(o).max(); subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','aresample=192000,alimiter=limit=0.62:level=0:attack=1:release=60,aresample=48000',sys.argv[1]],input=o.astype('f4').tobytes())
 m=o.mean(1); print('dB por segundo',[int(20*np.log10(np.sqrt((m[i*SR:(i+1)*SR]**2).mean())+1e-6)) for i in range(22)])
