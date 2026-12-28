@@ -15,7 +15,7 @@ O dono chega com uma ideia; o Claude devolve isto **já preenchido**, com o que 
 - **O que só o dono teria aqui:**
 
 ## 3. Estética
-- **DNA visual:** ficha `dna/___.json`, ou as buscas de Pinterest para criar uma
+- **DNA visual:** ficha `dna/___.json`, ou **3 a 5 buscas prontas para colar no Pinterest** (textura + cor + luz, com o porquê de cada uma)
 - **Design system:**
 
 ## 4. Primeiro quadro

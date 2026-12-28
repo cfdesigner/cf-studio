@@ -16,7 +16,7 @@ Quando o dono trouxer uma ideia, devolver o **passo a passo preenchido** (`model
 | 1. Filtro | Segue, ajusta ou troca | 3 perguntas: imagem forte? janela aberta? mensagem? (`conceito.md`) |
 | 2. Conceito | Uma linha: "E se ___?" | 2 ou 3 versões para o dono escolher (`conceito.md`) |
 | 3. Estranheza | Contraste, contradição ou simbolismo, com significado | Se o detalhe não acrescenta, sai (`conceito.md`) |
-| 4. DNA visual | Ficha de estilo reutilizável | Moodboard de 4 a 6 imagens → ficha em `dna/` (`dna-visual.md`) |
+| 4. DNA visual | Ficha de estilo reutilizável | Sugerir 3 a 5 buscas prontas para o Pinterest → 4 a 6 imagens do dono → ficha em `dna/` (`dna-visual.md`) |
 | 5. Primeiro quadro | Um quadro que para o dedo sozinho | Aprovar antes de pensar no resto (`conceito.md`) |
 
 A estranheza é **uma opção forte, não obrigação**: vídeo de dia a dia pode parar o dedo com uma situação verdadeira. As etapas 1, 2 e 5 valem sempre.
