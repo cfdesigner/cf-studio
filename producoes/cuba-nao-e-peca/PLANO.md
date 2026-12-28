@@ -122,3 +122,9 @@ Passou em 7 de 8. Ponto mais fraco: a 8 ("só o dono poderia ter feito?"). Quem 
 - O dono reprovou a edição da v1: "faltou muita dinâmica, tá muito paradão" e "faltou som, tá muito sem graça". **Aprendizado: planos curtos, câmera sempre em movimento e som do primeiro ao último quadro; nada de plano de 3 s travado com fusão**
 - 16,4 s, 27 planos, cortes na batida (0,595 s). Lista de planos em `ritmo.py`, imagem em `montar_ritmo.py`, som em `som_ritmo.py` (graves, passagens de ar e subidas sintetizados, sem gastar crédito)
 - Falta: aprovação do dono
+
+## Versão 3 (28/12/2026)
+- Retorno do dono sobre a v2: **começo perfeito, não mexer** (até a mesa); o meio ficou "muito jogado" e devia ser calmo, com silêncio dramático e a peça batendo na mesa; variar as transições além dos chicotes; depois a dinâmica volta
+- 18,8 s. Batidas 0 a 7 iguais; 7 a 18 calmas (percussão para, só grilos; peça bate na batida 10; xícara treme; sombra; dedos); 18 em diante dinâmico
+- Transições novas em `montar_ritmo.py`: poeira que se dissolve, desfoque, luz que abre, mergulho na pedra, mapa que casa com mapa e preto rápido. Chicotes só no começo
+- Falta: aprovação do dono
