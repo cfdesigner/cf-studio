@@ -39,7 +39,7 @@ Primeiro vídeo feito com a skill `conteudo-viral`. **Conceito e primeiro quadro
 | Datas 1898, 1961, 1962 | Bebas, branco gelo, presas à peça e acompanhando a queda |
 | Data 2026 | Bebas, marfim, menor, abaixo da ilha |
 | Mapa de Cuba | Contorno real em âmbar, gravado na peça (cenas 1, 7 e 8) |
-| Frase final | "Título de cinema": **Cuba** gigante em âmbar (Bebas), "não é peça" pequeno em branco, entrelinha curta, sem ponto final |
+| Frase final | "Título de cinema": **Cuba** gigante em âmbar (Bebas), "não é peça" pequeno em branco, entrelinha curta, sem ponto final. **Decidido pelo dono em 28/12/2026:** fica em Bebas; a versão em pincel foi testada e descartada |
 | Fecho | `FechoSimples`: preto e logo branco pequeno, curto |
 
 Um só destaque âmbar por vez: a ilha gravada, depois o Cuba da frase final. Sem contador, sem gráfico de dados, sem efeito em cima dos cortes.
