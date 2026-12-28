@@ -110,3 +110,10 @@ Nenhum rosto, cabelo ou voz que imite pessoa real; sem bandeira queimada ou pisa
 
 ## Revisão final (skill)
 Passou em 7 de 8. Ponto mais fraco: a 8 ("só o dono poderia ter feito?"). Quem carrega a assinatura é a posição, o DNA visual e a edição do dono.
+
+## Primeira versão completa (28/12/2026)
+- 25,3 s, 1080×1920, 24 fps. Cenas 6 a 9 recebidas e aproveitadas na v1 de cada uma: 6 (0,58 a 3,08 s), 7 (0 a 4,87 s, inteira), 8 (1,83 a 4,08 s, já sem os pedaços caindo), 9 (0,46 a 3,83 s)
+- Cena 7: o rosto do homem de terno vazava na borda direita (1 a 2,5 s); coberto com o fundo do quadro 0 em `trechos.py`
+- Anos, mapa e frase: `trechos.py` + `rastro.py`. Som: `mixar_final.py`. Montagem: `montar_final.sh` (cenas 1, 4 e 5 vêm de `abertura_mapa.py`, `vapor.py` e `sombra_mesa.py`)
+- Batida da pedra em 21,69 s, junto com a palavra CUBA. Na cena 6, o som dos dedos é o original do vídeo, por estar em sincronia
+- Falta: aprovação do dono

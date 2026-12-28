@@ -1,6 +1,6 @@
 # Cena 5: a sombra da peca cobre a rua e so a lamparina resiste. Uso: python sombra_mesa.py <video> <saida.mp4>
 import cv2,sys,subprocess,numpy as np
-c=cv2.VideoCapture(sys.argv[1]); H,W=1920,1080; INI,N=14,61 # 0,58 s a 3,1 s (3 quadros de sobra para a fusao)
+c=cv2.VideoCapture(sys.argv[1]); H,W=1920,1080; INI,N=14,64 # com quadros de sobra para as fusoes
 y,x=np.mgrid[0:H,0:W].astype('f4'); fs=[]
 while 1:
     ok,f=c.read()
