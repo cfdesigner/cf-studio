@@ -1,5 +1,5 @@
 # Quadros do storyboard: montagens com as imagens do dono (referencias/). Uso: python3 gerar_quadros.py <BebasNeue.ttf>
-import sys, pathlib, numpy as np
+import sys, json, pathlib, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 A=pathlib.Path(__file__).parent; R=A/'referencias'; O=A/'storyboard'; W,H=1125,2000
 AMB=(217,164,65); GELO=(242,243,244)
@@ -23,21 +23,37 @@ def brilho(im,pts):
     g=Image.new('RGB',(W,H)); d=ImageDraw.Draw(g)
     for x,y,r in pts: d.ellipse((x-r,y-r,x+r,y+r),fill=(255,170,80))
     g=g.filter(ImageFilter.GaussianBlur(38)); return Image.fromarray(np.clip(np.asarray(im,int)+np.asarray(g,int),0,255).astype('uint8'))
+P=json.load(open(A/'cuba-contorno.json'))
+def ilha(w,h,larg,cor=AMB):
+    a=np.array([c for p in P for c in p]); x0,y0=a.min(0); x1,y1=a.max(0); k=larg/(x1-x0); i=Image.new('L',(w,h),0); d=ImageDraw.Draw(i)
+    for p in P: d.polygon([((x-x0)*k+(w-larg)/2,(y-(y0+y1)/2)*k+h/2) for x,y in p],fill=255)
+    o=Image.new('RGBA',(w,h),cor+(0,)); o.putalpha(i); return o
+def grava(im,l,quad,mi=.45): # cor na pedra, com sombra de baixo relevo
+    w=np.asarray(warp(l,quad),float); a=w[...,3]/255; t=np.asarray(im,float); lum=(t@[.2126,.7152,.0722])/150
+    sh=np.clip(a-np.roll(np.roll(a,-5,0),-4,1),0,1); r=t*(1-a*.92)[...,None]+w[...,:3]*(np.clip(lum,mi,1.25)*a*.92)[...,None]
+    return Image.fromarray(np.clip(r*(1-.6*sh)[...,None],0,255).astype('uint8'))
+MARF=(255,248,232)
 q={}
 f1=mao.copy(); f1.paste(f1.crop((135,1385,192,1413)).filter(ImageFilter.GaussianBlur(3)),(135,1349))
 f1=luz(f1,1.4,.40,.66); base1=f1.copy()
-p=warp(placa('2026',AMB),[(350,475),(748,190),(782,690),(294,945)]); f1.paste(p,(0,0),p); q['01']=f1
 # pedra lisa, tirada da parte de cima da peca
 tex=mao.transform((520,1000),Image.PERSPECTIVE,coef([(0,0),(520,0),(520,1000),(0,1000)],[(352,490),(742,205),(790,640),(300,900)]),Image.BICUBIC)
-def peca(bg,quad,lado,t,cor,b):
+def peca(bg,quad,lado,t,cor,b,il=False):
     d=ImageDraw.Draw(bg); d.polygon(lado,fill=tuple(int(c*b*.42) for c in (190,180,150)))
     s=Image.fromarray(np.clip(np.asarray(tex,float)*b,0,255).astype('uint8')).convert('RGBA'); ImageDraw.Draw(s).rectangle((50,492,470,508),fill=(60,52,38,255))
     if t: s.alpha_composite(placa(t,cor,520,480,250),(0,10))
+    if il: s.alpha_composite(ilha(520,480,370).resize((520,225)),(45,130)) # a placa estica 2x na altura
     s=warp(s,quad); bg.paste(s,(0,0),s)
+# abertura: fila atras da peca principal (recorta a peca da frente por cima)
+f0=f1.copy()
+for x,yt,l,b in ((1085,900,70,.22),(1030,760,95,.3),(950,590,130,.4)):
+    peca(f0,[(x-l,yt+40),(x+l*.6,yt),(x+l*1.1,1950),(x-l*.2,1950)],[(x+l*.6,yt),(x+l*.85,yt+30),(x+l*1.35,1950),(x+l*1.1,1950)],None,GELO,b)
+ms=Image.new('L',(W,H),0); ImageDraw.Draw(ms).polygon([(0,0),(740,176),(808,262),(1112,2000),(0,2000)],fill=255); f0.paste(f1,(0,0),ms.filter(ImageFilter.GaussianBlur(1)))
+f0=grava(f0,ilha(900,820,880),[(350,475),(748,190),(782,690),(294,945)]); q['01']=grava(f0,placa('2026',MARF,900,430,260),[(300,985),(785,735),(800,960),(275,1225)],.92)
 bg=luz(mao.crop((0,0,300,533)).resize((W,H)).filter(ImageFilter.GaussianBlur(26)),1.7,.5,.4,base=.25)
-peca(bg,[(800,150),(1050,120),(1075,760),(830,800)],[(1050,120),(1095,150),(1118,770),(1075,760)],'1962',GELO,.42)
+peca(bg,[(800,150),(1050,120),(1075,760),(830,800)],[(1050,120),(1095,150),(1118,770),(1075,760)],'1898',GELO,.42)
 peca(bg,[(420,330),(750,265),(850,1150),(525,1225)],[(750,265),(810,310),(910,1165),(850,1150)],'1961',GELO,.6)
-peca(bg,[(-20,870),(400,640),(760,1690),(330,1910)],[(400,640),(470,690),(840,1705),(760,1690)],'1898',GELO,.85)
+peca(bg,[(-20,870),(400,640),(760,1690),(330,1910)],[(400,640),(470,690),(840,1705),(760,1690)],'1962',GELO,.85)
 q['02']=luz(bg,1.05,.42,.5,base=.45,rx=.6)
 m=np.asarray(mesa,float).copy(); y,x=np.mgrid[0:H,0:W]
 z=np.clip((x-730)/40,0,1)*np.clip((y-560)/80,0,1)*np.clip((1030-y)/12,0,1); g=m@[.2126,.7152,.0722]
@@ -48,8 +64,8 @@ a=np.asarray(mesa2,float); s=1-np.exp(-(((x-530)/230)**2+((y-1195)/150)**2))
 q['05']=Image.fromarray(np.clip(a*(1-.8*s)[...,None]*1.15,0,255).astype('uint8'))
 q['06']=cobre(base1,(330,1130,330+400,1130+711))
 v=cobre(mesa2,(465,1010,465+320,1010+569)).filter(ImageFilter.GaussianBlur(1.5)); v=luz(v,.72,.68,.3,.5,.5,.45)
-peca(v,[(-90,-160),(430,-60),(520,2060),(-60,2060)],[(430,-60),(485,-40),(575,2060),(520,2060)],None,GELO,.5); q['07']=brilho(v,[(760,95,12),(960,170,14),(1070,60,10)])
-q['08']=luz(cobre(mao,(300,0,947,1150)),1.55,.45,.45,base=.28,t=(.92,1,1.02))
+peca(v,[(-90,-160),(430,-60),(520,2060),(-60,2060)],[(430,-60),(485,-40),(575,2060),(520,2060)],None,GELO,.62,True); q['07']=brilho(v,[(760,95,12),(960,170,14),(1070,60,10)])
+q['08']=luz(cobre(grava(mao,ilha(900,820,880),[(350,475),(748,190),(782,690),(294,945)]),(300,0,947,1150)),1.4,.45,.45,base=.32,t=(.96,1,1))
 f=luz(cobre(cafe,(452,720,1112,1893)),1.0,.45,.68,.6,.3,.2); f=brilho(f,[(40,560,30)]); d=ImageDraw.Draw(f)
 d.text((W/2,470),'CUBA',font=F(560),fill=AMB,anchor='mm'); d.text((W/2,745),'NÃO É PEÇA',font=F(150),fill=GELO,anchor='mm'); q['09']=f
 k=Image.new('RGB',(W,H),(11,12,14)); l=Image.open(A.parent.parent/'design-systems/cfdesigner/assets/logos/cfdesigner-stacked-white.png').convert('RGBA'); l.thumbnail((330,330)); k.paste(l,((W-l.width)//2,(H-l.height)//2),l); q['10']=k

@@ -18,8 +18,8 @@ Primeiro vídeo feito com a skill `conteudo-viral`. **Conceito e primeiro quadro
 ## Mapa
 | Tempo | Botão | Visual | Texto na tela | Pergunta aberta | Som |
 |---|---|---|---|---|---|
-| 0–2 s | 1 | Mão de terno escuro e gravata vermelha encostada numa peça de dominó gigante, gravada 2026. Quase parada | nenhum | Quem é? O que vai fazer? | Silêncio, respiração |
-| 2–6 s | 1 → 2 | A mão empurra. Câmera acompanha a fila caindo: 1898, 1961, 1962 | só os números das peças | Isso já aconteceu antes? | Impactos graves e abafados, no ritmo |
+| 0–2 s | 1 | Mão de terno escuro e gravata vermelha empurra a peça gigante com o mapa de Cuba e 2026. Inclina no primeiro segundo; fila de peças atrás | mapa em âmbar, 2026 em marfim | Ele vai derrubar Cuba? | Respiração, pedra rangendo |
+| 2–6 s | 1 → 2 | Câmera acompanha a fila caindo, voltando no tempo: 1962, 1961, 1898 | só os números das peças | Isso já aconteceu antes? | Impactos graves e abafados, no ritmo |
 | 6–8 s | 2 | Noite de apagão. Calçada, mesa de dominó, uma senhora e vizinhos em volta de uma só lamparina. Carro antigo no escuro | nenhum | Quem são eles? | Grilos, rádio de pilha longe, pedras na mesa |
 | 8–10 s | 2 | Detalhe: o café treme, a chama da lamparina balança | nenhum | Eles sabem o que vem? | Impactos chegando |
 | 10–14 s | 2 | A sombra da peça gigante avança e a chama quase apaga. Corte para a mão de terno batucando os dedos | nenhum | A luz vai apagar? | Tudo some, só os dedos |
@@ -37,11 +37,12 @@ Primeiro vídeo feito com a skill `conteudo-viral`. **Conceito e primeiro quadro
 | Elemento | Como fica (proposta, aprovar no storyboard) |
 |---|---|
 | Datas 1898, 1961, 1962 | Bebas, branco gelo, presas à peça e acompanhando a queda |
-| Data 2026 | Bebas, âmbar: é a peça de agora |
+| Data 2026 | Bebas, marfim, menor, abaixo da ilha |
+| Mapa de Cuba | Contorno real em âmbar, gravado na peça (cenas 1, 7 e 8) |
 | Frase final | "Título de cinema": **Cuba** gigante em âmbar (Bebas), "não é peça" pequeno em branco, entrelinha curta, sem ponto final |
 | Fecho | `FechoSimples`: preto e logo branco pequeno, curto |
 
-Um só destaque âmbar por vez: 2026 no começo, Cuba no fim. Sem contador, sem gráfico de dados, sem efeito em cima dos cortes.
+Um só destaque âmbar por vez: a ilha gravada, depois o Cuba da frase final. Sem contador, sem gráfico de dados, sem efeito em cima dos cortes.
 
 ## Clipes
 **Tudo gerado por IA (decisão do dono, 28/12/2026): nada filmado.**
@@ -71,14 +72,14 @@ Imagens do dono em `referencias/`. As três parecem do mesmo filme; a ficha func
 - **03 café:** pronta. É a mesma xícara da 02
 - **Continuidade:** a senhora de cabelo prateado preso e vestido florido é a protagonista; a partir da 02 aprovada, gerar o plano próximo dela para as cenas 14–19 s
 
-### Proposta de abertura (28/12/2026, aguardando aprovação)
-- Ideia do dono: mostrar o **mapa de Cuba** na abertura. Proposta: a ilha gravada em âmbar na peça que a mão empurra, com 2026 menor em marfim. A peça passa a ser Cuba, e o título responde a isso
-- Contorno real em `cuba-contorno.json` (Natural Earth, domínio público); entra na edição, a IA não desenha o mapa. Prévia: `gerar_abertura_mapa.py`
+### Abertura aprovada pelo dono (28/12/2026)
+- Ideia do dono: mostrar o **mapa de Cuba** na abertura. A ilha gravada em âmbar na peça que a mão empurra, com 2026 menor em marfim. A peça passa a ser Cuba, e o título responde a isso
+- Contorno real em `cuba-contorno.json` (Natural Earth, domínio público); entra na edição, a IA não desenha o mapa. Desenhado em `gerar_quadros.py`
 - Junto: fila de peças gigantes atrás e empurrão já no primeiro segundo
-- Se aprovado: a senhora segura a peça **de Cuba** (cena 7) e é ela que volta a ficar de pé (cena 8); âmbar só na ilha e no "Cuba" final
+- A senhora segura a peça **de Cuba** (cena 7) e é ela que volta a ficar de pé (cena 8); âmbar só na ilha e no "Cuba" final
 
 ## Legenda do post
-> Mudam o ano e a desculpa, a mão é a mesma
+> Cuba de novo. Mudam o ano e a desculpa, a mão é a mesma
 > Manda para quem ainda chama isso de liberdade
 > Alegoria criada com IA
 
