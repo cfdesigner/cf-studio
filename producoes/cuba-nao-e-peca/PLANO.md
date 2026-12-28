@@ -88,6 +88,7 @@ Imagens do dono em `referencias/`. As três parecem do mesmo filme; a ficha func
 - **Vídeo da cena 3, teste 1 (descartado):** imagem da mesa gerada com o prompt da cena 2 (peças caindo na rua)
 - **Vídeo da cena 3, teste 2 (bom, 1080p):** usar de 1,2 a 3,5 s (ela põe a pedra, ele sorri)
 - **Vídeo da cena 4, teste 1 (bom, 1080p):** usar de 0,4 a 2,2 s; o tremor é em 1,04 s. Suavizar o vapor na edição
+- **Vídeo da cena 5, teste 1 (bom, 1080p):** usar de 0,7 a 3,1 s; sombra e limpeza da luz no fim da rua em `sombra_mesa.py`
 - **Continuidade:** a senhora de cabelo prateado preso e vestido florido é a protagonista; a partir da 02 aprovada, gerar o plano próximo dela para as cenas 14–19 s
 
 ### Abertura aprovada pelo dono (28/12/2026)
