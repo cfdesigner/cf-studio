@@ -76,7 +76,7 @@ Imagens do dono em `referencias/`. As três parecem do mesmo filme; a ficha func
 - **06 abertura limpa (28/12/2026):** o dono decidiu manter a imagem da mão; a fila da 05 foi montada atrás. Sem mapa nem ano, já com a cor: é a base do vídeo da cena 1
 - **Mapa com respiro:** a ilha ocupa cerca de 70% da largura da peça e nunca encosta nas laterais (pedido do dono)
 - **07 fila caindo:** segunda versão, oficial: as três peças tombam para o mesmo lado
-- **08 pedra na mesa:** muito boa, topo livre para a frase. Ajuste: manga curta, como na 04
+- **08 pedra na mesa:** muito boa, topo livre para a frase. Segunda versão, oficial, com a manga curta como na 04
 - **Cena 5 (sombra):** a versão gerada virou uma rua de Nova York, descartada. A sombra é feita na edição, sobre o vídeo da cena 3
 - **Cena 8 (peça de pé):** a versão gerada virou uma igreja e perdeu a ranhura, descartada. Usar `09-peca-de-pe-limpa.webp`, recorte da imagem da mão
 - **Som (28/12/2026):** 10 arquivos gerados no Magnific, com ok do dono (265 créditos), em `sons/`. A percussão veio com volume constante: o crescendo é feito na mixagem, e a pausa natural perto de 21,5 s do arquivo serve de corte seco
