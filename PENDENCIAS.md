@@ -255,7 +255,8 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 - [x] **[Claude]** Fase 1 acrescentada à skill (28/12/2026) com as aulas 1 e 2 e os PDFs do Protocolo Viral: filtro, conceito, estranheza, DNA visual, primeiro quadro e passo a passo
 - [x] **[Claude]** Aula 3 acrescentada (28/12/2026): implícito, tipos de onda, roteiro em batidas ou corrente; e 3 a 5 buscas prontas para o Pinterest
 - [ ] **[dono]** Mandar 4 a 6 imagens de referência (cor, textura e luz parecidas) para a ficha do DNA visual
-- [ ] **[dono]** Mandar as próximas aulas do Protocolo Viral; o Claude completa a skill (gerar, animar, publicar)
+- [x] **[Claude]** Skill `conteudo-viral` fechada na parte estratégica (28/12/2026), por decisão do dono; aulas técnicas ficaram de fora
+- [ ] **[dono + Claude]** Primeiro teste da skill com uma ideia real
 - [ ] **[dono]** Escolher o primeiro assunto para aplicar a estrutura (preencher o mapa de momentum, storyboard e aprovação antes de montar)
 - [ ] **[dono + Claude]** Depois de postar, anotar retenção aos 3 s, tempo médio e envios para calibrar a skill
 - [x] **[Claude]** Seção "Território do dono" na skill (10/12/2026): fio condutor = olhar de diretor, três pilares (viral com IA, dia a dia, bastidores) que se alternam, ponto de partida em situação vivida; views dos Reels registradas em `referencia.md`

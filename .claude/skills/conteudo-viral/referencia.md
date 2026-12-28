@@ -25,11 +25,12 @@
 
 ## Protocolo Viral (abrahub.studio), analisado em 28/12/2026
 
-Lido até agora: vídeo 1 "A Psicologia Viral" (22 min), vídeo 2 "Estética que prende" (12 min), vídeo 3 "Conceito que Vende" (21 min), PDF da aula 2 (3 de 4 páginas) e PDF da aula 3 (3 de 8 páginas; as outras vistas na tela do vídeo 3). Faltam as aulas seguintes (gerar, animar, publicar).
+Lido até agora: vídeo 1 "A Psicologia Viral" (22 min), vídeo 2 "Estética que prende" (12 min), vídeo 3 "Conceito que Vende" (21 min), PDF da aula 2 (3 de 4 páginas) e PDF da aula 3 (3 de 8 páginas; as outras vistas na tela do vídeo 3). Também a aula final, sobre ganhar dinheiro (14 min), que veio com o nome "04 - Keyframes". A aula de keyframes de verdade não foi encontrada, e a aula 5 é sobre plataformas de geração. **Decisão do dono (28/12/2026): fechar a skill só com a parte estratégica**, sem a parte técnica.
 
 - **Aula 1:** o cérebro prevê o que vem; o vídeo ganha quando quebra a previsão. Primeiro quadro, corrente de perguntas, estranheza com significado (contraste, contradição, simbolismo), símbolo emprestado.
 - **Aula 2:** bonito virou padrão; o que conta é ser reconhecível. Pinterest → imagens parecidas → ficha de estilo em JSON → testes.
 - **Aula 3:** aproveitar assunto que já está quente, achar o implícito, descartar com três perguntas, seis tipos de mensagem, roteiro em batidas (mais simples) ou corrente. O autor diz que os vídeos dele sem assunto em alta costumam render menos.
+- **Aula final:** quatro caminhos (afiliação, prestação de serviço, marcas, plataformas). Daqui só entrou a ideia de função do vídeo e convite na legenda; para o dono, o caminho natural é a prestação de serviço.
 - **Números ditos por ele na aula 3:** briga do Flow 38 mil no Instagram e 62 mil no X (mais de 700 visitas ao perfil, 23 cliques no link); festa 85 mil no X e quase 50 mil no Instagram; ratos 44 mil; torre 14 mil (postado no fim da onda); porcos 640 mil.
 - Os três tipos de onda (do dia, marcada, permanente) são **organização nossa**, não do curso: o jogo refeito em VHS rendeu quase 1 milhão sem depender de notícia do dia.
 - **Exemplos do autor:** jogo famoso refeito como fita VHS (~954 mil impressões no X, na tela) e porcos no poder, com símbolo de Orwell (~1 milhão de views e 31 mil compartilhamentos, na tela). Números dele, não verificados; só mostra os que deram certo.

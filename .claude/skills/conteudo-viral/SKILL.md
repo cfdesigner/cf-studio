@@ -7,6 +7,27 @@ description: Use SEMPRE que o dono trouxer uma ideia de produção nova e quiser
 
 Duas fases: **1. ideia e visual** (o que mostrar) e **2. momentum** (como prender). Base da fase 1: aulas e PDFs do curso Protocolo Viral, enviados pelo dono. Base da fase 2: análise de um anúncio de curso (agência Yotto, "VDA") que vende "o truque do momentum" sem revelar, mais pesquisa de práticas atuais. Detalhes e fontes em `referencia.md`. **Tudo aqui é heurística de mercado, não regra confirmada de algoritmo.** Meça sempre (retenção aos 3 s, tempo médio, envios) e ajuste.
 
+**Escopo: estratégia.** Decide o que dizer, por que alguém pararia, ficaria e voltaria. Não ensina ferramenta, plataforma, plano nem custo de geração: isso o dono domina e fica com as skills de produção.
+
+## Por onde o dono chega
+
+| Ele traz | O que fazer |
+|---|---|
+| Uma ideia | Passar direto pela Fase 1 e devolver o passo a passo preenchido |
+| Uma situação vivida ("hoje eu...") | Achar o implícito da situação e sugerir 2 ou 3 conceitos |
+| Um assunto em alta | Conferir se a janela está aberta e achar o ângulo dele |
+| Nada ("me dá ideias") | 3 ideias, uma de cada pilar, em uma linha cada, com a recomendada primeiro |
+
+**Antes de tudo, a função do vídeo.** Escolher UMA; ela decide o fecho e o que medir:
+
+| Função | Fecho combina com | Medir principalmente |
+|---|---|---|
+| Ser descoberto | "manda para quem..." | Envios, retenção aos 3 s |
+| Ser seguido | gancho para o próximo da série | Visitas ao perfil, seguidores |
+| Ser contratado | convite curto para o serviço, na legenda do post | Cliques no link, mensagens |
+
+View sem função vira número solto. Convite de serviço nunca atrapalha o fim do vídeo: vai na legenda ou no comentário fixado.
+
 ## Fase 1: ideia e visual
 
 Quando o dono trouxer uma ideia, devolver o **passo a passo preenchido** (`modelo-passo-a-passo.md`), não uma lista de perguntas.
@@ -20,7 +41,7 @@ Quando o dono trouxer uma ideia, devolver o **passo a passo preenchido** (`model
 | 5. Primeiro quadro | Um quadro que para o dedo sozinho | Aprovar antes de pensar no resto (`conceito.md`) |
 | 6. Tipo de roteiro | Batidas (padrão) ou corrente | Batidas quando houver IA e prazo curto (`conceito.md`) |
 
-A estranheza é **uma opção forte, não obrigação**: vídeo de dia a dia pode parar o dedo com uma situação verdadeira. As etapas 1, 2, 5 e 6 valem sempre.
+A estranheza é **uma opção forte, não obrigação**: vídeo de dia a dia pode parar o dedo com uma situação verdadeira. Nesse caso o conceito também pode ser uma afirmação simples ("todo mundo já ___") em vez de "E se ___?". As etapas 1, 2, 5 e 6 valem sempre.
 
 ## Fase 2: a ideia central do momentum
 
@@ -39,7 +60,7 @@ Sinais que as plataformas citam como principais (fontes secundárias, 2026): **t
 | Tempo | Função | Como |
 |---|---|---|
 | 0–3 s | **Gancho** (botão 1) | Visual inesperado + texto na primeira tela (muita gente assiste sem som). Sem logo, sem "oi pessoal", sem apresentação |
-| 3–6 s | **Promessa + laço aberto** | Diga o que a pessoa ganha e prometa algo que só se resolve depois ("existe um truque", "no fim eu mostro") |
+| 3–6 s | **Promessa + laço aberto** | Vídeo sem fala: a segunda cena confirma o conceito e deixa uma dúvida no ar. Com fala: diga o que a pessoa ganha e prometa algo que só se resolve depois ("existe um truque", "no fim eu mostro") |
 | meio | **Valor com quebras** (botão 2) | A cada 2 a 4 s muda algo: corte, ângulo, B-roll, palavra em destaque, zoom, som. Mostrar fazendo, não só dizer |
 | final | **Fecho + próximo passo** (botão 3) | Pedido pequeno e único (assistir o próximo, mandar para alguém, salvar). Resolve o laço, abre outro |
 
@@ -55,7 +76,7 @@ Escolha UM para os 3 primeiros segundos e confirme que **tem relação com o ass
 - **Número ou prova na tela:** "21 minutos, 100% celular"
 - **Escala ou absurdo:** objeto gigante, lugar improvável
 
-Regras: um gancho por vídeo, rosto ou ação nos primeiros 1,5 s, nada de abertura lenta.
+Regras: um gancho por vídeo, rosto ou ação nos primeiros 1,5 s, nada de abertura lenta. O gancho visual **é** o primeiro quadro aprovado na Fase 1, não uma segunda ideia.
 
 ## Ganchos de fala e texto (escolha um)
 
@@ -70,6 +91,8 @@ Regras: um gancho por vídeo, rosto ou ação nos primeiros 1,5 s, nada de abert
 Legenda: **sem ponto final nem reticências** (regra do dono); palavra-chave grande em destaque no momento certo.
 
 ## Retenção: quebras de padrão (a cada 2 a 4 s)
+
+Vale para vídeo com fala. Em vídeo de batidas o próprio corte já é a quebra (cenas de 1 a 2 s): não somar efeito em cima.
 
 Alterne sem exagerar (**limpo e premium**, regra do dono): corte de ângulo, B-roll que ilustra a fala, palavra grande, número/contador, mudança de cor ou grade, zoom suave, troca de plano, gráfico animado. Cada quebra tem que **servir à fala**, não só mexer na tela. Efeitos sonoros sempre baixos e sem clique (regra do dono).
 
@@ -102,19 +125,34 @@ Regras:
 - **Ponto de partida pode ser uma situação real**, não um tema: "hoje eu vivi X, quero transformar em conteúdo". Contar em poucos segundos, com o visual filmado por ele e a edição cinematográfica no acabamento; a reflexão sai da própria situação, sem forçar efeito.
 - **Todo vídeo precisa de uma ligação com o território** (o olhar, o dia a dia ou o processo). Vídeo solto de IA, sem ligação, rende alcance mas não leva ao próximo.
 - **Nenhum personagem vira marca do canal.** O alienígena do skate é um conteúdo entre outros (decisão do dono, 10/12/2026); não repetir por padrão.
-- **Ele ainda não tem o olhar treinado para pedir:** nesta fase, ao planejar com ele, **sugerir 2 ou 3 ideias** de vídeo a partir do que ele contar do dia, uma por vez, e deixar ele escolher. Com o tempo ele passa a trazer as situações.
+- **Ele ainda não tem o olhar treinado para pedir:** nesta fase, ao planejar com ele, **sugerir 2 ou 3 ideias** de vídeo a partir do que ele contar do dia e deixar ele escolher uma. Com o tempo ele passa a trazer as situações.
 - Autoridade vem de **fazer e mostrar**, não de explicar: preferir mostrar o dia e o processo a falar sobre conteúdo visual.
 - Manter formatos recorrentes e nomeados (série "Episódio NN"), com o mesmo visual.
 - Registrar o que funcionou em `referencia.md` (views, retenção, envios por pilar) e ajustar a mistura de pilares.
 
 ## Como usar (fluxo)
 
-1. Entender objetivo, público e plataforma. Perguntar só o que faltar.
+1. Definir a **função** do vídeo e o **pilar do território** (viral com IA, dia a dia ou bastidores), com a ligação ao olhar do dono. Perguntar só o que faltar.
 2. **Fase 1:** entregar o passo a passo preenchido e aprovar o conceito e o primeiro quadro com o dono.
-3. Dizer a qual **pilar do território** o vídeo pertence (viral com IA, dia a dia ou bastidores) e qual é a ligação com o olhar do dono. Preencher o **mapa de momentum** (`modelo-mapa-momentum.md`): o botão de cada trecho, o gancho visual, o gancho de fala, o laço aberto, a pergunta aberta de cada cena e o fecho.
-4. Passar para o storyboard e o plano de edição (skills `plano-de-edicao`, `producao-de-video`), com o design system escolhido (`design-systems`).
+3. **Fase 2:** preencher o **mapa de momentum** (`modelo-mapa-momentum.md`): o botão de cada trecho, o gancho visual, o gancho de fala, o laço aberto, a pergunta aberta de cada cena e o fecho.
+4. Passar pela **revisão final** (abaixo). Depois, para o storyboard e o plano de edição (skills `plano-de-edicao`, `producao-de-video`), com o design system escolhido (`design-systems`).
 5. Mostrar ao dono e esperar aprovação (frases e escolhas de estilo novas também). Só depois montar.
 6. Depois de postar: registrar retenção aos 3 s, tempo médio, envios, salvamentos, **visitas ao perfil, novos seguidores e cliques no link**, e anotar o que funcionou em `referencia.md`.
+
+## Revisão final (antes do storyboard)
+
+Responder sim ou não, com honestidade, e mostrar ao dono só o que falhou e como corrigir:
+
+1. O primeiro quadro para o dedo sozinho, sem som e sem explicação?
+2. O conceito cabe em uma linha?
+3. Existe um sentimento por baixo do assunto, e não só o fato?
+4. Todo detalhe estranho tem significado?
+5. Cada cena abre ou responde uma pergunta?
+6. O fecho resolve o laço aberto?
+7. Dá para dizer quem mandaria isso para quem, e por quê?
+8. Só o dono poderia ter feito este vídeo?
+
+"Não" em 1, 2 ou 8: voltar à Fase 1. Nos outros: corrigir no mapa. **Nunca prometer que vai viralizar**: a skill aumenta a chance, quem confirma é a medição.
 
 ## Cuidados
 

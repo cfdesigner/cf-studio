@@ -4,6 +4,7 @@ O dono chega com uma ideia; o Claude devolve isto **já preenchido**, com o que 
 
 ## 1. Ideia e filtro
 - **Ideia do dono:**
+- **Função** (ser descoberto / ser seguido / ser contratado):
 - **Pilar do território** (viral com IA / dia a dia / bastidores):
 - **Imagem forte?** · **Janela aberta?** (como foi conferido) · **Mensagem?**
 - **Tipo de onda:** do dia (postar até ___) / marcada (data ___) / permanente
@@ -27,13 +28,14 @@ O dono chega com uma ideia; o Claude devolve isto **já preenchido**, com o que 
 - **Tipo:** batidas / corrente
 - Mapa de momentum (`modelo-mapa-momentum.md`), com a pergunta aberta de cada cena
 
-## 6. Produção
-- **Pasta:** `producoes/<nome>/` para o código; arquivos gerados ficam fora do Git, separados em ideias, imagens e vídeos
+## 6. Quem faz o quê
 - **O que o dono grava ou gera:** (lista curta, com formato, duração e enquadramento)
 - **O que o Claude faz:**
-- **Custo**, se houver IA paga: 
 
-## 7. Aprovações
+## 7. Revisão final e aprovações
+- **Revisão final** (8 perguntas do `SKILL.md`): o que falhou e como corrigir
+- **Legenda do post:** uma frase que continua a ideia + um pedido só, conforme a função
+
 1. Conceito → 2. Primeiro quadro → 3. Storyboard → 4. Vídeo
 
 ## 8. Depois de postar
