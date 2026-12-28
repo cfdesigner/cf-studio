@@ -77,7 +77,7 @@ Imagens do dono em `referencias/`. As três parecem do mesmo filme; a ficha func
 
 ### Abertura aprovada pelo dono (28/12/2026)
 - Ideia do dono: mostrar o **mapa de Cuba** na abertura. A ilha gravada em âmbar na peça que a mão empurra, com 2026 menor em marfim. A peça passa a ser Cuba, e o título responde a isso
-- Contorno real em `cuba-contorno.json` (Natural Earth, domínio público); entra na edição, a IA não desenha o mapa. Desenhado em `gerar_quadros.py`
+- Contorno real em `cuba-contorno.json` (Natural Earth, domínio público); entra na edição, a IA não desenha o mapa. **Proporção real sempre (2,93 de largura por 1 de altura), nunca achatada pela perspectiva** (pedido do dono): função `mapa()` em `gerar_quadros.py`. Desenhado em `gerar_quadros.py`
 - Junto: fila de peças gigantes atrás e empurrão já no primeiro segundo
 - A senhora segura a peça **de Cuba** (cena 7) e é ela que volta a ficar de pé (cena 8); âmbar só na ilha e no "Cuba" final
 

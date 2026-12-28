@@ -32,6 +32,13 @@ def grava(im,l,quad,mi=.45): # cor na pedra, com sombra de baixo relevo
     w=np.asarray(warp(l,quad),float); a=w[...,3]/255; t=np.asarray(im,float); lum=(t@[.2126,.7152,.0722])/150
     sh=np.clip(a-np.roll(np.roll(a,-5,0),-4,1),0,1); r=t*(1-a*.92)[...,None]+w[...,:3]*(np.clip(lum,mi,1.25)*a*.92)[...,None]
     return Image.fromarray(np.clip(r*(1-.6*sh)[...,None],0,255).astype('uint8'))
+def mapa(im,centro,ang,vert,larg,mi=.45,t=.5,obl=1):
+    """Grava Cuba com a proporcao real (largura/altura do contorno). ang: inclinacao da ranhura; vert: direcao do lado da peca (graus, y para baixo).
+    A altura nunca e achatada: so a direcao acompanha a peca (t: 0 = sem deformar, 1 = todo o angulo da peca)."""
+    p=np.array([c for q_ in P for c in q_]); d=p.max(0)-p.min(0); r=d[0]/d[1]; rv=r/obl # obl>1: peca vista de lado, a largura encurta e a altura nao
+    a,v=np.radians(ang),np.radians((1-t)*(ang+90)+t*vert)
+    u=np.array([np.cos(a),np.sin(a)])*larg/2; w=np.array([np.cos(v),np.sin(v)])*larg/rv/2; c=np.array(centro,float)
+    return grava(im,ilha(1200,round(1200/r)+8,1190),[tuple(c-u-w),tuple(c+u-w),tuple(c+u+w),tuple(c-u+w)],mi)
 MARF=(255,248,232)
 q={}
 f1=mao.copy(); f1.paste(f1.crop((135,1385,192,1413)).filter(ImageFilter.GaussianBlur(3)),(135,1349))
@@ -49,7 +56,7 @@ f0=f1.copy()
 for x,yt,l,b in ((1085,900,70,.22),(1030,760,95,.3),(950,590,130,.4)):
     peca(f0,[(x-l,yt+40),(x+l*.6,yt),(x+l*1.1,1950),(x-l*.2,1950)],[(x+l*.6,yt),(x+l*.85,yt+30),(x+l*1.35,1950),(x+l*1.1,1950)],None,GELO,b)
 ms=Image.new('L',(W,H),0); ImageDraw.Draw(ms).polygon([(0,0),(740,176),(808,262),(1112,2000),(0,2000)],fill=255); f0.paste(f1,(0,0),ms.filter(ImageFilter.GaussianBlur(1)))
-f0=grava(f0,ilha(900,820,880),[(350,475),(748,190),(782,690),(294,945)]); q['01']=grava(f0,placa('2026',MARF,900,430,260),[(300,985),(785,735),(800,960),(275,1225)],.92)
+f0=mapa(f0,(548,580),-28,97,480,.45,.6,1.4); q['01']=grava(f0,placa('2026',MARF,900,430,260),[(300,985),(785,735),(800,960),(275,1225)],.92)
 bg=luz(mao.crop((0,0,300,533)).resize((W,H)).filter(ImageFilter.GaussianBlur(26)),1.7,.5,.4,base=.25)
 peca(bg,[(800,150),(1050,120),(1075,760),(830,800)],[(1050,120),(1095,150),(1118,770),(1075,760)],'1898',GELO,.42)
 peca(bg,[(420,330),(750,265),(850,1150),(525,1225)],[(750,265),(810,310),(910,1165),(850,1150)],'1961',GELO,.6)
@@ -64,8 +71,8 @@ a=np.asarray(mesa2,float); s=1-np.exp(-(((x-530)/230)**2+((y-1195)/150)**2))
 q['05']=Image.fromarray(np.clip(a*(1-.8*s)[...,None]*1.15,0,255).astype('uint8'))
 q['06']=cobre(base1,(330,1130,330+400,1130+711))
 v=luz(Image.open(R/'04-senhora-segura-a-peca.webp').convert('RGB'),1.08,.45,.5,.6,.55,.6)
-q['07']=grava(v,ilha(900,1900,820),[(405,470),(664,335),(735,930),(476,1005)],.6)
-q['08']=luz(cobre(grava(mao,ilha(900,820,880),[(350,475),(748,190),(782,690),(294,945)]),(300,0,947,1150)),1.4,.45,.45,base=.32,t=(.96,1,1))
+q['07']=mapa(v,(574,675),-20,81,300,.6,.8,1.4)
+q['08']=luz(cobre(mapa(mao,(548,580),-28,97,480,.45,.6,1.4),(300,0,947,1150)),1.4,.45,.45,base=.32,t=(.96,1,1))
 f=luz(cobre(cafe,(452,720,1112,1893)),1.0,.45,.68,.6,.3,.2); f=brilho(f,[(40,560,30)]); d=ImageDraw.Draw(f)
 d.text((W/2,470),'CUBA',font=F(560),fill=AMB,anchor='mm'); d.text((W/2,745),'NÃO É PEÇA',font=F(150),fill=GELO,anchor='mm'); q['09']=f
 k=Image.new('RGB',(W,H),(11,12,14)); l=Image.open(A.parent.parent/'design-systems/cfdesigner/assets/logos/cfdesigner-stacked-white.png').convert('RGBA'); l.thumbnail((330,330)); k.paste(l,((W-l.width)//2,(H-l.height)//2),l); q['10']=k
