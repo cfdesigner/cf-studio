@@ -14,12 +14,13 @@ Quando o dono trouxer uma ideia, devolver o **passo a passo preenchido** (`model
 | Etapa | Saída | Detalhe |
 |---|---|---|
 | 1. Filtro | Segue, ajusta ou troca | 3 perguntas: imagem forte? janela aberta? mensagem? (`conceito.md`) |
-| 2. Conceito | Uma linha: "E se ___?" | 2 ou 3 versões para o dono escolher (`conceito.md`) |
+| 2. Conceito | O que está implícito + uma linha: "E se ___?" | 2 ou 3 versões para o dono escolher (`conceito.md`) |
 | 3. Estranheza | Contraste, contradição ou simbolismo, com significado | Se o detalhe não acrescenta, sai (`conceito.md`) |
 | 4. DNA visual | Ficha de estilo reutilizável | Sugerir 3 a 5 buscas prontas para o Pinterest → 4 a 6 imagens do dono → ficha em `dna/` (`dna-visual.md`) |
 | 5. Primeiro quadro | Um quadro que para o dedo sozinho | Aprovar antes de pensar no resto (`conceito.md`) |
+| 6. Tipo de roteiro | Batidas (padrão) ou corrente | Batidas quando houver IA e prazo curto (`conceito.md`) |
 
-A estranheza é **uma opção forte, não obrigação**: vídeo de dia a dia pode parar o dedo com uma situação verdadeira. As etapas 1, 2 e 5 valem sempre.
+A estranheza é **uma opção forte, não obrigação**: vídeo de dia a dia pode parar o dedo com uma situação verdadeira. As etapas 1, 2, 5 e 6 valem sempre.
 
 ## Fase 2: a ideia central do momentum
 
@@ -113,7 +114,7 @@ Regras:
 3. Dizer a qual **pilar do território** o vídeo pertence (viral com IA, dia a dia ou bastidores) e qual é a ligação com o olhar do dono. Preencher o **mapa de momentum** (`modelo-mapa-momentum.md`): o botão de cada trecho, o gancho visual, o gancho de fala, o laço aberto, a pergunta aberta de cada cena e o fecho.
 4. Passar para o storyboard e o plano de edição (skills `plano-de-edicao`, `producao-de-video`), com o design system escolhido (`design-systems`).
 5. Mostrar ao dono e esperar aprovação (frases e escolhas de estilo novas também). Só depois montar.
-6. Depois de postar: registrar retenção aos 3 s, tempo médio, envios e salvamentos, e anotar o que funcionou em `referencia.md`.
+6. Depois de postar: registrar retenção aos 3 s, tempo médio, envios, salvamentos, **visitas ao perfil, novos seguidores e cliques no link**, e anotar o que funcionou em `referencia.md`.
 
 ## Cuidados
 

@@ -253,6 +253,7 @@ Ideia: ir com calma, estudar mais o grupo e só apresentar quando houver uma ver
 
 - [x] **[Claude]** Skill `conteudo-viral` criada a partir da análise do anúncio da Yotto (VDA) e de pesquisa: 3 botões, linha do tempo, ganchos visuais e de fala, série, mapa de momentum
 - [x] **[Claude]** Fase 1 acrescentada à skill (28/12/2026) com as aulas 1 e 2 e os PDFs do Protocolo Viral: filtro, conceito, estranheza, DNA visual, primeiro quadro e passo a passo
+- [x] **[Claude]** Aula 3 acrescentada (28/12/2026): implícito, tipos de onda, roteiro em batidas ou corrente; e 3 a 5 buscas prontas para o Pinterest
 - [ ] **[dono]** Mandar 4 a 6 imagens de referência (cor, textura e luz parecidas) para a ficha do DNA visual
 - [ ] **[dono]** Mandar as próximas aulas do Protocolo Viral; o Claude completa a skill (gerar, animar, publicar)
 - [ ] **[dono]** Escolher o primeiro assunto para aplicar a estrutura (preencher o mapa de momentum, storyboard e aprovação antes de montar)

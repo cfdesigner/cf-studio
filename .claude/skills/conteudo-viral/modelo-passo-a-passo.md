@@ -6,9 +6,11 @@ O dono chega com uma ideia; o Claude devolve isto **já preenchido**, com o que 
 - **Ideia do dono:**
 - **Pilar do território** (viral com IA / dia a dia / bastidores):
 - **Imagem forte?** · **Janela aberta?** (como foi conferido) · **Mensagem?**
+- **Tipo de onda:** do dia (postar até ___) / marcada (data ___) / permanente
 - **Veredito:** segue / ajustar o ângulo / trocar
 
 ## 2. Conceito
+- **Assunto:** · **implícito** (o que as pessoas sentem e não dizem):
 - **E se ___?** (2 ou 3 versões, com a recomendada primeiro)
 - **Regra da estranheza:** · contrasta: · significa: · emoção:
 - **Símbolo emprestado** (se houver):
@@ -22,9 +24,11 @@ O dono chega com uma ideia; o Claude devolve isto **já preenchido**, com o que 
 - **Descrição:** · **texto na tela:** · **prompt** (se for IA):
 
 ## 5. Roteiro
+- **Tipo:** batidas / corrente
 - Mapa de momentum (`modelo-mapa-momentum.md`), com a pergunta aberta de cada cena
 
 ## 6. Produção
+- **Pasta:** `producoes/<nome>/` para o código; arquivos gerados ficam fora do Git, separados em ideias, imagens e vídeos
 - **O que o dono grava ou gera:** (lista curta, com formato, duração e enquadramento)
 - **O que o Claude faz:**
 - **Custo**, se houver IA paga: 
@@ -33,4 +37,4 @@ O dono chega com uma ideia; o Claude devolve isto **já preenchido**, com o que 
 1. Conceito → 2. Primeiro quadro → 3. Storyboard → 4. Vídeo
 
 ## 8. Depois de postar
-- Retenção aos 3 s, tempo médio, envios e salvamentos → `referencia.md`
+- Retenção aos 3 s, tempo médio, envios, salvamentos, visitas ao perfil, seguidores e cliques no link → `referencia.md`

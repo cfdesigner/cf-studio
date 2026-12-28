@@ -26,7 +26,7 @@ Regras:
 - Em inglês; cada combinação junta **uma textura + uma cor + uma luz**. Autor ou estética com nome só quando ajudar, no lugar de um dos termos ou no fim.
 - As opções precisam ser **diferentes entre si** (não variações da mesma), com a recomendada primeiro.
 - Escolher pelo **conceito e pela emoção** da peça, e traduzir cada termo em português simples.
-- Uma delas puxa para o território do dono, com o tema em português se funcionar melhor (ex.: `maracatu 35mm film still`).
+- Uma delas puxa para o território do dono, **variando conforme a ideia** (praia, forró, maracatu, natureza, bastidores...), nunca o mesmo tema por padrão. O tema pode ir em português.
 - Se a busca vier pobre, tirar um termo; se vier genérica, trocar a textura ou somar um autor.
 - Se já houver ficha aprovada em `dna/`, não sugerir estética nova: no máximo buscas de enquadramento e cenário dentro dela.
 - Fechar com o pedido: "salve de 4 a 6 imagens parecidas entre si e me mande".
