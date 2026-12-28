@@ -1,6 +1,6 @@
 # Cuba não é peça (Reels, 9:16, ~23 s)
 
-Primeiro vídeo feito com a skill `conteudo-viral`. **Conceito e primeiro quadro aprovados pelo dono em 28/12/2026.** Falta: aprovar o visual, o roteiro e o storyboard. Nada gerado ainda.
+Primeiro vídeo feito com a skill `conteudo-viral`. **Conceito e primeiro quadro aprovados pelo dono em 28/12/2026.** Visual e storyboard aprovados no mesmo dia. Falta gerar 6 imagens e os clipes.
 
 ## Ideia
 - **Conceito:** E se um império jogasse dominó com o mundo, e uma ilha se recusasse a cair?
@@ -66,7 +66,7 @@ Ficha `sombra-e-lampada` (aprovada) e três prompts em `PROMPTS-TESTE.md`. Leitu
 **Aprovado pelo dono em 28/12/2026:** a cena da calçada é **noite de apagão, com uma só lamparina**. A sombra da peça ameaça apagar a única luz; no fim ela continua acesa.
 
 ### Resultado dos testes (28/12/2026)
-Imagens do dono em `referencias/`. As três parecem do mesmo filme; a ficha funciona. **DNA visual aprovado pelo dono em 28/12/2026.** Storyboard em `storyboard.html` (gerar com `gerar_quadros.py` e `gerar_storyboard.py`), aguardando aprovação.
+Imagens do dono em `referencias/`. As três parecem do mesmo filme; a ficha funciona. **DNA visual aprovado pelo dono em 28/12/2026.** Storyboard em `storyboard.html` (gerar com `gerar_quadros.py` e `gerar_storyboard.py`), **aprovado pelo dono em 28/12/2026**. Próximo: o dono gera as 6 imagens; depois, prompts de movimento por cena. A correção de cor é feita na edição, sobre os clipes.
 - **01 mão e peça (versão final, trocada pelo dono em 28/12/2026):** primeiro quadro. Terno e gravata vermelha comprida aparecem inteiros, sem rosto; a peça tem cara de pedra antiga e rachada, e as próximas peças gigantes seguem esse material. Mais clara que as outras (mediana 92): na edição, gama ~1,4 e bordas escuras (cai para 34) e apagar a luz branca acesa atrás do ombro. Espaço livre acima da ranhura para "2026"
 - **02 mesa (versão nova do dono, 28/12/2026):** a senhora ficou em primeiro plano, a xícara está na mesa e a rua, apagada. Na edição: apagar o reflexo laranja no fim da rua e clarear de leve (gama ~0,86)
 - **03 café:** pronta. É a mesma xícara da 02
