@@ -43,6 +43,10 @@ MARF=(255,248,232)
 q={}
 f1=mao.copy(); f1.paste(f1.crop((135,1385,192,1413)).filter(ImageFilter.GaussianBlur(3)),(135,1349))
 f1=luz(f1,1.4,.40,.66); base1=f1.copy()
+# partidas/: quadro final de cada cena, com cor e sem mapa, ano ou texto, para gerar os videos
+D=A/'partidas'; D.mkdir(exist_ok=True)
+def sai(i,n): i.convert('RGB').resize((1080,1920),Image.LANCZOS).save(D/f'{n}.png')
+sai(base1.crop((240,930,842,2000)),'cena-6-dedos')
 # pedra lisa, tirada da parte de cima da peca
 tex=mao.transform((520,1000),Image.PERSPECTIVE,coef([(0,0),(520,0),(520,1000),(0,1000)],[(352,490),(742,205),(790,640),(300,900)]),Image.BICUBIC)
 def peca(bg,quad,lado,t,cor,b,il=False):
@@ -59,23 +63,31 @@ fm=Image.new('L',fila.size,0); ImageDraw.Draw(fm).polygon([(0,55*k),(65*k,54*k),
 f0.paste(fila,(805,560),fm.filter(ImageFilter.GaussianBlur(1.2)))
 ms=Image.new('L',(W,H),0); ImageDraw.Draw(ms).polygon([(0,0),(740,176),(808,262),(1112,2000),(0,2000)],fill=255); f0.paste(f1,(0,0),ms.filter(ImageFilter.GaussianBlur(1)))
 f0.save(R/'06-abertura-limpa.webp',quality=94) # sem mapa nem ano: base para gerar o video da cena 1
+sai(f0,'cena-1-empurrao')
 f0=mapa(f0,(556,578),-28,97,345,.45,.6,1.4); q['01']=grava(f0,placa('2026',MARF,900,430,260),[(300,985),(785,735),(800,960),(275,1225)],.92)
 v=luz(Image.open(R/'07-fila-caindo.webp').convert('RGB'),1.15,.5,.55,.6,.45,.5)
+sai(v,'cena-2-fila')
 for t,qd in (('1962',[(338,905),(440,900),(392,1172),(258,1168)]),('1961',[(556,800),(722,818),(652,1118),(503,1108)]),('1898',[(874,790),(1040,845),(955,1150),(784,1116)])): v=grava(v,placa(t,MARF,520,560,290),qd,.9)
 q['02']=v
 m=np.asarray(mesa,float).copy(); y,x=np.mgrid[0:H,0:W]
 z=np.clip((x-730)/40,0,1)*np.clip((y-560)/80,0,1)*np.clip((1030-y)/12,0,1); g=m@[.2126,.7152,.0722]
 quente=np.clip((m[...,0]-m[...,2]-8)/20,0,1)*z; m=m*(1-quente[...,None])+(g*.45)[...,None]*np.array([.8,1.05,1.05])*quente[...,None] # apaga o laranja do fim da rua
 mesa2=Image.fromarray(m.astype('uint8')); q['03']=luz(mesa2,.86,.42,.63,.6,.5,.75)
+sai(q['03'],'cena-3-mesa'); sai(q['03'],'cena-5-eles-percebem')
 q['04']=luz(cafe,.95,.4,.65,.6,.5,.7)
+sai(q['04'],'cena-4-cafe')
 a=np.asarray(mesa2,float); s=1-np.exp(-(((x-530)/230)**2+((y-1195)/150)**2))
 q['05']=Image.fromarray(np.clip(a*(1-.8*s)[...,None]*1.15,0,255).astype('uint8'))
 q['06']=cobre(base1,(330,1130,330+400,1130+711))
-v=luz(Image.open(R/'04-senhora-segura-a-peca.webp').convert('RGB'),1.08,.45,.5,.6,.55,.6)
+v=Image.open(R/'04-senhora-segura-a-peca.webp').convert('RGB'); b=(1055,1790,1125,1900); p=v.crop((b[0]-110,b[1],b[2]-110,b[3])) # tira o sapato do canto
+k=Image.new('L',p.size,0); ImageDraw.Draw(k).rectangle((14,14,90,96),fill=255); v.paste(p,b[:2],k.filter(ImageFilter.GaussianBlur(6)))
+v=luz(v,1.08,.45,.5,.6,.55,.6)
+sai(v,'cena-7-ela-segura')
 q['07']=mapa(v,(567,682),-18,81,198,.6,.8,1.4)
 cobre(mao,(300,0,947,1150)).save(R/'09-peca-de-pe-limpa.webp',quality=94) # sem mapa: base do video da cena 8
 q['08']=luz(cobre(mapa(mao,(556,578),-28,97,345,.45,.6,1.4),(300,0,947,1150)),1.4,.45,.45,base=.32,t=(.96,1,1))
-f=luz(Image.open(R/'08-pedra-na-mesa.webp').convert('RGB'),1.02,.42,.66,.6,.4,.5); d=ImageDraw.Draw(f)
+sai(luz(cobre(mao,(300,0,947,1150)),1.4,.45,.45,base=.32,t=(.96,1,1)),'cena-8-de-pe')
+f=luz(Image.open(R/'08-pedra-na-mesa.webp').convert('RGB'),1.02,.42,.66,.6,.4,.5); sai(f,'cena-9-pedra'); d=ImageDraw.Draw(f)
 d.text((W/2,425),'CUBA',font=F(490),fill=AMB,anchor='mm'); d.text((W/2,652),'NÃO É PEÇA',font=F(125),fill=GELO,anchor='mm'); q['09']=f
 k=Image.new('RGB',(W,H),(11,12,14)); l=Image.open(A.parent.parent/'design-systems/cfdesigner/assets/logos/cfdesigner-stacked-white.png').convert('RGBA'); l.thumbnail((330,330)); k.paste(l,((W-l.width)//2,(H-l.height)//2),l); q['10']=k
 for n,i in q.items(): i.resize((720,1280),Image.LANCZOS).save(O/f'{n}.webp',quality=84)

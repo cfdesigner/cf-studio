@@ -1,6 +1,6 @@
 # Prompts dos vídeos
 
-Imagem indicada como primeiro quadro (gerar com `python3 gerar_partidas.py`), 9:16, maior resolução, sem áudio.
+Imagem indicada como primeiro quadro (gerar com `python3 gerar_quadros.py <Bebas.ttf>`), 9:16, maior resolução, sem áudio.
 
 ## Cena 1: A mão empurra
 
@@ -20,7 +20,7 @@ The colossal stone tiles fall like dominoes toward the right, one pushing the ne
 
 ## Cena 3: A mesa
 
-Imagem: `partidas/cena-3-e-5-mesa.png` · 5 s
+Imagem: `partidas/cena-3-mesa.png` · 5 s
 
 ```
 Locked-off wide shot of a dark street during a blackout. The four people keep playing dominoes calmly around the oil lamp. The old woman places one tile on the table, the others watch, one man smiles slightly. The flame flickers gently and its warm light moves softly on their faces. Slow, natural, minimal movement. Photorealistic, cinematic, real weight and physics. The stone surfaces stay completely blank: no text, no numbers, no symbols, no dots. No new people or objects appear. No cuts, no music.
@@ -36,7 +36,7 @@ Locked-off close-up. The table receives two distant, heavy tremors, about one se
 
 ## Cena 5: Eles percebem
 
-Imagem: `partidas/cena-3-e-5-mesa.png` · 5 s
+Imagem: `partidas/cena-5-eles-percebem.png` · 5 s
 
 ```
 Locked-off wide shot, same framing from start to end. The four people stop playing and freeze. Slowly, all of them raise their heads and look up at something enormous outside the frame, behind the camera. The flame of the oil lamp shrinks until it is almost out, and the street gets darker, but the flame never dies. Tense and silent. Photorealistic, cinematic, real weight and physics. The stone surfaces stay completely blank: no text, no numbers, no symbols, no dots. No new people or objects appear. No cuts, no music.
