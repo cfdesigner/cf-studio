@@ -71,6 +71,12 @@ Imagens do dono em `referencias/`. As três parecem do mesmo filme; a ficha func
 - **03 café:** pronta. É a mesma xícara da 02
 - **Continuidade:** a senhora de cabelo prateado preso e vestido florido é a protagonista; a partir da 02 aprovada, gerar o plano próximo dela para as cenas 14–19 s
 
+### Proposta de abertura (28/12/2026, aguardando aprovação)
+- Ideia do dono: mostrar o **mapa de Cuba** na abertura. Proposta: a ilha gravada em âmbar na peça que a mão empurra, com 2026 menor em marfim. A peça passa a ser Cuba, e o título responde a isso
+- Contorno real em `cuba-contorno.json` (Natural Earth, domínio público); entra na edição, a IA não desenha o mapa. Prévia: `gerar_abertura_mapa.py`
+- Junto: fila de peças gigantes atrás e empurrão já no primeiro segundo
+- Se aprovado: a senhora segura a peça **de Cuba** (cena 7) e é ela que volta a ficar de pé (cena 8); âmbar só na ilha e no "Cuba" final
+
 ## Legenda do post
 > Mudam o ano e a desculpa, a mão é a mesma
 > Manda para quem ainda chama isso de liberdade
