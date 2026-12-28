@@ -17,8 +17,15 @@
 - Nada de ferido, sangue ou porto real
 
 ## Geração (Seedream 5.5 no Magnific, 9:16, 2k)
-O dono pediu para gerar tudo por aqui (28/12/2026), começando por 3 imagens para aprovar. **As próximas esperam o ok dele.**
+O dono pediu para gerar tudo por aqui (28/12/2026), começando por 3 imagens para aprovar. As outras 13 foram aprovadas e geradas no mesmo dia.
 - Cena 1 pronta, 170 créditos: [1A caça](https://www.magnific.com/app/creation/1lE9ommr4r), [1B sombra](https://www.magnific.com/app/creation/SyKACnhUb8), [1C lençol](https://www.magnific.com/app/creation/s7qRvz9l8e). Cópias em `tres-segundos/`; originais PNG em `out/`, fora do git
 - Referências das próximas: 1A (lugar e paleta) + estilo do Eletroposto. 60 créditos cada
-- Faltam 13 imagens, 780 créditos (5E é feito na edição; 6C sai de 6A)
+- Cenas 2 a 6 prontas, 780 créditos (950 no total): [2A relógio](https://www.magnific.com/app/creation/LwH3fFDswO), [2B quarto](https://www.magnific.com/app/creation/tCM1nVMmZJ), [2C cachorro](https://www.magnific.com/app/creation/hupxceHvqL), [3A clarão](https://www.magnific.com/app/creation/w41zFrX7EI), [3B parede](https://www.magnific.com/app/creation/3z7esOSREY), [4A telhado](https://www.magnific.com/app/creation/TdZf9z1VNR), [4B olho](https://www.magnific.com/app/creation/EbogDhfuuO), [5A cortina](https://www.magnific.com/app/creation/6AUDj4YiJO), [5B copo](https://www.magnific.com/app/creation/8aTKzBAIrU), [5C lençol solto](https://www.magnific.com/app/creation/DoGuiDbpcl), [5D rua](https://www.magnific.com/app/creation/aFdL0BVfSh), [6A fumaça](https://www.magnific.com/app/creation/s7qRfkZl8e), [6B mão](https://www.magnific.com/app/creation/IfVkYmPtvE). 5E é feito na edição; 6C sai de 6A
+- Falha conhecida: em 5B (e nos relógios pequenos de 2B, 2C e 5A) o relógio marca perto de 2h; só 2A marca 3h certo
 - As imagens vêm com cara de dia; a noite entra na cor, com o vermelho protegido (`simular_desenho.py`)
+
+## Simulação inteira (28/12/2026)
+`som_desenho.py <som.wav>` e depois `montar_desenho.py <Bebas.ttf> <som.wav> <saida.mp4>`. São 22,7 s com a logo; clarão em 7,125 s e som em 10,125 s.
+- **Sem aviso de IA na tela** (dono: é animação)
+- **Duas músicas** (dono): uma calma nos momentos calmos, uma intensa nos intensos. Na simulação, violão sintetizado (provisório) e a percussão que já existia; silêncio total entre o clarão e o som
+- **Duas frases:** "Precisão para quem?" na fumaça e, no fim, "Cuba não está só / o mundo ouviu". "O mundo ouviu" foi ideia do dono; "Cuba não está só" espera a aprovação dele
