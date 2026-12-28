@@ -58,17 +58,17 @@ Um só destaque âmbar por vez: 2026 no começo, Cuba no fim. Sem contador, sem 
 | 8 | Pedra batendo na mesa | IA, a partir do clipe 3: mesma mão, mesma mesa, mesma luz |
 
 ## DNA visual e testes
-Ficha `sombra-e-lampada` (rascunho) e três prompts em `PROMPTS-TESTE.md`. Leitura das 6 referências: preto esverdeado, luz dura lateral, feixe visível, azul-petróleo no fundo e âmbar na pessoa. A nº 2 (quarto todo amarelo) destoa; a nº 6 (abajur e persiana) resume o filme.
+Ficha `sombra-e-lampada` (aprovada) e três prompts em `PROMPTS-TESTE.md`. Leitura das 6 referências: preto esverdeado, luz dura lateral, feixe visível, azul-petróleo no fundo e âmbar na pessoa. A nº 2 (quarto todo amarelo) destoa; a nº 6 (abajur e persiana) resume o filme.
 
 **Dois mundos na mesma ficha:** o poder é frio (persiana, petróleo); a mesa é quente (uma lamparina).
 
 **Aprovado pelo dono em 28/12/2026:** a cena da calçada é **noite de apagão, com uma só lamparina**. A sombra da peça ameaça apagar a única luz; no fim ela continua acesa.
 
 ### Resultado dos testes (28/12/2026)
-Imagens do dono em `referencias/`. As três parecem do mesmo filme; a ficha funciona. Aguardando o "aprovado" do dono.
+Imagens do dono em `referencias/`. As três parecem do mesmo filme; a ficha funciona. **DNA visual aprovado pelo dono em 28/12/2026.** Storyboard em `storyboard.html` (gerar com `gerar_quadros.py` e `gerar_storyboard.py`), aguardando aprovação.
 - **01 mão e peça (versão final, trocada pelo dono em 28/12/2026):** primeiro quadro. Terno e gravata vermelha comprida aparecem inteiros, sem rosto; a peça tem cara de pedra antiga e rachada, e as próximas peças gigantes seguem esse material. Mais clara que as outras (mediana 92): na edição, gama ~1,4 e bordas escuras (cai para 34) e apagar a luz branca acesa atrás do ombro. Espaço livre acima da ranhura para "2026"
-- **02 mesa:** apagar a luz acesa no fim da rua (contradiz o apagão) e pôr a xícara do teste 03 na mesa. Clarear de leve (gama ~0,86)
-- **03 café:** pronta. É a mesma xícara que deve aparecer na 02
+- **02 mesa (versão nova do dono, 28/12/2026):** a senhora ficou em primeiro plano, a xícara está na mesa e a rua, apagada. Na edição: apagar o reflexo laranja no fim da rua e clarear de leve (gama ~0,86)
+- **03 café:** pronta. É a mesma xícara da 02
 - **Continuidade:** a senhora de cabelo prateado preso e vestido florido é a protagonista; a partir da 02 aprovada, gerar o plano próximo dela para as cenas 14–19 s
 
 ## Legenda do post
