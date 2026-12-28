@@ -60,11 +60,9 @@ f0.paste(fila,(805,560),fm.filter(ImageFilter.GaussianBlur(1.2)))
 ms=Image.new('L',(W,H),0); ImageDraw.Draw(ms).polygon([(0,0),(740,176),(808,262),(1112,2000),(0,2000)],fill=255); f0.paste(f1,(0,0),ms.filter(ImageFilter.GaussianBlur(1)))
 f0.save(R/'06-abertura-limpa.webp',quality=94) # sem mapa nem ano: base para gerar o video da cena 1
 f0=mapa(f0,(556,578),-28,97,345,.45,.6,1.4); q['01']=grava(f0,placa('2026',MARF,900,430,260),[(300,985),(785,735),(800,960),(275,1225)],.92)
-bg=luz(mao.crop((0,0,300,533)).resize((W,H)).filter(ImageFilter.GaussianBlur(26)),1.7,.5,.4,base=.25)
-peca(bg,[(800,150),(1050,120),(1075,760),(830,800)],[(1050,120),(1095,150),(1118,770),(1075,760)],'1898',GELO,.42)
-peca(bg,[(420,330),(750,265),(850,1150),(525,1225)],[(750,265),(810,310),(910,1165),(850,1150)],'1961',GELO,.6)
-peca(bg,[(-20,870),(400,640),(760,1690),(330,1910)],[(400,640),(470,690),(840,1705),(760,1690)],'1962',GELO,.85)
-q['02']=luz(bg,1.05,.42,.5,base=.45,rx=.6)
+v=luz(Image.open(R/'07-fila-caindo.webp').convert('RGB'),1.15,.5,.55,.6,.45,.5)
+for t,qd in (('1962',[(338,905),(440,900),(392,1172),(258,1168)]),('1961',[(546,790),(642,800),(668,1118),(512,1110)]),('1898',[(772,745),(908,790),(962,1072),(812,1050)])): v=grava(v,placa(t,MARF,520,560,290),qd,.9)
+q['02']=v
 m=np.asarray(mesa,float).copy(); y,x=np.mgrid[0:H,0:W]
 z=np.clip((x-730)/40,0,1)*np.clip((y-560)/80,0,1)*np.clip((1030-y)/12,0,1); g=m@[.2126,.7152,.0722]
 quente=np.clip((m[...,0]-m[...,2]-8)/20,0,1)*z; m=m*(1-quente[...,None])+(g*.45)[...,None]*np.array([.8,1.05,1.05])*quente[...,None] # apaga o laranja do fim da rua
@@ -75,9 +73,10 @@ q['05']=Image.fromarray(np.clip(a*(1-.8*s)[...,None]*1.15,0,255).astype('uint8')
 q['06']=cobre(base1,(330,1130,330+400,1130+711))
 v=luz(Image.open(R/'04-senhora-segura-a-peca.webp').convert('RGB'),1.08,.45,.5,.6,.55,.6)
 q['07']=mapa(v,(567,682),-18,81,198,.6,.8,1.4)
+cobre(mao,(300,0,947,1150)).save(R/'09-peca-de-pe-limpa.webp',quality=94) # sem mapa: base do video da cena 8
 q['08']=luz(cobre(mapa(mao,(556,578),-28,97,345,.45,.6,1.4),(300,0,947,1150)),1.4,.45,.45,base=.32,t=(.96,1,1))
-f=luz(cobre(cafe,(452,720,1112,1893)),1.0,.45,.68,.6,.3,.2); f=brilho(f,[(40,560,30)]); d=ImageDraw.Draw(f)
-d.text((W/2,470),'CUBA',font=F(560),fill=AMB,anchor='mm'); d.text((W/2,745),'NÃO É PEÇA',font=F(150),fill=GELO,anchor='mm'); q['09']=f
+f=luz(Image.open(R/'08-pedra-na-mesa.webp').convert('RGB'),1.02,.42,.66,.6,.4,.5); d=ImageDraw.Draw(f)
+d.text((W/2,425),'CUBA',font=F(490),fill=AMB,anchor='mm'); d.text((W/2,652),'NÃO É PEÇA',font=F(125),fill=GELO,anchor='mm'); q['09']=f
 k=Image.new('RGB',(W,H),(11,12,14)); l=Image.open(A.parent.parent/'design-systems/cfdesigner/assets/logos/cfdesigner-stacked-white.png').convert('RGBA'); l.thumbnail((330,330)); k.paste(l,((W-l.width)//2,(H-l.height)//2),l); q['10']=k
 for n,i in q.items(): i.resize((720,1280),Image.LANCZOS).save(O/f'{n}.webp',quality=84)
 c=Image.new('RGB',(5*290,2*510))

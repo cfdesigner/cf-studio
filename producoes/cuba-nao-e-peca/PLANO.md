@@ -75,6 +75,10 @@ Imagens do dono em `referencias/`. As três parecem do mesmo filme; a ficha func
 - **Cena 7, ideia do dono (28/12/2026):** à direita, só o braço de paletó empurrando; à esquerda, a senhora segurando com o corpo todo
 - **06 abertura limpa (28/12/2026):** o dono decidiu manter a imagem da mão; a fila da 05 foi montada atrás. Sem mapa nem ano, já com a cor: é a base do vídeo da cena 1
 - **Mapa com respiro:** a ilha ocupa cerca de 70% da largura da peça e nunca encosta nas laterais (pedido do dono)
+- **07 fila caindo:** boa. Ajuste: a peça da direita tomba para o lado contrário das outras
+- **08 pedra na mesa:** muito boa, topo livre para a frase. Ajuste: manga curta, como na 04
+- **Cena 5 (sombra):** a versão gerada virou uma rua de Nova York, descartada. A sombra é feita na edição, sobre o vídeo da cena 3
+- **Cena 8 (peça de pé):** a versão gerada virou uma igreja e perdeu a ranhura, descartada. Usar `09-peca-de-pe-limpa.webp`, recorte da imagem da mão
 - **Continuidade:** a senhora de cabelo prateado preso e vestido florido é a protagonista; a partir da 02 aprovada, gerar o plano próximo dela para as cenas 14–19 s
 
 ### Abertura aprovada pelo dono (28/12/2026)
