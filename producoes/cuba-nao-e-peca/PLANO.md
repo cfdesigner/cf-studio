@@ -70,6 +70,7 @@ Imagens do dono em `referencias/`. As três parecem do mesmo filme; a ficha func
 - **01 mão e peça (versão final, trocada pelo dono em 28/12/2026):** primeiro quadro. Terno e gravata vermelha comprida aparecem inteiros, sem rosto; a peça tem cara de pedra antiga e rachada, e as próximas peças gigantes seguem esse material. Mais clara que as outras (mediana 92): na edição, gama ~1,4 e bordas escuras (cai para 34) e apagar a luz branca acesa atrás do ombro. Espaço livre acima da ranhura para "2026"
 - **02 mesa (versão nova do dono, 28/12/2026):** a senhora ficou em primeiro plano, a xícara está na mesa e a rua, apagada. Na edição: apagar o reflexo laranja no fim da rua e clarear de leve (gama ~0,86)
 - **03 café:** pronta. É a mesma xícara da 02
+- **04 senhora segura a peça (primeira versão, 28/12/2026):** luz, rosto e velas nas janelas bons; o mapa cabe na metade de cima. Pedir ajuste: peça com cantos e faces lisas como a da imagem 01 (parece rocha), mãos dos vizinhos do lado dela (à direita empurram a peça para cima dela), corpo com esforço, sem o poste branco aceso
 - **Continuidade:** a senhora de cabelo prateado preso e vestido florido é a protagonista; a partir da 02 aprovada, gerar o plano próximo dela para as cenas 14–19 s
 
 ### Abertura aprovada pelo dono (28/12/2026)
