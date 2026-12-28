@@ -30,6 +30,19 @@ Primeiro vídeo feito com a skill `conteudo-viral`. **Conceito e primeiro quadro
 - **Laço aberto:** a peça vai esmagar a mesa? Resolve aos 19 s
 - **Quem mandaria para quem:** quem ficou indignado, para o amigo que acha normal
 
+## Duas estéticas, sem misturar (dono, 28/12/2026)
+- **Filme (o que a IA gera):** segue o DNA visual tirado das referências do Pinterest que o dono vai mandar
+- **Texto, números e gráficos (o que entra na edição):** seguem o design system `cfdesigner`. Nenhum texto sai da IA
+
+| Elemento | Como fica (proposta, aprovar no storyboard) |
+|---|---|
+| Datas 1898, 1961, 1962 | Bebas, branco gelo, presas à peça e acompanhando a queda |
+| Data 2026 | Bebas, âmbar: é a peça de agora |
+| Frase final | "Título de cinema": **Cuba** gigante em âmbar (Bebas), "não é peça" pequeno em branco, entrelinha curta, sem ponto final |
+| Fecho | `FechoSimples`: preto e logo branco pequeno, curto |
+
+Um só destaque âmbar por vez: 2026 no começo, Cuba no fim. Sem contador, sem gráfico de dados, sem efeito em cima dos cortes.
+
 ## Clipes
 **Tudo gerado por IA (decisão do dono, 28/12/2026): nada filmado.**
 
