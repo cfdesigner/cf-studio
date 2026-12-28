@@ -7,7 +7,7 @@ Imagem indicada como primeiro quadro (gerar com `python3 gerar_quadros.py <Bebas
 Imagem: `partidas/cena-1-empurrao.png` · 5 s
 
 ```
-Low angle, locked-off camera with only a very slight tremor. The hand in the dark suit presses harder against the colossal stone domino tile, the fingers tense, and the tile starts to tip slowly away from the camera within the first second. Fine dust falls from its top edge and drifts through the shafts of light. The row of tiles behind stays still. The man's face never enters the frame. Photorealistic, cinematic, real weight and physics. The stone surfaces stay completely blank: no text, no numbers, no symbols, no dots. No new people or objects appear. No cuts, no music.
+Low angle, locked-off camera with only a very slight tremor. From the very first frame the hand in the dark suit is already pushing hard, the fingers tense, and the colossal stone domino tile immediately tips backward, away from the camera, toward the row of tiles behind it. It leans slowly and heavily by about fifteen degrees, its top edge moving away into the hall, and it is still leaning when the shot ends. The hand stays pressed flat on the stone the whole time. A thin veil of fine dust floats in the shafts of light. The row of tiles behind stays still. The man's face never enters the frame. Each giant stone tile is one solid, rigid, unbreakable block that moves as a single piece and keeps its exact shape and surface from the first to the last frame. Photorealistic, cinematic, real weight and physics. The stone surfaces stay completely blank: no text, no numbers, no symbols, no dots. No new people or objects appear. No cuts, no music.
 ```
 
 ## Cena 2: A fila cai
@@ -15,7 +15,7 @@ Low angle, locked-off camera with only a very slight tremor. The hand in the dar
 Imagem: `partidas/cena-2-fila.png` · 5 s
 
 ```
-The colossal stone tiles fall like dominoes toward the right, one pushing the next, slow and extremely heavy, each impact raising a thick wave of dust from the floor. The camera slides slowly to the right at floor level, following the fall, with a small shake on each impact. The tiles stay whole and keep their shape, they do not shatter. Photorealistic, cinematic, real weight and physics. The stone surfaces stay completely blank: no text, no numbers, no symbols, no dots. No new people or objects appear. No cuts, no music.
+The colossal stone tiles fall like dominoes toward the right, one pushing the next, slow and extremely heavy, each impact raising a thick wave of dust from the floor. The camera slides slowly to the right at floor level, following the fall, with a small shake on each impact. Each giant stone tile is one solid, rigid, unbreakable block that moves as a single piece and keeps its exact shape and surface from the first to the last frame. Photorealistic, cinematic, real weight and physics. The stone surfaces stay completely blank: no text, no numbers, no symbols, no dots. No new people or objects appear. No cuts, no music.
 ```
 
 ## Cena 3: A mesa
@@ -47,7 +47,7 @@ Locked-off wide shot, same framing from start to end. The four people stop playi
 Imagem: `partidas/cena-6-dedos.png` · 5 s
 
 ```
-Locked-off close-up. The palm stays resting on the stone while the four fingers drum on it one after another, slowly and impatiently, from the little finger to the index finger, then pause, then drum again. The arm and the sleeve stay almost still. The hand keeps exactly five fingers and natural anatomy. The stone does not move. Photorealistic, cinematic, real weight and physics. The stone surfaces stay completely blank: no text, no numbers, no symbols, no dots. No new people or objects appear. No cuts, no music.
+Locked-off close-up. The palm stays resting on the stone while the four fingers drum on it one after another, slowly and impatiently, from the little finger to the index finger, then pause, then drum again. The arm and the sleeve stay almost still. The hand keeps exactly five fingers and natural anatomy. The stone does not move. Each giant stone tile is one solid, rigid, unbreakable block that moves as a single piece and keeps its exact shape and surface from the first to the last frame. Photorealistic, cinematic, real weight and physics. The stone surfaces stay completely blank: no text, no numbers, no symbols, no dots. No new people or objects appear. No cuts, no music.
 ```
 
 ## Cena 7: Ela segura
@@ -55,7 +55,7 @@ Locked-off close-up. The palm stays resting on the stone while the four fingers 
 Imagem: `partidas/cena-7-ela-segura.png` · 8 s, ou 10 s
 
 ```
-Very slow push-in. The arm in the dark suit on the right pushes the colossal stone tile, and it leans slowly toward the old woman on the left. She holds it with both hands and her whole body, her feet slide a little on the cobblestones, then lock. The neighbors behind her step in and push together with her. The tile stops, trembles, and slowly begins to rise back upright, forcing the suited arm to retreat. One by one, more candles light up in the windows. Her face shows effort and determination, never fear. The man in the suit never enters the frame, only his arm. Photorealistic, cinematic, real weight and physics. The stone surfaces stay completely blank: no text, no numbers, no symbols, no dots. No new people or objects appear. No cuts, no music.
+Very slow push-in. The arm in the dark suit on the right pushes the colossal stone tile, and it leans slowly toward the old woman on the left. She holds it with both hands and her whole body, her feet slide a little on the cobblestones, then lock. The neighbors behind her step in and push together with her. The tile stops, trembles, and slowly begins to rise back upright, forcing the suited arm to retreat. One by one, more candles light up in the windows. Her face shows effort and determination, never fear. The man in the suit never enters the frame, only his arm. Each giant stone tile is one solid, rigid, unbreakable block that moves as a single piece and keeps its exact shape and surface from the first to the last frame. Photorealistic, cinematic, real weight and physics. The stone surfaces stay completely blank: no text, no numbers, no symbols, no dots. No new people or objects appear. No cuts, no music.
 ```
 
 ## Cena 8: De pé
@@ -63,7 +63,7 @@ Very slow push-in. The arm in the dark suit on the right pushes the colossal sto
 Imagem: `partidas/cena-8-de-pe.png` · 5 s
 
 ```
-Low angle, locked-off camera. The colossal stone tile settles into place, sways once by a few centimeters and then stands perfectly still and firm. Fine dust drifts down slowly through the shafts of light. The light on the stone grows slightly brighter. No hands, no people. Photorealistic, cinematic, real weight and physics. The stone surfaces stay completely blank: no text, no numbers, no symbols, no dots. No new people or objects appear. No cuts, no music.
+Low angle, locked-off camera. The colossal stone tile settles into place, sways once by a few centimeters and then stands perfectly still and firm. Fine dust drifts down slowly through the shafts of light. The light on the stone grows slightly brighter. No hands, no people. Each giant stone tile is one solid, rigid, unbreakable block that moves as a single piece and keeps its exact shape and surface from the first to the last frame. Photorealistic, cinematic, real weight and physics. The stone surfaces stay completely blank: no text, no numbers, no symbols, no dots. No new people or objects appear. No cuts, no music.
 ```
 
 ## Cena 9: A pedra na mesa
