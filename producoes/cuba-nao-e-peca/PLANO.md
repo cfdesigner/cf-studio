@@ -20,14 +20,14 @@ Primeiro vídeo feito com a skill `conteudo-viral`. **Conceito e primeiro quadro
 |---|---|---|---|---|---|
 | 0–2 s | 1 | Mão de terno escuro e gravata vermelha encostada numa peça de dominó gigante, gravada 2026. Quase parada | nenhum | Quem é? O que vai fazer? | Silêncio, respiração |
 | 2–6 s | 1 → 2 | A mão empurra. Câmera acompanha a fila caindo: 1898, 1961, 1962 | só os números das peças | Isso já aconteceu antes? | Impactos graves e abafados, no ritmo |
-| 6–8 s | 2 | Calçada, mesa de dominó, uma senhora e vizinhos. Tarde quente, carro antigo ao fundo | nenhum | Quem são eles? | Rua, rádio longe, pedras na mesa |
-| 8–10 s | 2 | Detalhe: o café treme, as pedras pequenas dançam | nenhum | Eles sabem o que vem? | Impactos chegando |
-| 10–14 s | 2 | A sombra da peça gigante cobre a mesa. Corte para a mão de terno batucando os dedos | nenhum | Vão ser esmagados? | Tudo some, só os dedos |
-| 14–19 s | 2 | A senhora levanta e segura a peça com uma mão. Outra mão, outra, a rua inteira | nenhum | Vão aguentar? | Entra percussão, crescendo |
-| 19–21 s | 2 → 3 | A peça volta a ficar de pé. A mão de terno recua para a sombra | nenhum | resolve | Percussão corta seca |
-| 21–23 s | 3 | Plano fechado: a mão da senhora bate uma pedra de dominó na mesa | **Cuba não é peça** | fecho | A batida da pedra é o último som |
+| 6–8 s | 2 | Noite de apagão. Calçada, mesa de dominó, uma senhora e vizinhos em volta de uma só lamparina. Carro antigo no escuro | nenhum | Quem são eles? | Grilos, rádio de pilha longe, pedras na mesa |
+| 8–10 s | 2 | Detalhe: o café treme, a chama da lamparina balança | nenhum | Eles sabem o que vem? | Impactos chegando |
+| 10–14 s | 2 | A sombra da peça gigante avança e a chama quase apaga. Corte para a mão de terno batucando os dedos | nenhum | A luz vai apagar? | Tudo some, só os dedos |
+| 14–19 s | 2 | A senhora levanta e segura a peça com uma mão. Outra mão, outra, e lamparinas se acendem pela rua | nenhum | Vão aguentar? | Entra percussão, crescendo |
+| 19–21 s | 2 → 3 | A peça volta a ficar de pé. A mão de terno recua para o escuro frio | nenhum | resolve | Percussão corta seca |
+| 21–23 s | 3 | Plano fechado: a mão da senhora bate uma pedra de dominó na mesa, a lamparina firme ao lado | **Cuba não é peça** | fecho | A batida da pedra é o último som |
 
-- **Laço aberto:** a peça vai esmagar a mesa? Resolve aos 19 s
+- **Laço aberto:** a luz vai apagar? Resolve aos 19 s
 - **Quem mandaria para quem:** quem ficou indignado, para o amigo que acha normal
 
 ## Duas estéticas, sem misturar (dono, 28/12/2026)
@@ -62,7 +62,7 @@ Ficha `sombra-e-lampada` (rascunho) e três prompts em `PROMPTS-TESTE.md`. Leitu
 
 **Dois mundos na mesma ficha:** o poder é frio (persiana, petróleo); a mesa é quente (uma lamparina).
 
-**Ajuste proposto, aprovar no storyboard:** a cena da calçada passa de tarde quente para **noite de apagão, com uma só lamparina**. A sombra da peça ameaça apagar a única luz; no fim ela continua acesa.
+**Aprovado pelo dono em 28/12/2026:** a cena da calçada é **noite de apagão, com uma só lamparina**. A sombra da peça ameaça apagar a única luz; no fim ela continua acesa.
 
 ## Legenda do post
 > Mudam o ano e a desculpa, a mão é a mesma
