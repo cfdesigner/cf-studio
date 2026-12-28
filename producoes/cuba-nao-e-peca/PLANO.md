@@ -83,6 +83,9 @@ Imagens do dono em `referencias/`. As três parecem do mesmo filme; a ficha func
 - **Vídeos:** prompts em `PROMPTS-VIDEO.md`, quadros de partida em `partidas/`. A cena 5 é um segundo vídeo da mesa; a sombra entra na edição
 - **Vídeo da cena 1, teste 1 (reprovado):** a peça de Cuba racha e a metade de cima cai para a frente, o que inverte a mensagem; o começo fica parado por 1 s. Prompts das cenas 1, 2, 6, 7 e 8 reforçados: bloco único que não quebra
 - **Vídeo da cena 2, teste 1:** aproveitável de 0,4 s a 3,7 s (3,3 s); depois disso surge uma quarta peça. Prompt refeito, caso o dono queira outra versão
+- **Vídeo da cena 1, teste 2 (bom, 1080p):** usar de 0 a 2,5 s, com corte no segundo empurrão da mão; mapa e 2026 rastreados por `abertura_mapa.py`
+- **Cena 2:** o dono aprovou usar o trecho bom do teste 1
+- **Vídeo da cena 3, teste 1 (descartado):** imagem da mesa gerada com o prompt da cena 2 (peças caindo na rua)
 - **Continuidade:** a senhora de cabelo prateado preso e vestido florido é a protagonista; a partir da 02 aprovada, gerar o plano próximo dela para as cenas 14–19 s
 
 ### Abertura aprovada pelo dono (28/12/2026)
