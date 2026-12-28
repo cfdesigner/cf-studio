@@ -22,7 +22,7 @@ g=c(L('pedra-rangendo'),0,2.0); put(lp(g,420),10.0,-15,.7,.25) # a peca inclinan
 base=o.copy(); o[:]=0
 def OR(n): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','../../public/entrada/cuba/cena-'+n+'.mp4','-vn','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,'f4').reshape(-1,2).astype(float)
 for n,t,a,b,g,fi,fo,cg in (('1-v2',0,0,3.6,-22,.1,1.1,6000),('2-v1',2.1,0,5,-25,.4,1.9,6000),('3-v2',4.7,0,4.9,-3,1.3,1.2,7000),('4-v1',7.7,0,3.4,-24,.3,1.4,5000),('5-v1',8.6,0,3.5,-8,1.2,.12,7000)):
-    x=lp(c(OR(n),a,b),cg); x=x-lp(x,1200) if n=='5-v1' else x; put(x,t,20*np.log10(abs(x).max())+g,fi,fo)
+    x=lp(c(OR(n),a,b),cg); x=x-lp(x,1200) if n=='5-v1' else x; x=.07*np.tanh(x/.07) if n=='3-v2' else x; put(x,t,20*np.log10(abs(x).max())+g,fi,fo)
 m=o.mean(1); print('originais',' '.join(f'{20*np.log10(np.sqrt((m[int(k*SR/2):int((k+1)*SR/2)]**2).mean())+1e-6):.0f}' for k in range(25)),'pico',round(20*np.log10(abs(o).max()),1)); o+=base
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-',''+__import__('sys').argv[1]+''],input=o.astype('f4').tobytes())
 m=o.mean(1)
