@@ -1,4 +1,4 @@
-# "Três segundos": decupagem (proposta, esperando aprovação do dono)
+# "Três segundos": decupagem (aprovada pelo dono em 28/12/2026)
 
 **Regra do dono (28/12/2026):** cada cena tem pelo menos 2 ângulos do mesmo momento. 20 s, 6 cenas, 18 planos.
 
