@@ -15,3 +15,10 @@
 - **Para o mesmo momento parecer o mesmo lugar:** gerar primeiro o plano A; nos outros ângulos, anexar o plano A como referência
 - O lençol vermelho costura a história: voando, arrancado, recolhido
 - Nada de ferido, sangue ou porto real
+
+## Geração (Seedream 5.5 no Magnific, 9:16, 2k)
+O dono pediu para gerar tudo por aqui (28/12/2026), começando por 3 imagens para aprovar. **As próximas esperam o ok dele.**
+- Cena 1 pronta, 170 créditos: [1A caça](https://www.magnific.com/app/creation/1lE9ommr4r), [1B sombra](https://www.magnific.com/app/creation/SyKACnhUb8), [1C lençol](https://www.magnific.com/app/creation/s7qRvz9l8e). Cópias em `tres-segundos/`; originais PNG em `out/`, fora do git
+- Referências das próximas: 1A (lugar e paleta) + estilo do Eletroposto. 60 créditos cada
+- Faltam 13 imagens, 780 créditos (5E é feito na edição; 6C sai de 6A)
+- As imagens vêm com cara de dia; a noite entra na cor, com o vermelho protegido (`simular_desenho.py`)
