@@ -64,7 +64,7 @@ a=np.asarray(mesa2,float); s=1-np.exp(-(((x-530)/230)**2+((y-1195)/150)**2))
 q['05']=Image.fromarray(np.clip(a*(1-.8*s)[...,None]*1.15,0,255).astype('uint8'))
 q['06']=cobre(base1,(330,1130,330+400,1130+711))
 v=luz(Image.open(R/'04-senhora-segura-a-peca.webp').convert('RGB'),1.08,.45,.5,.6,.55,.6)
-q['07']=grava(v,ilha(900,1500,840),[(362,535),(672,368),(762,940),(445,1000)],.6)
+q['07']=grava(v,ilha(900,1900,820),[(405,470),(664,335),(735,930),(476,1005)],.6)
 q['08']=luz(cobre(grava(mao,ilha(900,820,880),[(350,475),(748,190),(782,690),(294,945)]),(300,0,947,1150)),1.4,.45,.45,base=.32,t=(.96,1,1))
 f=luz(cobre(cafe,(452,720,1112,1893)),1.0,.45,.68,.6,.3,.2); f=brilho(f,[(40,560,30)]); d=ImageDraw.Draw(f)
 d.text((W/2,470),'CUBA',font=F(560),fill=AMB,anchor='mm'); d.text((W/2,745),'NÃO É PEÇA',font=F(150),fill=GELO,anchor='mm'); q['09']=f
