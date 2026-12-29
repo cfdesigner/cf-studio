@@ -9,7 +9,7 @@ P=[('1A-caca',0,29,(470,820,1.22),(560,980,1.03),1.3,'noite'),('1B-sombra',29,50
 ('2A-relogio',71,107,(520,1150,1.12),(560,1190,1.3),0,''),('2B-quarto',107,143,(560,1000,1.08),(560,1010,1.16),0,''),('2C-cachorro',143,171,(600,1050,1.12),(690,1180,1.36),0,''),
 ('3A-clarao',171,193,(540,900,1.1),(480,820,1.22),0,'acende'),('3B-parede',193,210,(500,900,1.1),(430,800,1.2),0,'parede'),('4B-olho',210,224,(540,900,1.08),(540,850,1.24),0,''),('4A-telhado',224,243,(540,1000,1.1),(530,960,1.18),0,''),
 ('5A-cortina',243,257,(560,900,1.45),(520,900,1.1),2.2,''),('5B-copo',257,271,(540,950,1.15),(620,900,1.42),1.4,''),('5C-lencol-solto',271,286,(500,900,1.4),(620,860,1.1),1.4,''),('5D-rua',286,350,(520,1250,1.45),(560,1000,1.08),1.2,'escorre'),
-('6A-fumaca',350,400,(560,900,1.1),(560,900,1.05),0,'f1'),('6B-mao',400,440,(560,1050,1.06),(600,960,1.2),0,'entra'),('6A-fumaca',440,515,(540,960,1.05),(540,960,1.0),0,'f2'),('logo',515,545,0,0,0,'')]
+('6A-fumaca',350,400,(560,900,1.1),(560,900,1.05),0,'f1'),('6B-mao',400,440,(560,1050,1.06),(600,960,1.2),0,'entra'),('6A-fumaca',440,515,(540,960,1.05),(540,960,1.0),0,'f2'),('logo',515,565,0,0,0,'')]
 # videos animados pelo dono: plano -> (arquivo, quadro inicial, velocidade, camera de, camera ate, tremor). Sem video, usa a imagem
 VD='../../public/entrada/tres-segundos/'
 VID={'1A-caca':('1A',2,1.85,(500,900,1.12),(540,960,1.0),.7),'1B-sombra':('1B',2,1.8,(460,1010,1.12),(560,930,1.03),.35),'1C-lencol':('1C',0,1.6,(570,930,1.02),(540,900,1.14),.5),
@@ -63,7 +63,7 @@ def plano(j):
     n,a,b,A,Z,s,e=P[j]; r=[]
     if n=='logo':
         i=Image.new('RGB',(W,H),(11,12,14)); l=Image.open('../../design-systems/cfdesigner/assets/logos/cfdesigner-stacked-white.png').convert('RGBA'); l.thumbnail((300,300)); i.paste(l,((W-l.width)//2,(H-l.height)//2),l); i=np.asarray(i)[...,::-1]
-        return [cv2.imencode('.png',(i*min(1,(q+1)/6)).astype('u1'))[1].tobytes() for q in range(b-a)]
+        return [cv2.imencode('.png',(i*min(1,(q+1)/6)*min(1,(b-a-1-q)/20)).astype('u1'))[1].tobytes() for q in range(b-a)]
     vid=quadros(n,b-a,45 if e=='f2' else 0) if tem(n) else None; f=vid[0] if vid else abre(n,e); ant=(quadros('6A-fumaca',1,50)[0] if tem('6A-fumaca') else abre(P[j-1][0],P[j-1][6])) if e=='entra' else None; aurora=(quadros('6A-fumaca',1)[0] if tem('6A-fumaca') else abre('6A-fumaca','')) if e=='escorre' else None
     if e=='escorre':
         rg=np.random.RandomState(9); X=np.arange(W); vel=.55+.5*np.interp(X,np.linspace(0,W,9),rg.rand(9))+.55*np.interp(X,np.linspace(0,W,46),rg.rand(46)**2)+.12*np.interp(X,np.linspace(0,W,190),rg.rand(190))

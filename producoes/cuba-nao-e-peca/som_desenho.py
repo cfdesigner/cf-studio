@@ -1,7 +1,7 @@
 # python som_desenho.py <saida.wav> <trilha.wav de trilha_cinema.py> [ganho em dB] [clarao]. Clarao em 7,125 s; o som chega em 10,125 s: tres segundos exatos
 # Com 'clarao' no fim, a explosao tambem se ouve no clarao (versao B)
 import sys,subprocess,numpy as np
-B='clarao' in sys.argv; SR=48000; F=24; N=int(545/F*SR); rng=np.random.RandomState(1); o=np.zeros((N,2)); mus=np.zeros((N,2))
+B='clarao' in sys.argv; SR=48000; F=24; N=int(565/F*SR); rng=np.random.RandomState(1); o=np.zeros((N,2)); mus=np.zeros((N,2))
 def L(n): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'sons/{n}.mp3','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,'f4').reshape(-1,2).astype(float)
 def fil(a,lo,hi): X=np.fft.rfft(a,axis=0); f=np.fft.rfftfreq(len(a),1/SR)+1e-9; return np.fft.irfft(X/np.sqrt(1+(f/hi)**6)[:,None]/np.sqrt(1+(lo/f)**6)[:,None],len(a),axis=0)
 c=lambda a,x,y:a[int(x*SR):int(y*SR)].copy()

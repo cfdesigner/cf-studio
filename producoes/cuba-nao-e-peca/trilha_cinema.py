@@ -3,7 +3,7 @@
 import sys,os,subprocess,tempfile,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from midiutil import MIDIFile
-SR=48000; F=24; T=545/F+3; N=int(T*SR); SF='/usr/share/sounds/sf3/MuseScore_General_Full.sf3'; rng=np.random.RandomState(4)
+SR=48000; F=24; T=565/F+3; N=int(T*SR); SF='/usr/share/sounds/sf3/MuseScore_General_Full.sf3'; rng=np.random.RandomState(4)
 G={'baixo':(43,-3,0),'cello':(42,-3,.25),'spic':(48,-4,-.2),'cordas':(48,-2,.1),'lentas':(49,-11,-.1),'trem':(44,-9,-.3),'trompa':(60,-5,-.25),'metal':(61,-7,.2),'trombone':(57,-6,.3),'coro':(52,-5,0),'piano':(0,1,.05),'timp':(47,-3,.1),'taiko':(116,-1,0),'solo':(42,-3,-.1)}
 E={k:[] for k in G}; X={k:[] for k in G}
 def n(g,p,a,b,v=90):
@@ -30,9 +30,9 @@ for t,v in ((243,127),(250,95),(253.5,100),(257,122),(264,96),(267.5,104),(271,1
 exp('coro',(240,115),(300,120),(345,20)); exp('spic',(0,115),(240,115),(300,120),(345,15)); exp('trombone',(0,110),(300,127),(345,20))
 # 6. amanhecer: lamento de violoncelo; em CUBA (449) a orquestra abre em re maior
 exp('solo',(346,50),(362,110),(400,85),(425,115),(449,90)); [n('solo',p,a,b,88) for p,a,b in ((57,350,372),(65,372,388),(64,388,402),(62,402,424),(61,424,447))]
-exp('cordas',(346,30),(400,60),(430,75),(449,118),(475,127),(500,105),(520,60),(544,0)); n('cordas',[38,50,53,57],350,376,62); n('cordas',[34,46,53,58],376,402,62); n('cordas',[31,43,50,58],402,424,66); n('cordas',[33,45,52,57,61],424,448,76)
+exp('cordas',(346,30),(400,60),(430,75),(449,118),(475,127),(500,105),(520,60),(562,0)); n('cordas',[38,50,53,57],350,376,62); n('cordas',[34,46,53,58],376,402,62); n('cordas',[31,43,50,58],402,424,66); n('cordas',[33,45,52,57,61],424,448,76)
 for p,t in ((50,372),(74,376),(69,390),(70,402),(67,414),(69,424)): n('piano',p,t,t+40,56)
-exp('coro',(420,15),(449,100),(475,120),(505,90),(540,10)); exp('trompa',(420,50),(461,100),(480,115),(505,80),(540,15)); exp('trombone',(440,70),(475,95),(510,70),(540,10))
+exp('coro',(420,15),(449,100),(475,120),(505,90),(562,8)); exp('trompa',(420,50),(461,100),(480,115),(505,80),(562,10)); exp('trombone',(440,70),(475,95),(510,70),(562,8))
 n('cordas',[38,50,57,62,66,69],449,474,98); n('cordas',[31,43,59,62,67,71],474,493,98); n('cordas',[38,45,57,62,66,74],493,540,100); n('baixo',38,449,473,100); n('baixo',31,474,492,96); n('baixo',38,493,540,100)
 n('coro',[62,66,69],449,474,92); n('coro',[62,67,71],474,493,92); n('coro',[62,66,69,74],493,538,96); n('trompa',57,449,461,96); n('trompa',62,461,474,104); n('trompa',67,474,484,108); n('trompa',66,484,493,104); n('trompa',69,493,536,108); n('trombone',[38,45],449,473,80); n('trombone',[43,50],474,492,80); n('trombone',[38,45],493,534,80)
 for t,v in ((449,112),(461,92),(474,96),(493,112)): n('taiko',45,t,t+24,v); n('timp',38,t,t+24,v-14)
@@ -52,7 +52,7 @@ def fil(a,lo,hi): Z=np.fft.rfft(a,axis=0); f=np.fft.rfftfreq(len(a),1/SR)+1e-9; 
 t=np.arange(int(2.6*SR))/SR; ir=fil(rng.randn(len(t),2)*np.exp(-t*2.6)[:,None]*np.clip(t/.02,0,1)[:,None],140,4200); ir/=np.sqrt((ir**2).sum(0))
 def corte(x,q,f=.012): i=int(q/F*SR); k=int(f*SR); y=x.copy(); y[i-k:i]*=np.linspace(1,0,k)[:,None]; y[i:]=0; return y
 def trecho(a,b): y={k:v.copy() for k,v in st.items()}; i,j=int(a/F*SR),int(b/F*SR); s=np.zeros((N,2)); w=np.zeros((N,2)); [(s.__iadd__(v),w.__iadd__(v*{'taiko':.5,'timp':.5,'baixo':.3}.get(k,1))) for k,v in y.items()]; k=int(.12*SR); e=np.zeros(N); e[i:j]=1; e[j:j+k]=np.linspace(1,0,len(e[j:j+k])); e=e[:,None]; s*=e; w*=e; return s+conv(w,ir)*.42
-o=corte(trecho(0,71),74,.1)*.8+corte(trecho(71,171),171,.03)*.62+trecho(242.5,346)*1.0+trecho(346,545)*.85
-o=o[:int(545/F*SR)]; k=int(.5*SR); o[-k:]*=np.linspace(1,0,k)[:,None]; o/=abs(o).max(); o=np.tanh(o*1.6)/np.tanh(1.6)
+o=corte(trecho(0,71),74,.1)*.8+corte(trecho(71,171),171,.03)*.62+trecho(242.5,346)*1.0+trecho(346,565)*.85
+o=o[:int(565/F*SR)]; k=int(.5*SR); o[-k:]*=np.linspace(1,0,k)[:,None]; o/=abs(o).max(); o=np.tanh(o*1.6)/np.tanh(1.6)
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s24le',sys.argv[1]],input=(o*.9).astype('f4').tobytes(),check=True)
 print([int(20*np.log10(np.sqrt((o[int(i*SR/2):int((i+1)*SR/2)]**2).mean())+1e-6)) for i in range(45)])
