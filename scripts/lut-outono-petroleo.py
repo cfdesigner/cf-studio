@@ -62,9 +62,9 @@ def aplica(rgb, expo, v, chao=0.0):
 
     # chão alaranjado (areia, terra, pedra clara): laranja queimado, um pouco mais escuro
     terra = chao * suave(h0, 20, 42) * (1 - suave(h0, 98, 118)) * suave(C0, .006, .022) * suave(L0, .30, .55) * (1 - suave(C0, .06, .12))   # o que já é laranja não satura mais
-    a = a + (.052 * np.cos(np.radians(58)) + .020) * terra
-    b = b + (.092 * np.sin(np.radians(58)) + .008) * terra
-    L = L - .055 * terra
+    a = a + .066 * terra
+    b = b + .084 * terra
+    L = L - .065 * terra
 
     x = (np.stack([L, a, b], -1) @ np.linalg.inv(M2).T) ** 3 @ np.linalg.inv(M1).T
     return np.clip(gam(np.maximum(x, 0)), 0, 1)
@@ -75,7 +75,7 @@ if __name__ == "__main__":
     p.add_argument("saida")
     p.add_argument("--expo", type=float, default=-.7, help="exposição em stops, antes da cor")
     p.add_argument("--versao", choices=list(VERSOES), default="petroleo")
-    p.add_argument("--chao", type=float, default=0.0, help="0 a 1: puxa areia, terra e pedra clara para o laranja queimado")
+    p.add_argument("--chao", type=float, default=0.0, help="0 a 1 (forte): puxa areia, terra e pedra clara para o laranja queimado")
     p.add_argument("--forca", type=float, default=1.0, help="0 = original, 1 = efeito inteiro")
     p.add_argument("--tamanho", type=int, default=65)
     o = p.parse_args()
