@@ -304,5 +304,6 @@ Estão no `CLAUDE.md`: sem ponto final nas legendas, sem barras de REC, visual l
 ## Cor "outono petróleo" (29/12/2026)
 
 - [x] **[Claude]** LUT tirado do vídeo de acampamento do dono (`scripts/lut-outono-petroleo.py`), aplicado em prévia 1080p em IMG_9143 (praia, `--expo -1.05`) e IMG_9026 (cachoeira, `--expo -0.55`)
-- [ ] **[dono]** Aprovar a cor (ou pedir mais claro, mais dourado, mais suave)
-- [ ] **[Claude]** Depois da aprovação: renderizar os dois em 4K
+- [x] **[dono]** 1ª versão recusada (faltava o azul-esverdeado); refeita com banho frio em tudo, versões `petroleo` e `azul`, e os dois vídeos juntos (cachoeira + praia, 21 s)
+- [ ] **[dono]** Aprovar a cor `petroleo` (ou escolher `azul`)
+- [ ] **[Claude]** Depois da aprovação: renderizar o vídeo junto em 4K

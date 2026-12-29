@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""LUT 3D "outono petróleo": sombras e verdes em azul-petróleo, folhas e luz em dourado, imagem escura e contrastada.
+"""LUT 3D "outono petróleo": banho azul-esverdeado em tudo, quente só no que já é laranja, amarelo ou folha ao sol.
 
-Tirado de um vídeo de referência do dono (acampamento, 29/12/2026). Trabalha em OKLCh: gira o matiz por faixa de cor,
-em vez de só tingir a imagem, por isso o laranja e a pele ficam no lugar enquanto o verde muda.
+Tirado de um vídeo de referência do dono (acampamento, 29/12/2026). Trabalha em OKLCh, por faixa de matiz.
+Lição da 1ª versão (recusada): não aquecer as luzes; na referência até a luz e a pedra são azul-esverdeadas.
 
-Uso:     python3 scripts/lut-outono-petroleo.py saida.cube [--expo -0.7] [--forca 1.0] [--tamanho 65]
-Aplicar: ffmpeg -i in.mov -vf "format=gbrp10le,lut3d=file=saida.cube:interp=tetrahedral" ...
+Uso:     python3 scripts/lut-outono-petroleo.py saida.cube [--versao petroleo|azul] [--expo -0.7] [--forca 1.0]
+         expo: cena de sol aberto -0.95 (praia), mata com sombra -0.5 (cachoeira). Alvo: luminância média ~30 a 35 de 100.
+Aplicar, com o acabamento (brilho suave e vinheta; a vinheta PRECISA de rgb24, em gbrp ela deixa os cantos cinza):
+  ffmpeg -i in.mov -vf "scale=1080:1920,format=gbrp10le,lut3d=file=saida.cube:interp=tetrahedral,split[x][y];
+    [y]scale=270:480,gblur=sigma=7,scale=1080:1920,format=gbrp10le[z];[x][z]blend=all_mode=screen:all_opacity=0.12,
+    format=rgb24,vignette=angle=0.36,noise=alls=3:allf=t,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" ...
 """
 import argparse
 import numpy as np
@@ -17,44 +21,43 @@ lin = lambda x: np.where(x <= .04045, x / 12.92, ((x + .055) / 1.055) ** 2.4)
 gam = lambda x: np.where(x <= .0031308, x * 12.92, 1.055 * np.maximum(x, 1e-9) ** (1 / 2.4) - .055)
 
 
-def faixa(h, centro, largura):
-    """Peso suave (1 no centro, 0 na borda) de uma faixa de matiz, em graus."""
-    d = np.abs((h - centro + 180) % 360 - 180)
-    return 1 - suave(d, largura * .35, largura)
+VERSOES = {
+    # banho: quanto o neutro vai para o azul-esverdeado (a, b do OKLab); mata/ceu: matiz de destino em graus
+    "petroleo": dict(banho=(-.027, -.014), mata=202, ceu=218, croma_mata=1.0, croma_ceu=.78, quente=1.22),
+    "azul": dict(banho=(-.016, -.026), mata=216, ceu=234, croma_mata=.90, croma_ceu=.82, quente=1.20),
+}
 
 
-def aplica(rgb, expo):
+def aplica(rgb, expo, v):
+    """O banho frio cobre sombra, meio-tom e luz; só o que já é laranja ou amarelo forte continua quente."""
     x = lin(np.clip(rgb, 0, 1)) * 2 ** expo
     lab = np.cbrt(x @ M1.T) @ M2.T
     L, a, b = lab[..., 0], lab[..., 1], lab[..., 2]
     C, h = np.hypot(a, b), np.degrees(np.arctan2(b, a)) % 360
-    cor = suave(C, .015, .07)                       # cinzas não giram
+    cor = suave(C, .015, .06)                       # cinzas não giram
 
-    # Contraste: aprofunda as sombras e segura o branco
-    L = L + .20 * (L - .50) * np.exp(-((L - .50) / .30) ** 2) - .035 * (1 - suave(L, 0, .55))
+    # Luz: sombra profunda sem esmagar, branco contido (a referência quase não tem branco)
+    L = L + .20 * (L - .46) * np.exp(-((L - .48) / .30) ** 2)
+    L = np.where(L > .70, .70 + (L - .70) * .85, L)
 
-    verde = faixa(h, 135, 42) * cor                 # mata
-    amarelo = faixa(h, 98, 26) * cor                # folha ao sol, água dourada
-    laranja = faixa(h, 58, 34) * cor
-    azul = faixa(h, 245, 55) * cor                  # céu e mar
-    sol = suave(L, .34, .60)                        # verde claro vira dourado, verde escuro vira petróleo
+    verde = suave(h, 104, 128) * (1 - suave(h, 165, 190)) * cor
+    amarelo = suave(h, 78, 92) * (1 - suave(h, 104, 128)) * cor
+    azul = suave(h, 165, 190) * (1 - suave(h, 275, 300)) * suave(C, .008, .03)
+    areia = suave(h, 25, 45) * (1 - suave(h, 95, 115)) * suave(C, .006, .02) * suave(L, .50, .72)   # chão claro ao sol
+    # quente de verdade: laranja ou amarelo com saturação; areia e pedra clara ficam de fora
+    quente = np.clip((suave(h, 5, 30) * (1 - suave(h, 78, 92)) * suave(C, .022, .085)) + amarelo * suave(C, .035, .10), 0, 1)
 
-    alvo_verde = 200 + (80 - 200) * sol
-    dh = verde * (alvo_verde - h) * .85
-    dh = dh + amarelo * (1 - verde) * (72 - h) * .75
-    dh = dh + azul * (228 - h) * .60
-    h2 = h + dh
-    ganho = 1 - verde * (.50 - .38 * sol) - azul * .38 + laranja * .14 - amarelo * (1 - verde) * .10
-    C = C * ganho
-    L = L - azul * .055 * suave(L, .35, .75) - verde * .02
+    folha = verde * suave(L, .36, .62) * suave(C, .04, .11) * (1 - .75 * suave(h, 122, 142))   # só a folha ao sol doura
+    dh = (verde - folha) * (v["mata"] - h) * .92 + folha * (74 - h) + amarelo * (66 - h) * .85 + azul * (v["ceu"] - h) * .85
+    C = C * (1 - (verde - folha) * (1 - v["croma_mata"] * .62) - azul * (1 - v["croma_ceu"]) * suave(C, .05, .11) + azul * .55 * (1 - suave(C, .04, .09)) + quente * (v["quente"] - 1))
+    L = L - azul * .05 * suave(L, .35, .75)
+    h = h + dh
+    a, b = C * np.cos(np.radians(h)), C * np.sin(np.radians(h))
 
-    a, b = C * np.cos(np.radians(h2)), C * np.sin(np.radians(h2))
-    sombra = 1 - suave(L, .12, .58)
-    luz = suave(L, .42, .80) * (1 - azul)             # luz de fim de tarde, sem sujar o céu
-    a = a - .016 * sombra * (1 - .7 * laranja) + .009 * luz
-    b = b - .022 * sombra * (1 - .7 * laranja) + .026 * luz
-    preto = suave(L, 0, .10)                        # preto puro continua neutro
-    a, b = a * preto, b * preto
+    fraco = (1 - suave(C, .03, .10)) * (1 - quente) * (1 - folha) * (1 - azul) * (1 - areia)
+    a, b = a * (1 - .55 * fraco), b * (1 - .55 * fraco)          # tira o bege antes do banho
+    banho = (1 - .85 * np.maximum(quente, folha)) * (1 - .55 * azul) * (1 - .62 * areia) * suave(L, .02, .22) * (1 - .35 * suave(L, .75, .95))
+    a, b = a + v["banho"][0] * banho, b + v["banho"][1] * banho
 
     x = (np.stack([L, a, b], -1) @ np.linalg.inv(M2).T) ** 3 @ np.linalg.inv(M1).T
     return np.clip(gam(np.maximum(x, 0)), 0, 1)
@@ -64,13 +67,14 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("saida")
     p.add_argument("--expo", type=float, default=-.7, help="exposição em stops, antes da cor")
+    p.add_argument("--versao", choices=list(VERSOES), default="petroleo")
     p.add_argument("--forca", type=float, default=1.0, help="0 = original, 1 = efeito inteiro")
     p.add_argument("--tamanho", type=int, default=65)
     o = p.parse_args()
     g = np.linspace(0, 1, o.tamanho)
     B, G, R = np.meshgrid(g, g, g, indexing="ij")
     rgb = np.stack([R, G, B], -1).reshape(-1, 3)
-    out = rgb + (aplica(rgb, o.expo) - rgb) * o.forca
+    out = rgb + (aplica(rgb, o.expo, VERSOES[o.versao]) - rgb) * o.forca
     with open(o.saida, "w") as f:
         f.write(f'TITLE "outono petroleo"\nLUT_3D_SIZE {o.tamanho}\n')
         np.savetxt(f, out, fmt="%.6f")
