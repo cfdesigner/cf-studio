@@ -305,5 +305,5 @@ Estão no `CLAUDE.md`: sem ponto final nas legendas, sem barras de REC, visual l
 
 - [x] **[Claude]** LUT tirado do vídeo de acampamento do dono (`scripts/lut-outono-petroleo.py`), aplicado em prévia 1080p em IMG_9143 (praia, `--expo -1.05`) e IMG_9026 (cachoeira, `--expo -0.55`)
 - [x] **[dono]** 1ª versão recusada (faltava o azul-esverdeado); refeita com banho frio em tudo, versões `petroleo` e `azul`, e os dois vídeos juntos (cachoeira + praia, 21 s)
-- [ ] **[dono]** Aprovar a cor `petroleo` com o chão alaranjado (praia `--expo -0.95 --chao 1.05`, cachoeira `--expo -0.5 --chao 1.0`); ele pediu o chão e as pedras mais alaranjados
+- [ ] **[dono]** Aprovar a cor `petroleo` com o chão alaranjado (praia `--expo -0.95 --chao 1.05 --planta 1`, cachoeira `--expo -0.5 --chao 1.0 --planta 1`); ele pediu chão e pedras mais alaranjados e verde de planta de verdade
 - [ ] **[Claude]** Depois da aprovação: renderizar o vídeo junto em 4K
