@@ -31,3 +31,7 @@ O dono pediu para gerar tudo por aqui (28/12/2026), começando por 3 imagens par
 - **Duas frases:** "Precisão para quem?" na fumaça e, no fim, "Cuba não está só / o mundo ouviu". "O mundo ouviu" foi ideia do dono; "Cuba não está só" espera a aprovação dele
 - **Letras com movimento** (`letras.py`, pedido do dono): PRECISÃO chega alinhada; QUEM? bate em vermelho e entorta as letras; CUBA é carimbada letra a letra; NÃO e SÓ vêm de lados opostos e se juntam a ESTÁ; "o mundo ouviu" abre uma onda que atravessa a tela
 - **Sons realistas e músicas:** gerados e inseridos (`SONS-TRES-SEGUNDOS.md`)
+
+## Versão final v1 (29/12/2026)
+- Os 16 planos animados pelo dono (guardar em `public/entrada/tres-segundos/`, `1A.mp4` a `6B.mp4`, fora do Git; 720p, só o 3A em 1080p). Trecho, velocidade e câmera de cada um: `VID` em `montar_desenho.py`
+- 5A usa o segundo estouro (quadro 45), no instante do estrondo; 4B usa só o começo, antes da lágrima; 5C para antes de o tecido virar tinta laranja

@@ -13,10 +13,13 @@ P=[('1A-caca',0,29,(470,820,1.22),(560,980,1.03),1.3,'noite'),('1B-sombra',29,50
 # videos animados pelo dono: plano -> (arquivo, quadro inicial, velocidade, camera de, camera ate, tremor). Sem video, usa a imagem
 VD='../../public/entrada/tres-segundos/'
 VID={'1A-caca':('1A',2,1.85,(500,900,1.12),(540,960,1.0),.7),'1B-sombra':('1B',2,1.8,(460,1010,1.12),(560,930,1.03),.35),'1C-lencol':('1C',0,1.6,(570,930,1.02),(540,900,1.14),.5),
- '2A-relogio':('2A',30,1.0,(520,1080,1.10),(560,1130,1.24),0),'2B-quarto':('2B',30,1.2,(560,980,1.08),(560,1000,1.16),0),'2C-cachorro':('2C',8,1.25,(580,1040,1.10),(660,1150,1.30),0)}
+ '2A-relogio':('2A',30,1.0,(520,1080,1.10),(560,1130,1.24),0),'2B-quarto':('2B',30,1.2,(560,980,1.08),(560,1000,1.16),0),'2C-cachorro':('2C',8,1.25,(580,1040,1.10),(660,1150,1.30),0),
+ '3A-clarao':('3A',22,2.4,(520,900,1.05),(490,840,1.16),0),'3B-parede':('3B',50,2.0,(500,930,1.06),(460,880,1.15),0),'4B-olho':('4B',2,1.4,(540,900,1.05),(545,860,1.18),0),'4A-telhado':('4A',36,2.0,(540,1000,1.07),(530,960,1.14),0),
+ '5A-cortina':('5A',45,2.0,(560,880,1.28),(530,920,1.06),2.0),'5B-copo':('5B',0,2.2,(560,960,1.12),(620,930,1.32),1.3),'5C-lencol-solto':('5C',8,1.85,(520,900,1.24),(580,880,1.06),1.3),'5D-rua':('5D',0,1.3,(520,1200,1.30),(560,1020,1.06),1.1),
+ '6A-fumaca':('6A',0,1.0,(560,900,1.07),(560,900,1.03),0),'6B-mao':('6B',22,2.0,(560,1050,1.05),(590,980,1.15),0)}
 import os
 for i_,p_ in enumerate(P):
-    if p_[0] in VID and os.path.exists(VD+VID[p_[0]][0]+'.mp4'): P[i_]=p_[:3]+VID[p_[0]][3:]+('video',)
+    if p_[0] in VID and os.path.exists(VD+VID[p_[0]][0]+'.mp4'): P[i_]=p_[:3]+VID[p_[0]][3:]+(p_[6] if p_[6] in ('escorre','f1','f2','entra') else '',)
 R=np.random.RandomState(2).uniform(-1,1,(2000,3)); liso=lambda x:np.array([np.interp(x,np.arange(2000),R[:,k]) for k in range(3)])
 suave=lambda x: np.clip(x,0,1)**2*(3-2*np.clip(x,0,1))
 def quente(f): # onde ha laranja da explosao
@@ -28,16 +31,16 @@ def abre(n,ef):
         nc,lb,st,_=cv2.connectedComponentsWithStats(cv2.morphologyEx(k,cv2.MORPH_CLOSE,np.ones((41,41)))); viva=st[:,4]>9000; viva[0]=False; viva&=np.array([(q[...,1][(lb==i)&(k>0)]>.72).mean()>.5 if z else False for i,z in enumerate(viva)])
         m=cv2.GaussianBlur(viva[lb].astype('f4')*np.clip((q[...,1]-.28)/.12,0,1)*np.clip((24-a)/8,0,1),(0,0),4)[...,None]; return (g**1.35*np.float32([.70,.60,.47])*v*(1-m)+g*np.float32([.80,.80,.98])*m)*255
     return f if n[0]=='6' else f*v
-def quadros(n,k): # k quadros do video na velocidade pedida, ampliados com nitidez
-    a,q0,v=VID[n][:3]; cap=cv2.VideoCapture(VD+a+'.mp4'); T=[]
+tem=lambda n:n in VID and os.path.exists(VD+VID[n][0]+'.mp4')
+def quadros(n,k,mais=0): # k quadros do video na velocidade pedida, ampliados com nitidez
+    a,q0,v=VID[n][:3]; q0+=mais; cap=cv2.VideoCapture(VD+a+'.mp4'); T=[]
     while True:
         ok,f=cap.read()
         if not ok: break
         T.append(f)
     yy,xx=np.mgrid[0:2560,0:1440].astype('f4'); vin=1 if n[0] in '16' else 1-.3*np.clip(np.hypot(xx/1440-.5,(yy/2560-.45)*1.1)*1.35,0,1)[...,None]**2; r=[]
     for i in range(k):
-        x=min(q0+i*v,len(T)-1); f=cv2.resize(T[int(round(x))],(1440,2560),interpolation=cv2.INTER_LANCZOS4).astype('f4'); r.append(f+(f-cv2.GaussianBlur(f,(0,0),2.2))*.45)
-    if n[0] not in '16': r=[f*vin for f in r]
+        x=min(q0+i*v,len(T)-1); f=cv2.resize(T[int(round(x))],(1440,2560),interpolation=cv2.INTER_LANCZOS4).astype('f4'); r.append(np.clip((f+(f-cv2.GaussianBlur(f,(0,0),2.2))*.45)*vin,0,255).astype('u1'))
     return r
 def reveste(f,d,ef): # a luz da explosao chega: antes, o mesmo desenho sem o laranja
     h,w=f.shape[:2]; yy,xx=np.mgrid[0:h,0:w].astype('f4')
@@ -61,11 +64,11 @@ def plano(j):
     if n=='logo':
         i=Image.new('RGB',(W,H),(11,12,14)); l=Image.open('../../design-systems/cfdesigner/assets/logos/cfdesigner-stacked-white.png').convert('RGBA'); l.thumbnail((300,300)); i.paste(l,((W-l.width)//2,(H-l.height)//2),l); i=np.asarray(i)[...,::-1]
         return [cv2.imencode('.png',(i*min(1,(q+1)/6)).astype('u1'))[1].tobytes() for q in range(b-a)]
-    vid=quadros(n,b-a) if e=='video' else None; f=vid[0] if vid else abre(n,e); ant=abre(P[j-1][0],P[j-1][6]) if e=='entra' else None; aurora=abre('6A-fumaca','') if e=='escorre' else None
+    vid=quadros(n,b-a,45 if e=='f2' else 0) if tem(n) else None; f=vid[0] if vid else abre(n,e); ant=(quadros('6A-fumaca',1,50)[0] if tem('6A-fumaca') else abre(P[j-1][0],P[j-1][6])) if e=='entra' else None; aurora=(quadros('6A-fumaca',1)[0] if tem('6A-fumaca') else abre('6A-fumaca','')) if e=='escorre' else None
     if e=='escorre':
         rg=np.random.RandomState(9); X=np.arange(W); vel=.55+.5*np.interp(X,np.linspace(0,W,9),rg.rand(9))+.55*np.interp(X,np.linspace(0,W,46),rg.rand(46)**2)+.12*np.interp(X,np.linspace(0,W,190),rg.rand(190))
     for t in range(a,b):
-        d=t-a; f=vid[d] if vid else f; g=f if e not in('acende','parede') else reveste(f,d,e) if d<14 else f; o=tira(g,j,d)
+        d=t-a; f=vid[d].astype('f4') if vid else f; g=f if e not in('acende','parede') else reveste(f,d,e) if d<14 else f; o=tira(g,j,d)
         if s>=1: o=o*(1+.35*np.exp(-d/1.5)*(j>0))
         if e=='escorre' and d>=26: # a tinta escorre e descobre o papel do amanhecer
             q=(d-25)/(b-a-25); off=(vel*q**1.7*H*1.75).astype('f4'); yy,xx=np.mgrid[0:H,0:W].astype('f4'); sy=yy-off[None]; o=cv2.remap(o.astype('f4'),xx,np.clip(sy*(1-.35*q),0,H-1),cv2.INTER_LINEAR)
@@ -75,7 +78,7 @@ def plano(j):
         r.append(cv2.imencode('.png',np.clip(o,0,255).astype('u1'),[cv2.IMWRITE_PNG_COMPRESSION,1])[1].tobytes())
     return r
 if __name__=='__main__':
-    ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-c:v','png','-r','24','-i','-','-i',sys.argv[2],'-map','0:v','-map','1:a','-c:v','libx264','-crf','19','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-t',str(P[-1][2]/FPS),'-movflags','+faststart',sys.argv[3]],stdin=subprocess.PIPE)
+    ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-c:v','png','-r','24','-i','-','-i',sys.argv[2],'-map','0:v','-map','1:a','-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-t',str(P[-1][2]/FPS),'-movflags','+faststart',sys.argv[3]],stdin=subprocess.PIPE)
     with Pool(4) as p:
         for r in p.imap(plano,range(len(P))): [ff.stdin.write(x) for x in r]
     ff.stdin.close(); ff.wait()
