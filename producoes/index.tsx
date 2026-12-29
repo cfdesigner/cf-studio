@@ -51,6 +51,7 @@ import { PROMPT_FRAMES, PromptDemo } from "./motion-prompt/Prompt";
 import { COLAGEM_FRAMES, ColagemDemo } from "./motion-colagem/Colagem";
 import { BARRA_FRAMES, BarraDemo } from "./efeitos-barra/Barra";
 import { CARTOES_FRAMES, CartoesDemo, CartoesFotosDemo } from "./efeitos-cartoes/Cartoes";
+import { TESTE_THREE_FRAMES, TesteThree } from "./teste-threejs/TesteThree";
 
 /**
  * Registro das produções (vídeos e peças de verdade).
@@ -185,5 +186,6 @@ export const Producoes: React.FC = () => (
       height={1920}
     />
     <Composition id="LogicaTortaTesteBueiro" component={TesteBueiro} durationInFrames={TESTE_BUEIRO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="TesteThree" component={TesteThree} durationInFrames={TESTE_THREE_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
