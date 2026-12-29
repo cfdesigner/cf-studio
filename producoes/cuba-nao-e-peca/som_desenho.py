@@ -38,7 +38,7 @@ put(p,371,-15,.002,.3); put(grave(1.1),372,-13); [put(p,a,-19,.002,.3) for a in 
 put(ruido(1.6,60,260)*np.exp(-np.arange(int(1.6*SR))/SR/.5)[:,None],468,-21,.12,.4)
 # a musica abre espaco para a explosao
 tt=np.arange(N)/SR-243/F; mus*=(1-.6*np.where(tt>=0,np.exp(-np.clip(tt,0,99)/.45),0))[:,None]; x=o+mus*.72; x=np.tanh(x*1.15)/1.15
-cmd=['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','volume=%fdB,aresample=192000,alimiter=limit=0.71:level=disabled:attack=1:release=80,aresample=48000','-c:a','pcm_s24le',sys.argv[1]]
+cmd=['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','volume=%fdB,lowpass=f=15000,aresample=192000,alimiter=limit=0.5:level=disabled:attack=1:release=80,aresample=48000','-c:a','pcm_s24le',sys.argv[1]]
 g=float(sys.argv[3]) if len(sys.argv)>3 else 0; cmd=[a%g if '%f' in a else a for a in cmd]
 subprocess.run(cmd,input=x.astype('f4').tobytes(),check=True)
 r=lambda a:[int(20*np.log10(np.sqrt((a[int(i*SR/2):int((i+1)*SR/2)]**2).mean())+1e-6)) for i in range(45)]
