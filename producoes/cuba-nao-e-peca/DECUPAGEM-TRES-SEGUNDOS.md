@@ -35,3 +35,7 @@ O dono pediu para gerar tudo por aqui (28/12/2026), começando por 3 imagens par
 ## Versão final v1 (29/12/2026)
 - Os 16 planos animados pelo dono (guardar em `public/entrada/tres-segundos/`, `1A.mp4` a `6B.mp4`, fora do Git; 720p, só o 3A em 1080p). Trecho, velocidade e câmera de cada um: `VID` em `montar_desenho.py`
 - 5A usa o segundo estouro (quadro 45), no instante do estrondo; 4B usa só o começo, antes da lágrima; 5C para antes de o tecido virar tinta laranja
+
+## v2 (29/12/2026): trilha de cinema e explosão
+- O dono não gostou das duas músicas geradas. Trilha orquestral própria em `trilha_cinema.py`; explosão em camadas em `som_desenho.py`
+- Versão A: silêncio no clarão, explosão 3 s depois. Versão B (`clarao`): explosão também se ouve no clarão
