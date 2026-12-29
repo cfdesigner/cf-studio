@@ -21,7 +21,7 @@ O dono pediu para gerar tudo por aqui (28/12/2026), começando por 3 imagens par
 - Cena 1 pronta, 170 créditos: [1A caça](https://www.magnific.com/app/creation/1lE9ommr4r), [1B sombra](https://www.magnific.com/app/creation/SyKACnhUb8), [1C lençol](https://www.magnific.com/app/creation/s7qRvz9l8e). Cópias em `tres-segundos/`; originais PNG em `out/`, fora do git
 - Referências das próximas: 1A (lugar e paleta) + estilo do Eletroposto. 60 créditos cada
 - Cenas 2 a 6 prontas, 780 créditos (950 no total): [2A relógio](https://www.magnific.com/app/creation/LwH3fFDswO), [2B quarto](https://www.magnific.com/app/creation/tCM1nVMmZJ), [2C cachorro](https://www.magnific.com/app/creation/hupxceHvqL), [3A clarão](https://www.magnific.com/app/creation/w41zFrX7EI), [3B parede](https://www.magnific.com/app/creation/3z7esOSREY), [4A telhado](https://www.magnific.com/app/creation/TdZf9z1VNR), [4B olho](https://www.magnific.com/app/creation/EbogDhfuuO), [5A cortina](https://www.magnific.com/app/creation/6AUDj4YiJO), [5B copo](https://www.magnific.com/app/creation/8aTKzBAIrU), [5C lençol solto](https://www.magnific.com/app/creation/DoGuiDbpcl), [5D rua](https://www.magnific.com/app/creation/aFdL0BVfSh), [6A fumaça](https://www.magnific.com/app/creation/s7qRfkZl8e), [6B mão](https://www.magnific.com/app/creation/IfVkYmPtvE). 5E é feito na edição; 6C sai de 6A
-- Falha conhecida: em 5B (e nos relógios pequenos de 2B, 2C e 5A) o relógio marca perto de 2h; só 2A marca 3h certo
+- O relógio de 5B está certo (3h, só inclinado); os relógios pequenos ao fundo de 2B, 2C e 5A não são legíveis no vídeo
 - As imagens vêm com cara de dia; a noite entra na cor, com o vermelho protegido (`simular_desenho.py`)
 
 ## Simulação inteira (28/12/2026)

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Três segundos para animar</title>
+<meta name="claude:search" content="Kit de animação do curta em aquarela Três segundos: dezesseis planos com imagem em alta para baixar e prompt de vídeo para copiar. Página escura com quadros verticais agrupados por cena, como um storyboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:#101b24;color:#ece7dc;font:16px/1.5 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;margin:0;line-height:.95}
+h1{font-size:clamp(44px,9vw,84px)}h2{font-size:38px;margin:56px 0 18px}h3{font-size:27px}p{margin:0}
+main,header>div{max-width:1240px;margin:auto;padding:0 max(16px,4vw)}
+header{background:#1a2b37;padding:36px 0}header>div{display:grid;gap:26px;align-items:center}
+header img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 36%;border-radius:6px}
+ul{margin:16px 0 0;padding-left:1.1em}li{margin:6px 0}
+article{display:grid;gap:16px;padding:20px 0;border-top:1px solid #2c414f}
+.fotos{display:flex;gap:10px}.fotos figure{margin:0;flex:1;max-width:300px}figcaption{font-size:14px;color:#a9b8bf;margin-top:6px}
+article img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:#1a2b37}
+.info{color:#a9b8bf;margin:4px 0 14px}.star{background:#d8281f;color:#fff;font-size:14px;font-weight:600;padding:2px 9px;border-radius:4px;display:inline-block;margin-bottom:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 'Hanken Grotesk',system-ui,sans-serif;background:#0b131a;padding:14px;border-radius:6px;margin:0 0 12px}
+button{min-height:48px;padding:0 18px;border:0;border-radius:6px;font:600 16px 'Hanken Grotesk',system-ui,sans-serif;background:#ece7dc;color:#101b24;cursor:pointer}
+button.b{background:#2c4a5c;color:#fff;width:100%;margin-top:8px;padding:0 8px}button:focus-visible{outline:3px solid #ff8a2b;outline-offset:2px}
+@media(min-width:680px){header>div{grid-template-columns:1fr 1fr}article{grid-template-columns:minmax(200px,300px) 1fr;gap:28px}article.dois{grid-template-columns:minmax(260px,420px) 1fr}}
+</style></head><body>
+<header><div><div><h1>Três segundos para animar</h1>
+<ul><li>Vídeo vertical 9:16, 5 segundos, maior resolução, som desligado</li><li>A imagem entra como primeiro quadro</li><li>Comece pelos 5 marcados em vermelho</li><li>Não peça movimento de câmera: eu faço na edição</li><li>Mande cada vídeo com o código no nome, como 1A ou 5C</li></ul></div>
+<img src="mini/3A-clarao.webp" alt="Explosão laranja no horizonte sobre telhados à noite"></div></header>
+<main><h2>Prompt negativo</h2><p class="info">Igual para todos, se a ferramenta tiver esse campo.</p><pre id="neg"></pre><button data-c="neg">Copiar negativo</button><div id="lista"></div><p style="height:60px"></p></main>
+<script>{
+const D=/*DADOS*/,$=i=>document.getElementById(i);$('neg').textContent=D.neg;let cena='';
+const foto=(n,l)=>`<figure><img loading="lazy" src="mini/${n}.webp" alt="${l}"><figcaption>${l}</figcaption><button class="b" data-d="${n}">Baixar PNG</button></figure>`;
+$('lista').innerHTML=D.p.map(p=>{const h=p.cena!==cena?`<h2>${cena=p.cena}</h2>`:'',c=p.id.slice(0,2);
+return h+`<article class="${p.ini?'dois':''}"><div class="fotos">${p.ini?foto(p.ini,'Primeiro quadro')+foto(p.id,'Último quadro'):foto(p.id,p.id)}</div><div>${p.chave?'<span class="star">Animar primeiro</span>':''}<h3>${c} ${p.t}</h3><p class="info">Uso cerca de ${String(p.uso).replace('.',',')} s${p.ini?'. Se a ferramenta não aceitar último quadro, use só o primeiro':p.uso<2?', então o começo do vídeo é o que importa':''}</p><pre id="p-${p.id}">${p.prompt}</pre><button data-c="p-${p.id}">Copiar prompt</button></div></article>`}).join('');
+let dl=null;window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t||=b.textContent,diz=(s,ms=2500)=>{b.textContent=s;setTimeout(()=>b.textContent=t,ms)};
+if(b.dataset.c){try{await navigator.clipboard.writeText($(b.dataset.c).textContent);diz('Copiado')}catch{const r=document.createRange();r.selectNodeContents($(b.dataset.c));const s=getSelection();s.removeAllRanges();s.addRange(r);diz('Texto selecionado: copie')}}
+if(b.dataset.d){if(!dl)return diz('Baixe pelos arquivos da conversa',4000);b.textContent='Baixando';try{const r=await fetch(`img/${b.dataset.d}.png`);if(!r.ok)throw 0;await dl.save({filename:b.dataset.d+'.png',data:await r.blob()});diz('Pronto')}catch{diz('Não baixou: use a conversa',4000)}}})
+}</script></body></html>
